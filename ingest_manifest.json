@@ -1,0 +1,140 @@
+{
+  "https://x.com/karpathy/status/2030371219518931079?s=20": {
+    "status": "fetched",
+    "file": "raw/karpathy-2030371219518931079.md",
+    "type": "tweet",
+    "credits_used": 1,
+    "links_found": [
+      "https://github.com/karpathy/autoresearch"
+    ],
+    "fetched_at": "2026-04-13T05:26:45.309Z"
+  },
+  "https://x.com/real_dr_pump/status/2042880400737931401?s=20": {
+    "status": "fetched",
+    "file": "raw/real_dr_pump-2042880400737931401.md",
+    "type": "tweet",
+    "credits_used": 1,
+    "links_found": [
+      "https://www.optimizationarena.com/prediction-market-challenge/about"
+    ],
+    "fetched_at": "2026-04-13T05:26:47.354Z"
+  },
+  "https://x.com/ryanli/status/2042694073639932219?s=20": {
+    "status": "fetched",
+    "file": "raw/ryanli-2042694073639932219.md",
+    "type": "tweet",
+    "credits_used": 1,
+    "links_found": [
+      "http://x.com/i/article/2042689031801311232"
+    ],
+    "fetched_at": "2026-04-13T05:26:49.116Z"
+  },
+  "https://x.com/zhimao_liu/status/2042704972022976527?s=20": {
+    "status": "fetched",
+    "file": "raw/zhimao_liu-2042704972022976527.md",
+    "type": "tweet",
+    "credits_used": 1,
+    "links_found": [
+      "http://x.com/i/article/2042693036417912835"
+    ],
+    "fetched_at": "2026-04-13T05:26:50.891Z"
+  },
+  "https://x.com/runes_leo/status/2040805394021589090?s=20": {
+    "status": "fetched",
+    "file": "raw/runes_leo-2040805394021589090.md",
+    "type": "tweet",
+    "credits_used": 1,
+    "links_found": [
+      "http://x.com/i/article/2040448466636439552"
+    ],
+    "fetched_at": "2026-04-13T05:26:52.628Z"
+  },
+  "https://x.com/gemchange_ltd/status/2027744530124951831?s=20": {
+    "status": "fetched",
+    "file": "raw/gemchange_ltd-2027744530124951831.md",
+    "type": "tweet",
+    "credits_used": 1,
+    "links_found": [
+      "http://x.com/i/article/2027371960175386624"
+    ],
+    "fetched_at": "2026-04-13T05:26:54.395Z"
+  },
+  "https://x.com/RohOnChain/status/2028489070394171427?s=20": {
+    "status": "fetched",
+    "file": "raw/RohOnChain-2028489070394171427.md",
+    "type": "tweet",
+    "credits_used": 1,
+    "links_found": [
+      "http://x.com/i/article/2027701344170291200"
+    ],
+    "fetched_at": "2026-04-13T05:26:56.113Z"
+  },
+  "https://x.com/gemchange_ltd/status/2025313265551651240?s=20": {
+    "status": "fetched",
+    "file": "raw/gemchange_ltd-2025313265551651240.md",
+    "type": "tweet",
+    "credits_used": 1,
+    "links_found": [
+      "http://x.com/i/article/2025291550276902912"
+    ],
+    "fetched_at": "2026-04-13T05:26:58.397Z"
+  },
+  "https://x.com/RohOnChain/status/2017314080395296995?s=20": {
+    "status": "fetched",
+    "file": "raw/RohOnChain-2017314080395296995.md",
+    "type": "tweet",
+    "credits_used": 1,
+    "links_found": [
+      "http://x.com/i/article/2017090190570115075"
+    ],
+    "fetched_at": "2026-04-13T05:27:00.106Z"
+  },
+  "https://x.com/RohOnChain/status/2019131428378931408?s=20": {
+    "status": "fetched",
+    "file": "raw/RohOnChain-2019131428378931408.md",
+    "type": "tweet",
+    "credits_used": 1,
+    "links_found": [
+      "http://x.com/i/article/2018206931081744384"
+    ],
+    "fetched_at": "2026-04-13T05:27:01.928Z"
+  },
+  "https://x.com/runes_leo/status/2043319977244008509?s=20": {
+    "status": "fetched",
+    "file": "raw/runes_leo-2043319977244008509.md",
+    "type": "tweet",
+    "credits_used": 1,
+    "links_found": [
+      "http://polymarket.com/?r=runesleo&via=runes-leo&utm_source=x-tweet&utm_content=pm-mm-two-paths"
+    ],
+    "fetched_at": "2026-04-13T05:27:03.815Z"
+  },
+  "https://x.com/noisyb0y1/status/2031661714987454664?s=20": {
+    "status": "fetched",
+    "file": "raw/noisyb0y1-2031661714987454664.md",
+    "type": "tweet",
+    "credits_used": 1,
+    "links_found": [
+      "http://x.com/i/article/2031637168611905536"
+    ],
+    "fetched_at": "2026-04-13T05:27:05.530Z"
+  },
+  "https://x.com/gemchange_ltd/status/1981372754315161615?s=20": {
+    "status": "fetched",
+    "file": "raw/gemchange_ltd-1981372754315161615.md",
+    "type": "tweet",
+    "credits_used": 1,
+    "links_found": [],
+    "fetched_at": "2026-04-13T05:27:07.506Z"
+  },
+  "https://x.com/Mikocrypto11/status/2030499843819368666?s=20": {
+    "status": "fetched",
+    "file": "raw/Mikocrypto11-2030499843819368666.md",
+    "type": "tweet",
+    "credits_used": 1,
+    "links_found": [
+      "http://x.com/i/article/2030275665493204993"
+    ],
+    "fetched_at": "2026-04-13T05:27:09.248Z"
+  }
+}
