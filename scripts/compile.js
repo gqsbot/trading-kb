@@ -31,22 +31,40 @@ function parseFrontmatter(content) {
   const match = content.match(/^---\n([\s\S]*?)\n---/);
   if (!match) return {};
   const fm = {};
-  match[1].split('\n').forEach(line => {
+  const lines = match[1].split('\n');
+  let i = 0;
+  while (i < lines.length) {
+    const line = lines[i];
     const colon = line.indexOf(':');
-    if (colon > 0) {
+    if (colon > 0 && !line.startsWith('  ')) {
       const key = line.slice(0, colon).trim();
       let val = line.slice(colon + 1).trim();
-      // Strip quotes
-      if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
-        val = val.slice(1, -1);
+      // Check if next lines are YAML list items (  - value)
+      if (val === '' && i + 1 < lines.length && lines[i + 1].match(/^\s+-\s/)) {
+        const items = [];
+        while (i + 1 < lines.length && lines[i + 1].match(/^\s+-\s/)) {
+          i++;
+          let item = lines[i].replace(/^\s+-\s*/, '').trim();
+          if ((item.startsWith('"') && item.endsWith('"')) || (item.startsWith("'") && item.endsWith("'"))) {
+            item = item.slice(1, -1);
+          }
+          items.push(item);
+        }
+        fm[key] = items;
+      } else {
+        // Strip quotes
+        if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+          val = val.slice(1, -1);
+        }
+        // Parse inline arrays [a, b, c]
+        if (val.startsWith('[') && val.endsWith(']')) {
+          val = val.slice(1, -1).split(',').map(v => v.trim().replace(/^["']|["']$/g, ''));
+        }
+        fm[key] = val;
       }
-      // Parse arrays
-      if (val.startsWith('[') && val.endsWith(']')) {
-        val = val.slice(1, -1).split(',').map(v => v.trim().replace(/^["']|["']$/g, ''));
-      }
-      fm[key] = val;
     }
-  });
+    i++;
+  }
   return fm;
 }
 
@@ -219,10 +237,78 @@ function cmdHealth() {
     }
   }
 
+  // Check for orphan pages — no inbound links from any other wiki page
+  const inboundLinks = {};
+  wikiFiles.forEach(f => { inboundLinks[f] = 0; });
+  for (const file of wikiFiles) {
+    const content = fs.readFileSync(path.join(WIKI_DIR, file), 'utf8');
+    const linkMatches = content.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g);
+    for (const match of linkMatches) {
+      const target = match[2];
+      if (wikiFiles.includes(target)) {
+        inboundLinks[target] = (inboundLinks[target] || 0) + 1;
+      }
+    }
+  }
+  for (const [file, count] of Object.entries(inboundLinks)) {
+    if (count === 0) {
+      console.log(`  🟡 Orphan page: ${file} — no other articles link to it`);
+      issues++;
+    }
+  }
+
+  // Check for missing cross-references — articles sharing tags but not linking
+  const tagToFiles = {};
+  for (const file of wikiFiles) {
+    const content = fs.readFileSync(path.join(WIKI_DIR, file), 'utf8');
+    const fm = parseFrontmatter(content);
+    const tags = Array.isArray(fm.tags) ? fm.tags : (fm.tags ? [fm.tags] : []);
+    tags.forEach(tag => {
+      (tagToFiles[tag] = tagToFiles[tag] || []).push(file);
+    });
+  }
+  for (const [tag, files] of Object.entries(tagToFiles)) {
+    if (files.length < 2) continue;
+    for (let i = 0; i < files.length; i++) {
+      for (let j = i + 1; j < files.length; j++) {
+        const content1 = fs.readFileSync(path.join(WIKI_DIR, files[i]), 'utf8');
+        if (!content1.includes(files[j])) {
+          console.log(`  🔵 Missing cross-reference: ${files[i]} and ${files[j]} share tag '${tag}' but don't link`);
+          issues++;
+        }
+      }
+    }
+  }
+
+  // Check for stale articles — last_compiled older than 30 days
+  const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  for (const file of wikiFiles) {
+    const content = fs.readFileSync(path.join(WIKI_DIR, file), 'utf8');
+    const fm = parseFrontmatter(content);
+    if (fm.last_compiled && fm.last_compiled < thirtyDaysAgo && fm.status !== 'reviewed') {
+      console.log(`  🟡 Stale article: ${file} — last compiled ${fm.last_compiled}`);
+      issues++;
+    }
+  }
+
+  // Check for articles without source citations in body text
+  for (const file of wikiFiles) {
+    const content = fs.readFileSync(path.join(WIKI_DIR, file), 'utf8');
+    const body = getBodyText(content);
+    // Count paragraphs vs paragraphs with citations
+    const paragraphs = body.split('\n\n').filter(p => p.trim() && !p.startsWith('#') && !p.startsWith('-') && !p.startsWith('|') && !p.startsWith('>') && !p.startsWith('```') && p.trim().length > 100);
+    const uncited = paragraphs.filter(p => !p.includes('[Source:') && !p.includes('raw/') && !p.includes('(../raw/'));
+    if (uncited.length > 3) {
+      console.log(`  🟡 Low citation density in ${file}: ${uncited.length}/${paragraphs.length} paragraphs lack source citations`);
+      issues++;
+    }
+  }
+
   if (issues === 0) {
     console.log('  ✓ No issues found. Wiki is healthy.');
   } else {
-    console.log(`\n  Found ${issues} issue(s).`);
+    const errors = issues; // all counted
+    console.log(`\n  Found ${issues} issue(s). (🔴 = error, 🟡 = warning, 🔵 = info)`);
   }
 
   return issues;
@@ -254,6 +340,66 @@ function loadManifest() {
   catch { return {}; }
 }
 
+// ── Code Research Versioning ────────────────────────────────
+
+const CODE_RESEARCH_PATTERN = /^code-research-(.+)-(\d{4}-\d{2}-\d{2})(-\d+)?\.md$/;
+
+function parseCodeResearchFilename(filename) {
+  const match = filename.match(CODE_RESEARCH_PATTERN);
+  if (!match) return null;
+  return {
+    repoName: match[1],
+    date: match[2],
+    counter: match[3] ? parseInt(match[3].slice(1)) : 0,
+  };
+}
+
+function groupCodeResearchByRepo() {
+  const rawFiles = fs.readdirSync(RAW_DIR).filter(f => f.endsWith('.md'));
+  const groups = new Map();
+
+  for (const file of rawFiles) {
+    const parsed = parseCodeResearchFilename(file);
+    if (!parsed) continue;
+    const content = fs.readFileSync(path.join(RAW_DIR, file), 'utf8');
+    const fm = parseFrontmatter(content);
+    if (!groups.has(parsed.repoName)) groups.set(parsed.repoName, []);
+    groups.get(parsed.repoName).push({
+      file,
+      date: parsed.date,
+      counter: parsed.counter,
+      status: fm.status || 'raw',
+      research_goal: fm.research_goal || '',
+    });
+  }
+
+  // Sort each group by date ascending, then counter ascending
+  for (const [, versions] of groups) {
+    versions.sort((a, b) => a.date.localeCompare(b.date) || a.counter - b.counter);
+  }
+
+  return groups;
+}
+
+function cmdGroup() {
+  const groups = groupCodeResearchByRepo();
+
+  if (groups.size === 0) {
+    console.log('\nNo versioned code-research files found.');
+    return;
+  }
+
+  console.log(`\n📂 Code Research Files by Repo (${groups.size} repos)\n`);
+  for (const [repoName, versions] of [...groups.entries()].sort()) {
+    console.log(`  ${repoName} (${versions.length} version${versions.length > 1 ? 's' : ''}):`);
+    versions.forEach((v, i) => {
+      const marker = v.status === 'compiled' ? '✓' : '○';
+      const goalSnippet = v.research_goal ? ` — ${v.research_goal.slice(0, 60)}` : '';
+      console.log(`    ${marker} ${v.file}${goalSnippet}`);
+    });
+  }
+}
+
 // ── Main ─────────────────────────────────────────────────────
 
 const cmd = process.argv[2] || 'status';
@@ -262,8 +408,9 @@ switch (cmd) {
   case 'index': cmdIndex(); break;
   case 'health': cmdHealth(); break;
   case 'status': cmdStatus(); break;
+  case 'group': cmdGroup(); break;
   default:
     console.error(`Unknown command: ${cmd}`);
-    console.error('Usage: node scripts/compile.js [delta|index|health|status]');
+    console.error('Usage: node scripts/compile.js [delta|index|health|status|group]');
     process.exit(1);
 }

@@ -14,6 +14,41 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 
+// Optionally pull ingest credentials from an additional env file pointed at
+// by KB_ENV_FILE. Useful when API tokens are stored alongside other project
+// secrets in a shared file outside the repo. Only the allowlisted ingest
+// secrets are loaded; other secrets in that file are ignored. Does not
+// override existing env vars.
+const KB_ENV_ALLOWED = (key) =>
+  key.startsWith('X_') ||
+  key === 'XAI_API_KEY' ||
+  key === 'SCRAPECREATORS_API_KEY';
+
+(function loadSharedIngestEnv() {
+  const sharedEnvPath = process.env.KB_ENV_FILE;
+  if (!sharedEnvPath || !fs.existsSync(sharedEnvPath)) return;
+  try {
+    const content = fs.readFileSync(sharedEnvPath, 'utf8');
+    for (const line of content.split(/\r?\n/)) {
+      // Tolerate shell-style whitespace around `=` (e.g. `X_BEARER_TOKEN = ...`)
+      // that strict dotenv parsers reject — common in hand-edited shared env
+      // files like devbox_shared/api.txt.
+      const m = line.match(/^\s*([A-Z_][A-Z0-9_]*)\s*=\s*(.*?)\s*$/);
+      if (!m) continue;
+      const key = m[1];
+      if (!KB_ENV_ALLOWED(key) || process.env[key]) continue;
+      let value = m[2];
+      if ((value.startsWith('"') && value.endsWith('"')) ||
+          (value.startsWith("'") && value.endsWith("'"))) {
+        value = value.slice(1, -1);
+      }
+      process.env[key] = value;
+    }
+  } catch (err) {
+    console.warn(`  ⚠ Could not read KB_ENV_FILE (${sharedEnvPath}): ${err.message}`);
+  }
+})();
+
 const MANIFEST_PATH = path.join(__dirname, '..', 'ingest_manifest.json');
 const RAW_DIR = path.join(__dirname, '..', 'raw');
 const IMG_DIR = path.join(RAW_DIR, 'images');
@@ -70,18 +105,148 @@ function httpRequest(url, options = {}) {
   });
 }
 
-function downloadImage(url, filepath) {
+// ── Agent-Browser Fallback (for Cloudflare-blocked sites) ────
+
+function fetchViaAgentBrowser(url) {
+  return new Promise((resolve, reject) => {
+    const { execSync } = require('child_process');
+    try {
+      // Open URL in headed browser to pass Cloudflare challenge
+      execSync(`npx agent-browser --headed open "${url}"`, { timeout: 30000, stdio: 'pipe' });
+      // Wait for page load
+      execSync(`npx agent-browser wait 5000`, { timeout: 15000, stdio: 'pipe' });
+      // Extract text content
+      const text = execSync(`npx agent-browser get text "body"`, { timeout: 15000, encoding: 'utf8' });
+      // Close browser
+      execSync(`npx agent-browser close --all`, { timeout: 10000, stdio: 'pipe' });
+      resolve(text.trim());
+    } catch (err) {
+      try { execSync(`npx agent-browser close --all`, { timeout: 5000, stdio: 'pipe' }); } catch {}
+      reject(new Error(`agent-browser failed: ${err.message}`));
+    }
+  });
+}
+
+// Follow standard HTTP redirects (301/302/303/307/308) and resolve relative
+// Location headers against the current URL (common on academic paper hosts
+// that redirect /pdf/X → /download/paper.pdf without an absolute prefix).
+const REDIRECT_STATUSES = new Set([301, 302, 303, 307, 308]);
+
+// Pipe a response stream to a file, cleaning up the partial file on any error
+// from the request, response, or write side. Node's `pipe` does not reliably
+// propagate `res` errors to the write stream's `error` handler, so we listen
+// on both sources and unlink on either path.
+function pipeResponseToFile(res, filepath) {
   return new Promise((resolve, reject) => {
     const file = fs.createWriteStream(filepath);
+    let settled = false;
+    const cleanup = err => {
+      if (settled) return;
+      settled = true;
+      file.destroy();
+      fs.unlink(filepath, () => {});
+      reject(err);
+    };
+    res.on('error', cleanup);
+    file.on('error', cleanup);
+    file.on('finish', () => {
+      if (settled) return;
+      settled = true;
+      file.close();
+      resolve(filepath);
+    });
+    res.pipe(file);
+  });
+}
+
+function downloadImage(url, filepath) {
+  return new Promise((resolve, reject) => {
     https.get(url, res => {
-      if (res.statusCode === 301 || res.statusCode === 302) {
-        downloadImage(res.headers.location, filepath).then(resolve).catch(reject);
+      if (REDIRECT_STATUSES.has(res.statusCode) && res.headers.location) {
+        res.resume();
+        const next = new URL(res.headers.location, url).toString();
+        downloadImage(next, filepath).then(resolve).catch(reject);
         return;
       }
-      res.pipe(file);
-      file.on('finish', () => { file.close(); resolve(filepath); });
-    }).on('error', err => { fs.unlink(filepath, () => {}); reject(err); });
+      if (res.statusCode !== 200) {
+        res.resume();
+        return reject(new Error(`HTTP ${res.statusCode}`));
+      }
+      pipeResponseToFile(res, filepath).then(resolve).catch(reject);
+    }).on('error', reject);
   });
+}
+
+function downloadBinary(url, filepath) {
+  return new Promise((resolve, reject) => {
+    https.get(url, res => {
+      if (REDIRECT_STATUSES.has(res.statusCode) && res.headers.location) {
+        res.resume();
+        const next = new URL(res.headers.location, url).toString();
+        downloadBinary(next, filepath).then(resolve).catch(reject);
+        return;
+      }
+      if (res.statusCode !== 200) {
+        res.resume();
+        return reject(new Error(`HTTP ${res.statusCode}`));
+      }
+      pipeResponseToFile(res, filepath).then(resolve).catch(reject);
+    }).on('error', reject);
+  });
+}
+
+// ── PDF extraction (pdftotext from poppler-utils) ────────────
+
+function isPdfUrl(url) {
+  try {
+    const u = new URL(url);
+    if (u.pathname.toLowerCase().endsWith('.pdf')) return true;
+    // arxiv: /pdf/<id> with optional version suffix, no .pdf extension
+    if (u.hostname.includes('arxiv.org') && /^\/pdf\/[\d.]+(v\d+)?$/.test(u.pathname)) return true;
+    return false;
+  } catch { return false; }
+}
+
+function arxivPdfToHtmlUrl(url) {
+  // arxiv.org/pdf/2604.15034 or arxiv.org/pdf/2604.15034v1 → arxiv.org/html/2604.15034[v1]
+  const m = url.match(/arxiv\.org\/pdf\/([\d.]+)(v\d+)?(?:\.pdf)?$/);
+  if (!m) return null;
+  return `https://arxiv.org/html/${m[1]}${m[2] || ''}`;
+}
+
+async function fetchViaPdftotext(url) {
+  const { execSync } = require('child_process');
+  const tmpPdf = path.join(CACHE_DIR, `pdf-${crypto.randomBytes(6).toString('hex')}.pdf`);
+  // The download step is inside the try so its failure path also runs the
+  // cleanup — otherwise a failed fetch leaves orphan pdf-*.pdf files in the
+  // cache dir that accumulate over repeated retries.
+  try {
+    await downloadBinary(url, tmpPdf);
+    // Note: `pdftotext -v` exits with a non-zero code on some builds (e.g. xpdf
+    // fork prints version to stderr and exits 99), so we skip a preflight probe
+    // and let extraction surface a useful error if the binary is missing.
+    // Default reading-order mode (no -layout) — on 2-column academic PDFs it
+    // produces a coherent column-by-column flow; -layout interleaves columns.
+    return execSync(`pdftotext "${tmpPdf}" -`, {
+      encoding: 'utf8',
+      maxBuffer: 50 * 1024 * 1024,
+    });
+  } catch (err) {
+    // ENOENT or 127 means the binary isn't on PATH
+    const notFound = err.code === 'ENOENT' || err.status === 127 ||
+      /not recognized|not found|command not found/i.test(err.message);
+    if (notFound) {
+      throw new Error(
+        'pdftotext not installed on PATH.\n' +
+        'Why: poppler-utils / xpdf provides the pdftotext binary used to extract text from PDFs.\n' +
+        'Fix: Git-for-Windows already ships it at C:\\Program Files\\Git\\mingw64\\bin\\pdftotext.exe. ' +
+        'Otherwise: macOS `brew install poppler`, Ubuntu `apt install poppler-utils`, MSYS2 `pacman -S mingw-w64-x86_64-poppler`.'
+      );
+    }
+    throw err;
+  } finally {
+    try { fs.unlinkSync(tmpPdf); } catch {}
+  }
 }
 
 // ── URL Classification ───────────────────────────────────────
@@ -97,6 +262,12 @@ function classifyUrl(url) {
     }
     if (host === 'x.com' || host === 'twitter.com' || host === 'www.x.com') {
       return { type: 'x_tweet', url };
+    }
+    if (host === 'github.com' || host === 'www.github.com') {
+      return { type: 'github_repo', url };
+    }
+    if (isPdfUrl(url)) {
+      return { type: 'pdf_document', url };
     }
     return { type: 'web_article', url };
   } catch {
@@ -173,7 +344,68 @@ function extractTweetContent(data) {
   return { text, author, handle, date, likes, retweets, views, media, links };
 }
 
-// ── xAI Grok API (for X Articles) ───────────────────────────
+// ── X API v2 Article (authoritative source for X Articles) ───
+
+async function fetchViaXApiArticle(url) {
+  const bearer = process.env.X_BEARER_TOKEN;
+  if (!bearer) {
+    throw new Error(
+      'X_BEARER_TOKEN not set.\n' +
+      'Why: Preferred X Article path uses X API v2 article.plain_text field.\n' +
+      'Fix: Add X_BEARER_TOKEN=<your-bearer> to .env (or /knowledge_base/.env.txt).'
+    );
+  }
+  const tweetId = extractTweetId(url);
+  if (!tweetId) throw new Error(`Cannot extract tweet ID from ${url}`);
+
+  const params = new URLSearchParams({
+    'tweet.fields': 'created_at,public_metrics,text,lang,article,note_tweet',
+    'expansions': 'author_id',
+    'user.fields': 'username,name',
+  });
+  const apiUrl = `https://api.x.com/2/tweets/${tweetId}?${params}`;
+  const res = await httpRequest(apiUrl, {
+    headers: { 'Authorization': `Bearer ${bearer}` }
+  });
+  const data = JSON.parse(res.body);
+  if (!data.data) {
+    throw new Error(`X API returned no data: ${JSON.stringify(data).slice(0, 300)}`);
+  }
+  const tweet = data.data;
+  // Prefer article.plain_text (X Article long-form). If absent, fall back to
+  // note_tweet.text (long regular tweet, authoritative full text, no truncation).
+  // Both beat the xAI Grok reconstruction path, which hallucinates on recent
+  // posts not yet in the x_search index.
+  const article = tweet.article;
+  let plainText, sourceMethod, title, isXArticle;
+  if (article && article.plain_text) {
+    plainText = article.plain_text;
+    sourceMethod = 'x_api_v2_article_plain_text';
+    title = article.title || '';
+    isXArticle = true;
+  } else if (tweet.note_tweet && tweet.note_tweet.text) {
+    plainText = tweet.note_tweet.text;
+    sourceMethod = 'x_api_v2_note_tweet_text';
+    title = '';
+    isXArticle = false;
+  } else {
+    throw new Error(`Tweet ${tweetId} has no article.plain_text or note_tweet.text`);
+  }
+  const user = (data.includes?.users || []).find(u => u.id === tweet.author_id) || {};
+  return {
+    title,
+    plainText,
+    sourceMethod,
+    author: user.name || '',
+    handle: user.username || extractHandle(url),
+    createdAt: tweet.created_at || '',
+    date: tweet.created_at ? tweet.created_at.slice(0, 10) : new Date().toISOString().slice(0, 10),
+    metrics: tweet.public_metrics || {},
+    isXArticle,
+  };
+}
+
+// ── xAI Grok API (for X Articles — last resort only) ────────
 
 async function fetchViaXaiGrok(url) {
   const apiKey = process.env.XAI_API_KEY;
@@ -209,6 +441,45 @@ async function fetchViaXaiGrok(url) {
     .join('\n');
 
   return text || '';
+}
+
+// ── GitHub README Fetcher ────────────────────────────────────
+
+function extractGitHubInfo(url) {
+  // https://github.com/owner/repo or https://github.com/owner/repo/...
+  const match = url.match(/github\.com\/([^\/]+)\/([^\/\?#]+)/);
+  if (!match) return null;
+  return { owner: match[1], repo: match[2].replace(/\.git$/, '') };
+}
+
+async function fetchGitHubReadme(owner, repo) {
+  // Try main, then master branch
+  for (const branch of ['main', 'master']) {
+    try {
+      const readmeUrl = `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/README.md`;
+      const res = await httpRequest(readmeUrl);
+      return { content: res.body, branch };
+    } catch {
+      // Try next branch
+    }
+  }
+  throw new Error(`No README.md found on main or master branch for ${owner}/${repo}`);
+}
+
+function githubToMarkdown(url, owner, repo, readmeContent) {
+  let md = `---\ntitle: "${owner}/${repo} — GitHub Repository"\n`;
+  md += `source: ${url}\n`;
+  md += `author: ${owner}\n`;
+  md += `date: ${new Date().toISOString().slice(0, 10)}\n`;
+  md += `fetched: ${new Date().toISOString().slice(0, 10)}\n`;
+  md += `type: github\n`;
+  md += `status: raw\n`;
+  md += `---\n\n`;
+  md += `# ${owner}/${repo}\n\n`;
+  md += `**Repository:** ${url}\n\n`;
+  md += `---\n\n`;
+  md += readmeContent;
+  return md;
 }
 
 // ── Markdown Generation ──────────────────────────────────────
@@ -247,15 +518,43 @@ function tweetToMarkdown(url, content, tweetId) {
   return md;
 }
 
-function articleToMarkdown(url, text, handle) {
-  let md = `---\ntitle: "X Article by ${handle}"\n`;
+function articleToMarkdown(url, text, handle, meta = {}) {
+  // An X Article has a title and structured long-form content; a note_tweet
+  // is a long regular tweet with authoritative text but no article framing.
+  // Frontmatter type follows the KB convention: `article` for X Articles,
+  // `tweet` for note_tweets, so compile.js routes them the same way as other
+  // tweets (read as tweet evidence, not article prose).
+  const isXArticle = meta.isXArticle !== false;
+  const titleStr = meta.title
+    ? `"${meta.title.replace(/"/g, '\\"')}"`
+    : isXArticle
+      ? `"X Article by ${handle}"`
+      : `"Long tweet by @${handle}"`;
+  const date = meta.date || new Date().toISOString().slice(0, 10);
+
+  let md = `---\ntitle: ${titleStr}\n`;
   md += `source: ${url}\n`;
+  if (meta.author) md += `author: ${meta.author}\n`;
   md += `handle: ${handle}\n`;
-  md += `date: ${new Date().toISOString().slice(0, 10)}\n`;
+  md += `date: ${date}\n`;
   md += `fetched: ${new Date().toISOString().slice(0, 10)}\n`;
-  md += `type: article\n`;
+  md += `type: ${isXArticle ? 'article' : 'tweet'}\n`;
   md += `status: raw\n`;
+  if (meta.sourceMethod) md += `source_method: ${meta.sourceMethod}\n`;
   md += `---\n\n`;
+
+  if (meta.title) md += `# ${meta.title}\n\n`;
+  if (meta.author) md += `**By ${meta.author} (@${handle}) — posted ${date}**\n`;
+  if (meta.metrics && typeof meta.metrics.like_count === 'number') {
+    const m = meta.metrics;
+    md += `**Public metrics:** ${(m.like_count || 0).toLocaleString()} likes · ` +
+          `${(m.retweet_count || 0).toLocaleString()} reposts · ` +
+          `${(m.reply_count || 0).toLocaleString()} replies · ` +
+          `${(m.quote_count || 0).toLocaleString()} quotes · ` +
+          `${(m.bookmark_count || 0).toLocaleString()} bookmarks · ` +
+          `${(m.impression_count || 0).toLocaleString()} impressions\n`;
+  }
+  if (meta.title || meta.author) md += '\n';
   md += text;
   return md;
 }
@@ -266,6 +565,11 @@ async function ingestUrl(url, manifest, dryRun = false) {
   // Already fetched?
   if (manifest[url] && manifest[url].status === 'fetched') {
     console.log(`  SKIP: Already fetched → ${manifest[url].file}`);
+    return;
+  }
+  // Pending manual entries stay skipped unless status was reset to needs_refetch
+  if (manifest[url] && manifest[url].status === 'pending_manual') {
+    console.log(`  SKIP: Pending manual fetch`);
     return;
   }
 
@@ -291,17 +595,50 @@ async function ingestUrl(url, manifest, dryRun = false) {
       const data = await fetchViaScrapeCreators(url);
       const content = extractTweetContent(data);
 
-      if (!content.text || content.text.length < 10) {
-        // Likely an X Article — fall back to Grok
-        console.log(`  Short/empty content. Falling back to xAI Grok (X Article)...`);
-        const articleText = await fetchViaXaiGrok(url);
+      const isUrlOnly = /^\s*https?:\/\/\S+\s*$/.test(content.text);
+      if (!content.text || content.text.length < 100 || isUrlOnly) {
+        // Likely an X Article. Try X API v2 article.plain_text first
+        // (authoritative). Fall back to xAI Grok only if X API fails.
+        console.log(`  Short/empty content. Trying X API v2 article endpoint...`);
+        let articleText = null;
+        let meta = {};
+        let sourceMethod = null;
+        let isXArticle = true;
+        try {
+          const xApi = await fetchViaXApiArticle(url);
+          articleText = xApi.plainText;
+          isXArticle = xApi.isXArticle;
+          meta = {
+            title: xApi.title,
+            author: xApi.author,
+            date: xApi.date,
+            metrics: xApi.metrics,
+            isXArticle,
+          };
+          sourceMethod = xApi.sourceMethod;
+          console.log(`  ✓ X API v2 (${sourceMethod.replace('x_api_v2_', '')}): ${articleText.length} chars${xApi.title ? ` — "${xApi.title}"` : ''}`);
+        } catch (xApiErr) {
+          console.log(`  X API article failed: ${xApiErr.message.split('\n')[0]}`);
+          console.log(`  Falling back to xAI Grok (may hallucinate)...`);
+          articleText = await fetchViaXaiGrok(url);
+          sourceMethod = 'xai_grok_fallback';
+        }
         if (articleText) {
+          meta.sourceMethod = sourceMethod;
           const filename = `${handle}-${tweetId}.md`;
           const filepath = path.join(RAW_DIR, filename);
-          fs.writeFileSync(filepath, articleToMarkdown(url, articleText, handle));
-          manifest[url] = { status: 'fetched', file: `raw/${filename}`, type: 'x_article', fetched_at: new Date().toISOString() };
-          console.log(`  ✓ Saved X Article → raw/${filename} (${articleText.length} chars)`);
-          appendLog(`Ingested X Article: ${url} → raw/${filename}`);
+          fs.writeFileSync(filepath, articleToMarkdown(url, articleText, handle, meta));
+          const manifestType = isXArticle ? 'x_article' : 'tweet';
+          const label = isXArticle ? 'X Article' : 'long tweet';
+          manifest[url] = {
+            status: 'fetched',
+            file: `raw/${filename}`,
+            type: manifestType,
+            source_method: sourceMethod,
+            fetched_at: new Date().toISOString(),
+          };
+          console.log(`  ✓ Saved ${label} → raw/${filename} (${articleText.length} chars, ${sourceMethod})`);
+          appendLog(`Ingested ${label} via ${sourceMethod}: ${url} → raw/${filename}`);
           return;
         }
       }
@@ -335,29 +672,310 @@ async function ingestUrl(url, manifest, dryRun = false) {
       appendLog(`Ingested tweet: ${url} → raw/${filename}`);
 
     } catch (err) {
-      // ScrapeCreators failed entirely — try Grok
+      // ScrapeCreators failed entirely. Try X API v2 article endpoint first
+      // (authoritative, no hallucination). Grok only as last resort.
       console.log(`  ScrapeCreators failed: ${err.message}`);
+      let articleText = null;
+      let meta = {};
+      let sourceMethod = null;
+
+      let isXArticle = true;
+      try {
+        console.log(`  Trying X API v2 article endpoint...`);
+        const xApi = await fetchViaXApiArticle(url);
+        articleText = xApi.plainText;
+        isXArticle = xApi.isXArticle;
+        meta = {
+          title: xApi.title,
+          author: xApi.author,
+          date: xApi.date,
+          metrics: xApi.metrics,
+          isXArticle,
+        };
+        sourceMethod = xApi.sourceMethod;
+        console.log(`  ✓ X API v2 (${sourceMethod.replace('x_api_v2_', '')}): ${articleText.length} chars${xApi.title ? ` — "${xApi.title}"` : ''}`);
+      } catch (xApiErr) {
+        console.log(`  X API article failed: ${xApiErr.message.split('\n')[0]}`);
+        console.log(`  Falling back to xAI Grok (may hallucinate)...`);
+        try {
+          articleText = await fetchViaXaiGrok(url);
+          sourceMethod = 'xai_grok_fallback';
+        } catch (grokErr) {
+          console.error(`  ✗ ScrapeCreators + X API + Grok all failed.`);
+          manifest[url] = {
+            status: 'failed',
+            error: `ScrapeCreators: ${err.message}; XApi: ${xApiErr.message}; Grok: ${grokErr.message}`,
+            fetched_at: new Date().toISOString(),
+          };
+          return;
+        }
+      }
+
+      if (articleText) {
+        meta.sourceMethod = sourceMethod;
+        const filename = `${handle}-${tweetId}.md`;
+        const filepath = path.join(RAW_DIR, filename);
+        fs.writeFileSync(filepath, articleToMarkdown(url, articleText, handle, meta));
+        const manifestType = isXArticle ? 'x_article' : 'tweet';
+        const label = isXArticle ? 'X Article' : 'long tweet';
+        manifest[url] = {
+          status: 'fetched',
+          file: `raw/${filename}`,
+          type: manifestType,
+          source_method: sourceMethod,
+          fetched_at: new Date().toISOString(),
+        };
+        console.log(`  ✓ Saved ${label} → raw/${filename} (${articleText.length} chars, ${sourceMethod})`);
+        appendLog(`Ingested ${label} via ${sourceMethod} (ScrapeCreators down): ${url} → raw/${filename}`);
+      }
+    }
+  } else if (classified.type === 'github_repo') {
+    const info = extractGitHubInfo(url);
+    if (!info) {
+      console.error(`  ERROR: Could not parse GitHub owner/repo from ${url}`);
+      manifest[url] = { status: 'failed', error: 'Could not parse GitHub URL', fetched_at: new Date().toISOString() };
+      return;
+    }
+    try {
+      console.log(`  Fetching GitHub README for ${info.owner}/${info.repo}...`);
+      const { content, branch } = await fetchGitHubReadme(info.owner, info.repo);
+      const filename = `${info.owner}-${info.repo}.md`;
+      const filepath = path.join(RAW_DIR, filename);
+      fs.writeFileSync(filepath, githubToMarkdown(url, info.owner, info.repo, content));
+      manifest[url] = { status: 'fetched', file: `raw/${filename}`, type: 'github', branch, fetched_at: new Date().toISOString() };
+      console.log(`  ✓ Saved GitHub README → raw/${filename} (${content.length} chars, ${branch} branch)`);
+      appendLog(`Ingested GitHub: ${url} → raw/${filename}`);
+    } catch (err) {
+      console.error(`  ✗ GitHub fetch failed: ${err.message}`);
+      manifest[url] = { status: 'failed', error: err.message, fetched_at: new Date().toISOString() };
+    }
+  } else if (classified.type === 'pdf_document') {
+    // Strategy: for arxiv PDFs, try the HTML version first (better structure,
+    // smaller). If no HTML version exists (common for very recent papers),
+    // download the PDF and extract text via pdftotext (poppler-utils).
+    const hostname = new URL(url).hostname.replace(/^www\./, '');
+    const isArxiv = hostname.includes('arxiv.org');
+    const htmlAlt = isArxiv ? arxivPdfToHtmlUrl(url) : null;
+
+    // 1) Try arxiv HTML alternative
+    if (htmlAlt) {
+      try {
+        console.log(`  Trying arxiv HTML version: ${htmlAlt}`);
+        const res = await httpRequest(htmlAlt);
+        const html = res.body;
+        const titleMatch = html.match(/<title[^>]*>([^<]+)<\/title>/i);
+        const title = titleMatch ? titleMatch[1].trim() : hostname;
+        let text = html
+          .replace(/<script[^>]*>[\s\S]*?<\/script>/gi, '')
+          .replace(/<style[^>]*>[\s\S]*?<\/style>/gi, '')
+          .replace(/<nav[^>]*>[\s\S]*?<\/nav>/gi, '')
+          .replace(/<footer[^>]*>[\s\S]*?<\/footer>/gi, '')
+          .replace(/<header[^>]*>[\s\S]*?<\/header>/gi, '')
+          .replace(/<[^>]*>/g, ' ')
+          .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')
+          .replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+          .replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+          .replace(/\s+/g, ' ')
+          .trim();
+        if (text.length >= 500) {
+          const pathSlug = slugify(new URL(htmlAlt).pathname);
+          const filename = `${slugify(hostname)}-${pathSlug || 'index'}.md`;
+          const filepath = path.join(RAW_DIR, filename);
+          let md = `---\ntitle: "${title.replace(/"/g, '\\"')}"\n`;
+          md += `source: ${url}\n`;
+          md += `source_html: ${htmlAlt}\n`;
+          md += `date: ${new Date().toISOString().slice(0, 10)}\n`;
+          md += `fetched: ${new Date().toISOString().slice(0, 10)}\n`;
+          md += `type: paper\n`;
+          md += `status: raw\n`;
+          md += `fetch_method: arxiv_html_alt\n`;
+          md += `---\n\n# ${title}\n\n**Source:** ${url}\n\n---\n\n${text}`;
+          fs.writeFileSync(filepath, md);
+          manifest[url] = {
+            status: 'fetched', file: `raw/${filename}`, type: 'paper',
+            fetch_method: 'arxiv_html_alt', fetched_at: new Date().toISOString(),
+          };
+          console.log(`  ✓ Saved arxiv HTML → raw/${filename} (${text.length} chars)`);
+          appendLog(`Ingested arxiv (HTML alt): ${url} → raw/${filename}`);
+          return;
+        }
+        console.log(`  HTML version too short (${text.length} chars), falling back to pdftotext`);
+      } catch (e) {
+        console.log(`  HTML version unavailable: ${e.message.split('\n')[0]}`);
+      }
+    }
+
+    // 2) Extract via pdftotext
+    try {
+      console.log(`  Downloading PDF and extracting via pdftotext...`);
+      const text = await fetchViaPdftotext(url);
+      if (!text || text.length < 200) {
+        throw new Error(`Extracted text too short (${text.length} chars)`);
+      }
+      // Try to recover a title: first non-empty line before the first blank line cluster
+      const firstLines = text.split('\n').map(l => l.trim()).filter(Boolean).slice(0, 20);
+      const title = firstLines.find(l => l.length > 8 && l.length < 200) || hostname;
+
+      const pathSlug = slugify(new URL(url).pathname);
+      const filename = `${slugify(hostname)}-${pathSlug || 'index'}.md`;
+      const filepath = path.join(RAW_DIR, filename);
+
+      let md = `---\ntitle: "${title.replace(/"/g, '\\"')}"\n`;
+      md += `source: ${url}\n`;
+      md += `date: ${new Date().toISOString().slice(0, 10)}\n`;
+      md += `fetched: ${new Date().toISOString().slice(0, 10)}\n`;
+      md += `type: paper\n`;
+      md += `status: raw\n`;
+      md += `fetch_method: pdftotext\n`;
+      md += `---\n\n# ${title}\n\n**Source:** ${url}\n\n---\n\n${text}`;
+      fs.writeFileSync(filepath, md);
+      manifest[url] = {
+        status: 'fetched', file: `raw/${filename}`, type: 'paper',
+        fetch_method: 'pdftotext', fetched_at: new Date().toISOString(),
+      };
+      console.log(`  ✓ Saved PDF text → raw/${filename} (${text.length} chars)`);
+      appendLog(`Ingested PDF via pdftotext: ${url} → raw/${filename}`);
+    } catch (err) {
+      console.error(`  ✗ PDF extraction failed: ${err.message.split('\n')[0]}`);
+      manifest[url] = {
+        status: 'failed', error: err.message, fetched_at: new Date().toISOString(),
+      };
+    }
+  } else if (classified.type === 'web_article') {
+    // Fetch HTML, strip tags, save as markdown
+    try {
+      console.log(`  Fetching web article...`);
+      const res = await httpRequest(url);
+      const html = res.body;
+
+      // Extract title from <title> tag
+      const titleMatch = html.match(/<title[^>]*>([^<]+)<\/title>/i);
+      const title = titleMatch ? titleMatch[1].trim() : new URL(url).hostname;
+
+      // Strip HTML tags and normalize whitespace
+      let text = html
+        .replace(/<script[^>]*>[\s\S]*?<\/script>/gi, '')
+        .replace(/<style[^>]*>[\s\S]*?<\/style>/gi, '')
+        .replace(/<nav[^>]*>[\s\S]*?<\/nav>/gi, '')
+        .replace(/<footer[^>]*>[\s\S]*?<\/footer>/gi, '')
+        .replace(/<header[^>]*>[\s\S]*?<\/header>/gi, '')
+        .replace(/<[^>]*>/g, ' ')
+        .replace(/&nbsp;/g, ' ')
+        .replace(/&amp;/g, '&')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&quot;/g, '"')
+        .replace(/&#39;/g, "'")
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      if (text.length < 100) {
+        console.log(`  ⚠ Web article content too short (${text.length} chars), may need manual fetch`);
+        manifest[url] = { status: 'pending_manual', type: 'web_article', reason: 'content_too_short', fetched_at: new Date().toISOString() };
+        return;
+      }
+
+      const hostname = new URL(url).hostname.replace(/^www\./, '');
+      const pathSlug = slugify(new URL(url).pathname);
+      const filename = `${slugify(hostname)}-${pathSlug || 'index'}.md`;
+      const filepath = path.join(RAW_DIR, filename);
+
+      // Determine type from URL
+      const isArxiv = hostname.includes('arxiv.org');
+      const docType = isArxiv ? 'paper' : 'article';
+
+      let md = `---\ntitle: "${title.replace(/"/g, '\\"')}"\n`;
+      md += `source: ${url}\n`;
+      md += `date: ${new Date().toISOString().slice(0, 10)}\n`;
+      md += `fetched: ${new Date().toISOString().slice(0, 10)}\n`;
+      md += `type: ${docType}\n`;
+      md += `status: raw\n`;
+      md += `---\n\n`;
+      md += `# ${title}\n\n`;
+      md += `**Source:** ${url}\n\n`;
+      md += `---\n\n`;
+      md += text;
+
+      fs.writeFileSync(filepath, md);
+      manifest[url] = { status: 'fetched', file: `raw/${filename}`, type: docType, fetched_at: new Date().toISOString() };
+      console.log(`  ✓ Saved web article → raw/${filename} (${text.length} chars)`);
+      appendLog(`Ingested web article: ${url} → raw/${filename}`);
+
+    } catch (err) {
+      // HTTP fetch failed (e.g. 403 Cloudflare) — try agent-browser, then Grok
+      console.log(`  Web fetch failed: ${err.message}`);
+
+      // Fallback 1: agent-browser (headed browser, solves Cloudflare challenges)
+      console.log(`  Falling back to agent-browser (headed)...`);
+      try {
+        const browserText = await fetchViaAgentBrowser(url);
+        if (browserText && browserText.length > 200) {
+          // Strip nav/footer boilerplate
+          let cleaned = browserText
+            .replace(/^[\s\S]*?(?=\w{3,}\s+\d{1,2},\s+\d{4})/m, '') // skip to first date-like line
+            .replace(/Subscribe to our newsletter[\s\S]*$/m, '')
+            .trim();
+          if (cleaned.length < 200) cleaned = browserText; // fallback to full text
+
+          const hostname = new URL(url).hostname.replace(/^www\./, '');
+          const pathSlug = slugify(new URL(url).pathname);
+          const filename = `${slugify(hostname)}-${pathSlug || 'index'}.md`;
+          const filepath = path.join(RAW_DIR, filename);
+
+          // Extract title from first substantial line
+          const titleLine = cleaned.split('\n').find(l => l.trim().length > 10) || hostname;
+
+          let md = `---\ntitle: "${titleLine.slice(0, 100).replace(/"/g, '\\"')}"\n`;
+          md += `source: ${url}\n`;
+          md += `date: ${new Date().toISOString().slice(0, 10)}\n`;
+          md += `fetched: ${new Date().toISOString().slice(0, 10)}\n`;
+          md += `type: article\n`;
+          md += `status: raw\n`;
+          md += `fetch_method: agent-browser\n`;
+          md += `---\n\n`;
+          md += cleaned;
+
+          fs.writeFileSync(filepath, md);
+          manifest[url] = { status: 'fetched', file: `raw/${filename}`, type: 'article', fetch_method: 'agent-browser', fetched_at: new Date().toISOString() };
+          console.log(`  ✓ Saved via agent-browser → raw/${filename} (${cleaned.length} chars)`);
+          appendLog(`Ingested via agent-browser: ${url} → raw/${filename}`);
+          return;
+        }
+      } catch (browserErr) {
+        console.log(`  agent-browser failed: ${browserErr.message}`);
+      }
+
+      // Fallback 2: xAI Grok
       console.log(`  Falling back to xAI Grok...`);
       try {
-        const articleText = await fetchViaXaiGrok(url);
-        if (articleText) {
-          const filename = `${handle}-${tweetId}.md`;
+        const grokText = await fetchViaXaiGrok(url);
+        if (grokText && grokText.length > 100) {
+          const hostname = new URL(url).hostname.replace(/^www\./, '');
+          const pathSlug = slugify(new URL(url).pathname);
+          const filename = `${slugify(hostname)}-${pathSlug || 'index'}.md`;
           const filepath = path.join(RAW_DIR, filename);
-          fs.writeFileSync(filepath, articleToMarkdown(url, articleText, handle));
-          manifest[url] = { status: 'fetched', file: `raw/${filename}`, type: 'x_article_fallback', fetched_at: new Date().toISOString() };
-          console.log(`  ✓ Saved via Grok fallback → raw/${filename}`);
+
+          let md = `---\ntitle: "Article from ${hostname}"\n`;
+          md += `source: ${url}\n`;
+          md += `date: ${new Date().toISOString().slice(0, 10)}\n`;
+          md += `fetched: ${new Date().toISOString().slice(0, 10)}\n`;
+          md += `type: article\n`;
+          md += `status: raw\n`;
+          md += `fetch_method: grok_fallback\n`;
+          md += `---\n\n`;
+          md += grokText;
+
+          fs.writeFileSync(filepath, md);
+          manifest[url] = { status: 'fetched', file: `raw/${filename}`, type: 'article', fetch_method: 'grok_fallback', fetched_at: new Date().toISOString() };
+          console.log(`  ✓ Saved via Grok fallback → raw/${filename} (${grokText.length} chars)`);
           appendLog(`Ingested via Grok fallback: ${url} → raw/${filename}`);
           return;
         }
       } catch (grokErr) {
-        console.error(`  ✗ Both APIs failed. ScrapeCreators: ${err.message}. Grok: ${grokErr.message}`);
-        manifest[url] = { status: 'failed', error: `ScrapeCreators: ${err.message}; Grok: ${grokErr.message}`, fetched_at: new Date().toISOString() };
+        console.error(`  ✗ Grok fallback also failed: ${grokErr.message}`);
       }
+      manifest[url] = { status: 'failed', error: err.message, fetched_at: new Date().toISOString() };
     }
-  } else if (classified.type === 'web_article') {
-    // For non-X URLs, save a placeholder noting manual fetch needed
-    console.log(`  ⚠ Web article — manual fetch needed: ${url}`);
-    manifest[url] = { status: 'pending_manual', type: 'web_article', fetched_at: new Date().toISOString() };
   }
 }
 
