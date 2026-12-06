@@ -1,0 +1,1005 @@
+{
+ "generatedAt": "2026-12-04T07:32:16.561Z",
+ "meta": {
+  "markets": 2445,
+  "complete": 2445,
+  "notComplete": 0,
+  "stops": {
+   "end": 2445
+  },
+  "sumOverVolMedian": 1,
+  "sumOverVolMin": 1,
+  "sumOverVolMax": 1,
+  "eventsByFamilyTier": {
+   "soccer | T3 50k-500k": 246,
+   "soccer | T2 5k-50k": 333,
+   "soccer | T4 >=500k": 46,
+   "soccer | T1 <5k": 237,
+   "tennis | T1 <5k": 35,
+   "tennis | T2 5k-50k": 17,
+   "tennis | T3 50k-500k": 6
+  },
+  "versions": {
+   "v1": 2416,
+   "v2": 29
+  }
+ },
+ "rows": [
+  {
+   "fam": "soccer",
+   "tier": "all tiers",
+   "timing": "in-play",
+   "makerBuyPrice": "(0,0.20]",
+   "events": 832,
+   "trades": 92270,
+   "shares": 18102455,
+   "usd": 1373177,
+   "centsPerShare": -0.85,
+   "ci95": [
+    -3.19,
+    1.88
+   ],
+   "roiPct": -11.26
+  },
+  {
+   "fam": "soccer",
+   "tier": "all tiers",
+   "timing": "in-play",
+   "makerBuyPrice": "(0.20,0.50]",
+   "events": 755,
+   "trades": 69134,
+   "shares": 12158506,
+   "usd": 4161031,
+   "centsPerShare": -0.11,
+   "ci95": [
+    -4.42,
+    4.23
+   ],
+   "roiPct": -0.32
+  },
+  {
+   "fam": "soccer",
+   "tier": "all tiers",
+   "timing": "in-play",
+   "makerBuyPrice": "(0.50,0.80]",
+   "events": 736,
+   "trades": 69709,
+   "shares": 11812196,
+   "usd": 7840463,
+   "centsPerShare": 0.04,
+   "ci95": [
+    -4.3,
+    4.14
+   ],
+   "roiPct": 0.06
+  },
+  {
+   "fam": "soccer",
+   "tier": "all tiers",
+   "timing": "in-play",
+   "makerBuyPrice": "(0.80,1)",
+   "events": 806,
+   "trades": 69119,
+   "shares": 20028024,
+   "usd": 18896732,
+   "centsPerShare": 0.02,
+   "ci95": [
+    -3.63,
+    2.4
+   ],
+   "roiPct": 0.02
+  },
+  {
+   "fam": "soccer",
+   "tier": "all tiers",
+   "timing": "in-play",
+   "makerBuyPrice": "all prices",
+   "events": 847,
+   "trades": 300232,
+   "shares": 62101180,
+   "usd": 32271402,
+   "centsPerShare": -0.26,
+   "ci95": [
+    -1.12,
+    0.66
+   ],
+   "roiPct": -0.49
+  },
+  {
+   "fam": "soccer",
+   "tier": "all tiers",
+   "timing": "pre-match",
+   "makerBuyPrice": "(0,0.20]",
+   "events": 364,
+   "trades": 14407,
+   "shares": 3203029,
+   "usd": 380381,
+   "centsPerShare": 9.13,
+   "ci95": [
+    -8.65,
+    30.6
+   ],
+   "roiPct": 76.87
+  },
+  {
+   "fam": "soccer",
+   "tier": "all tiers",
+   "timing": "pre-match",
+   "makerBuyPrice": "(0.20,0.50]",
+   "events": 790,
+   "trades": 41821,
+   "shares": 12130531,
+   "usd": 4723566,
+   "centsPerShare": -10.02,
+   "ci95": [
+    -18.11,
+    -1.01
+   ],
+   "roiPct": -25.72
+  },
+  {
+   "fam": "soccer",
+   "tier": "all tiers",
+   "timing": "pre-match",
+   "makerBuyPrice": "(0.50,0.80]",
+   "events": 798,
+   "trades": 37398,
+   "shares": 10500845,
+   "usd": 6479427,
+   "centsPerShare": 5.15,
+   "ci95": [
+    -2.44,
+    12.83
+   ],
+   "roiPct": 8.35
+  },
+  {
+   "fam": "soccer",
+   "tier": "all tiers",
+   "timing": "pre-match",
+   "makerBuyPrice": "(0.80,1)",
+   "events": 301,
+   "trades": 9085,
+   "shares": 2050397,
+   "usd": 1843536,
+   "centsPerShare": -4.73,
+   "ci95": [
+    -22.62,
+    7.45
+   ],
+   "roiPct": -5.26
+  },
+  {
+   "fam": "soccer",
+   "tier": "all tiers",
+   "timing": "pre-match",
+   "makerBuyPrice": "all prices",
+   "events": 840,
+   "trades": 102711,
+   "shares": 27884802,
+   "usd": 13426910,
+   "centsPerShare": -1.72,
+   "ci95": [
+    -6.09,
+    2.74
+   ],
+   "roiPct": -3.56
+  },
+  {
+   "fam": "soccer",
+   "tier": "T1 <5k",
+   "timing": "all timing",
+   "makerBuyPrice": "all prices",
+   "events": 236,
+   "trades": 10067,
+   "shares": 422653,
+   "usd": 204413,
+   "centsPerShare": -0.61,
+   "ci95": [
+    -2.68,
+    1.49
+   ],
+   "roiPct": -1.27
+  },
+  {
+   "fam": "soccer",
+   "tier": "T1 <5k",
+   "timing": "in-play",
+   "makerBuyPrice": "(0,0.20]",
+   "events": 215,
+   "trades": 2773,
+   "shares": 106356,
+   "usd": 8344,
+   "centsPerShare": -3.91,
+   "ci95": [
+    -5.74,
+    -1.82
+   ],
+   "roiPct": -49.85
+  },
+  {
+   "fam": "soccer",
+   "tier": "T1 <5k",
+   "timing": "in-play",
+   "makerBuyPrice": "(0.20,0.50]",
+   "events": 161,
+   "trades": 1202,
+   "shares": 52037,
+   "usd": 17655,
+   "centsPerShare": 3.8,
+   "ci95": [
+    -7.02,
+    14.68
+   ],
+   "roiPct": 11.2
+  },
+  {
+   "fam": "soccer",
+   "tier": "T1 <5k",
+   "timing": "in-play",
+   "makerBuyPrice": "(0.50,0.80]",
+   "events": 149,
+   "trades": 1155,
+   "shares": 37611,
+   "usd": 25324,
+   "centsPerShare": -0.07,
+   "ci95": [
+    -8.3,
+    8.21
+   ],
+   "roiPct": -0.11
+  },
+  {
+   "fam": "soccer",
+   "tier": "T1 <5k",
+   "timing": "in-play",
+   "makerBuyPrice": "(0.80,1)",
+   "events": 187,
+   "trades": 1411,
+   "shares": 90508,
+   "usd": 85527,
+   "centsPerShare": 3.19,
+   "ci95": [
+    1.11,
+    4.8
+   ],
+   "roiPct": 3.38
+  },
+  {
+   "fam": "soccer",
+   "tier": "T1 <5k",
+   "timing": "in-play",
+   "makerBuyPrice": "all prices",
+   "events": 227,
+   "trades": 6541,
+   "shares": 286511,
+   "usd": 136850,
+   "centsPerShare": 0.24,
+   "ci95": [
+    -1.73,
+    2.57
+   ],
+   "roiPct": 0.49
+  },
+  {
+   "fam": "soccer",
+   "tier": "T1 <5k",
+   "timing": "pre-match",
+   "makerBuyPrice": "(0.20,0.50]",
+   "events": 192,
+   "trades": 1547,
+   "shares": 62033,
+   "usd": 24050,
+   "centsPerShare": -4.5,
+   "ci95": [
+    -12.18,
+    4.03
+   ],
+   "roiPct": -11.6
+  },
+  {
+   "fam": "soccer",
+   "tier": "T1 <5k",
+   "timing": "pre-match",
+   "makerBuyPrice": "(0.50,0.80]",
+   "events": 196,
+   "trades": 1438,
+   "shares": 51620,
+   "usd": 33246,
+   "centsPerShare": -0.78,
+   "ci95": [
+    -8.4,
+    7.01
+   ],
+   "roiPct": -1.21
+  },
+  {
+   "fam": "soccer",
+   "tier": "T1 <5k",
+   "timing": "pre-match",
+   "makerBuyPrice": "all prices",
+   "events": 216,
+   "trades": 3526,
+   "shares": 136142,
+   "usd": 67563,
+   "centsPerShare": -2.4,
+   "ci95": [
+    -6.58,
+    1.91
+   ],
+   "roiPct": -4.83
+  },
+  {
+   "fam": "soccer",
+   "tier": "T2 5k-50k",
+   "timing": "all timing",
+   "makerBuyPrice": "all prices",
+   "events": 333,
+   "trades": 66756,
+   "shares": 6243905,
+   "usd": 3055742,
+   "centsPerShare": 0.11,
+   "ci95": [
+    -0.97,
+    1.26
+   ],
+   "roiPct": 0.22
+  },
+  {
+   "fam": "soccer",
+   "tier": "T2 5k-50k",
+   "timing": "in-play",
+   "makerBuyPrice": "(0,0.20]",
+   "events": 325,
+   "trades": 19222,
+   "shares": 1631234,
+   "usd": 116116,
+   "centsPerShare": -1.13,
+   "ci95": [
+    -3.01,
+    1.11
+   ],
+   "roiPct": -15.91
+  },
+  {
+   "fam": "soccer",
+   "tier": "T2 5k-50k",
+   "timing": "in-play",
+   "makerBuyPrice": "(0.20,0.50]",
+   "events": 313,
+   "trades": 10144,
+   "shares": 806811,
+   "usd": 273295,
+   "centsPerShare": -5.21,
+   "ci95": [
+    -10.26,
+    0.02
+   ],
+   "roiPct": -15.38
+  },
+  {
+   "fam": "soccer",
+   "tier": "T2 5k-50k",
+   "timing": "in-play",
+   "makerBuyPrice": "(0.50,0.80]",
+   "events": 306,
+   "trades": 10742,
+   "shares": 830380,
+   "usd": 553744,
+   "centsPerShare": 3.77,
+   "ci95": [
+    -0.24,
+    7.6
+   ],
+   "roiPct": 5.65
+  },
+  {
+   "fam": "soccer",
+   "tier": "T2 5k-50k",
+   "timing": "in-play",
+   "makerBuyPrice": "(0.80,1)",
+   "events": 327,
+   "trades": 11334,
+   "shares": 1499740,
+   "usd": 1411524,
+   "centsPerShare": 1.08,
+   "ci95": [
+    -1.89,
+    3.32
+   ],
+   "roiPct": 1.14
+  },
+  {
+   "fam": "soccer",
+   "tier": "T2 5k-50k",
+   "timing": "in-play",
+   "makerBuyPrice": "all prices",
+   "events": 328,
+   "trades": 51442,
+   "shares": 4768166,
+   "usd": 2354679,
+   "centsPerShare": -0.27,
+   "ci95": [
+    -1.58,
+    0.94
+   ],
+   "roiPct": -0.55
+  },
+  {
+   "fam": "soccer",
+   "tier": "T2 5k-50k",
+   "timing": "pre-match",
+   "makerBuyPrice": "(0,0.20]",
+   "events": 144,
+   "trades": 2062,
+   "shares": 193042,
+   "usd": 16130,
+   "centsPerShare": -0.58,
+   "ci95": [
+    -5.55,
+    5.58
+   ],
+   "roiPct": -6.96
+  },
+  {
+   "fam": "soccer",
+   "tier": "T2 5k-50k",
+   "timing": "pre-match",
+   "makerBuyPrice": "(0.20,0.50]",
+   "events": 315,
+   "trades": 6526,
+   "shares": 631065,
+   "usd": 231681,
+   "centsPerShare": -2.05,
+   "ci95": [
+    -8.45,
+    4.96
+   ],
+   "roiPct": -5.58
+  },
+  {
+   "fam": "soccer",
+   "tier": "T2 5k-50k",
+   "timing": "pre-match",
+   "makerBuyPrice": "(0.50,0.80]",
+   "events": 317,
+   "trades": 5449,
+   "shares": 523061,
+   "usd": 334448,
+   "centsPerShare": 5.55,
+   "ci95": [
+    -1.96,
+    12.01
+   ],
+   "roiPct": 8.68
+  },
+  {
+   "fam": "soccer",
+   "tier": "T2 5k-50k",
+   "timing": "pre-match",
+   "makerBuyPrice": "(0.80,1)",
+   "events": 119,
+   "trades": 1277,
+   "shares": 128571,
+   "usd": 118805,
+   "centsPerShare": 3.76,
+   "ci95": [
+    0.67,
+    6.97
+   ],
+   "roiPct": 4.07
+  },
+  {
+   "fam": "soccer",
+   "tier": "T2 5k-50k",
+   "timing": "pre-match",
+   "makerBuyPrice": "all prices",
+   "events": 332,
+   "trades": 15314,
+   "shares": 1475740,
+   "usd": 701064,
+   "centsPerShare": 1.34,
+   "ci95": [
+    -1.36,
+    4.17
+   ],
+   "roiPct": 2.83
+  },
+  {
+   "fam": "soccer",
+   "tier": "T3 50k-500k",
+   "timing": "all timing",
+   "makerBuyPrice": "all prices",
+   "events": 246,
+   "trades": 194737,
+   "shares": 35828788,
+   "usd": 18255905,
+   "centsPerShare": -1.05,
+   "ci95": [
+    -2.15,
+    0.12
+   ],
+   "roiPct": -2.06
+  },
+  {
+   "fam": "soccer",
+   "tier": "T3 50k-500k",
+   "timing": "in-play",
+   "makerBuyPrice": "(0,0.20]",
+   "events": 246,
+   "trades": 45026,
+   "shares": 7381513,
+   "usd": 524095,
+   "centsPerShare": 0.72,
+   "ci95": [
+    -1.46,
+    3.12
+   ],
+   "roiPct": 10.07
+  },
+  {
+   "fam": "soccer",
+   "tier": "T3 50k-500k",
+   "timing": "in-play",
+   "makerBuyPrice": "(0.20,0.50]",
+   "events": 235,
+   "trades": 34305,
+   "shares": 5042173,
+   "usd": 1735399,
+   "centsPerShare": 1.36,
+   "ci95": [
+    -2.96,
+    5.79
+   ],
+   "roiPct": 3.96
+  },
+  {
+   "fam": "soccer",
+   "tier": "T3 50k-500k",
+   "timing": "in-play",
+   "makerBuyPrice": "(0.50,0.80]",
+   "events": 235,
+   "trades": 35545,
+   "shares": 4934295,
+   "usd": 3256811,
+   "centsPerShare": -3.03,
+   "ci95": [
+    -6.43,
+    0.55
+   ],
+   "roiPct": -4.59
+  },
+  {
+   "fam": "soccer",
+   "tier": "T3 50k-500k",
+   "timing": "in-play",
+   "makerBuyPrice": "(0.80,1)",
+   "events": 246,
+   "trades": 32713,
+   "shares": 8262218,
+   "usd": 7823877,
+   "centsPerShare": -0.59,
+   "ci95": [
+    -2.36,
+    0.92
+   ],
+   "roiPct": -0.63
+  },
+  {
+   "fam": "soccer",
+   "tier": "T3 50k-500k",
+   "timing": "in-play",
+   "makerBuyPrice": "all prices",
+   "events": 246,
+   "trades": 147589,
+   "shares": 25620199,
+   "usd": 13340183,
+   "centsPerShare": -0.3,
+   "ci95": [
+    -1.25,
+    0.63
+   ],
+   "roiPct": -0.58
+  },
+  {
+   "fam": "soccer",
+   "tier": "T3 50k-500k",
+   "timing": "pre-match",
+   "makerBuyPrice": "(0,0.20]",
+   "events": 128,
+   "trades": 7855,
+   "shares": 1310905,
+   "usd": 128603,
+   "centsPerShare": 1.83,
+   "ci95": [
+    -6.81,
+    15.22
+   ],
+   "roiPct": 18.6
+  },
+  {
+   "fam": "soccer",
+   "tier": "T3 50k-500k",
+   "timing": "pre-match",
+   "makerBuyPrice": "(0.20,0.50]",
+   "events": 239,
+   "trades": 17910,
+   "shares": 4093085,
+   "usd": 1616627,
+   "centsPerShare": -8.16,
+   "ci95": [
+    -16.34,
+    0.44
+   ],
+   "roiPct": -20.66
+  },
+  {
+   "fam": "soccer",
+   "tier": "T3 50k-500k",
+   "timing": "pre-match",
+   "makerBuyPrice": "(0.50,0.80]",
+   "events": 240,
+   "trades": 16360,
+   "shares": 4037243,
+   "usd": 2469601,
+   "centsPerShare": -0.41,
+   "ci95": [
+    -10.31,
+    8.79
+   ],
+   "roiPct": -0.66
+  },
+  {
+   "fam": "soccer",
+   "tier": "T3 50k-500k",
+   "timing": "pre-match",
+   "makerBuyPrice": "(0.80,1)",
+   "events": 103,
+   "trades": 5023,
+   "shares": 767357,
+   "usd": 700891,
+   "centsPerShare": 3.63,
+   "ci95": [
+    -0.9,
+    7.22
+   ],
+   "roiPct": 3.97
+  },
+  {
+   "fam": "soccer",
+   "tier": "T3 50k-500k",
+   "timing": "pre-match",
+   "makerBuyPrice": "all prices",
+   "events": 246,
+   "trades": 47148,
+   "shares": 10208589,
+   "usd": 4915722,
+   "centsPerShare": -2.93,
+   "ci95": [
+    -6.55,
+    0.52
+   ],
+   "roiPct": -6.08
+  },
+  {
+   "fam": "soccer",
+   "tier": "T4 >=500k",
+   "timing": "all timing",
+   "makerBuyPrice": "all prices",
+   "events": 46,
+   "trades": 131383,
+   "shares": 47490636,
+   "usd": 24182252,
+   "centsPerShare": -0.56,
+   "ci95": [
+    -3.22,
+    1.65
+   ],
+   "roiPct": -1.1
+  },
+  {
+   "fam": "soccer",
+   "tier": "T4 >=500k",
+   "timing": "in-play",
+   "makerBuyPrice": "(0,0.20]",
+   "events": 46,
+   "trades": 25249,
+   "shares": 8983352,
+   "usd": 724621,
+   "centsPerShare": -2.06,
+   "ci95": [
+    -6.15,
+    3.68
+   ],
+   "roiPct": -25.51
+  },
+  {
+   "fam": "soccer",
+   "tier": "T4 >=500k",
+   "timing": "in-play",
+   "makerBuyPrice": "(0.20,0.50]",
+   "events": 46,
+   "trades": 23483,
+   "shares": 6257485,
+   "usd": 2134681,
+   "centsPerShare": -0.67,
+   "ci95": [
+    -8.65,
+    6.53
+   ],
+   "roiPct": -1.96
+  },
+  {
+   "fam": "soccer",
+   "tier": "T4 >=500k",
+   "timing": "in-play",
+   "makerBuyPrice": "(0.50,0.80]",
+   "events": 46,
+   "trades": 22267,
+   "shares": 6009910,
+   "usd": 4004584,
+   "centsPerShare": 2.05,
+   "ci95": [
+    -5.36,
+    10.7
+   ],
+   "roiPct": 3.07
+  },
+  {
+   "fam": "soccer",
+   "tier": "T4 >=500k",
+   "timing": "in-play",
+   "makerBuyPrice": "(0.80,1)",
+   "events": 46,
+   "trades": 23661,
+   "shares": 10175558,
+   "usd": 9575805,
+   "centsPerShare": 0.33,
+   "ci95": [
+    -6.75,
+    4.54
+   ],
+   "roiPct": 0.35
+  },
+  {
+   "fam": "soccer",
+   "tier": "T4 >=500k",
+   "timing": "in-play",
+   "makerBuyPrice": "all prices",
+   "events": 46,
+   "trades": 94660,
+   "shares": 31426305,
+   "usd": 16439691,
+   "centsPerShare": -0.22,
+   "ci95": [
+    -1.66,
+    1.32
+   ],
+   "roiPct": -0.42
+  },
+  {
+   "fam": "soccer",
+   "tier": "T4 >=500k",
+   "timing": "pre-match",
+   "makerBuyPrice": "(0.20,0.50]",
+   "events": 44,
+   "trades": 15838,
+   "shares": 7344347,
+   "usd": 2851207,
+   "centsPerShare": -11.78,
+   "ci95": [
+    -24.06,
+    1.54
+   ],
+   "roiPct": -30.35
+  },
+  {
+   "fam": "soccer",
+   "tier": "T4 >=500k",
+   "timing": "pre-match",
+   "makerBuyPrice": "(0.50,0.80]",
+   "events": 45,
+   "trades": 14151,
+   "shares": 5888921,
+   "usd": 3642132,
+   "centsPerShare": 8.98,
+   "ci95": [
+    -3.59,
+    21.67
+   ],
+   "roiPct": 14.52
+  },
+  {
+   "fam": "soccer",
+   "tier": "T4 >=500k",
+   "timing": "pre-match",
+   "makerBuyPrice": "all prices",
+   "events": 46,
+   "trades": 36723,
+   "shares": 16064331,
+   "usd": 7742561,
+   "centsPerShare": -1.22,
+   "ci95": [
+    -8.33,
+    5.52
+   ],
+   "roiPct": -2.54
+  },
+  {
+   "fam": "tennis",
+   "tier": "all tiers",
+   "timing": "in-play",
+   "makerBuyPrice": "(0,0.20]",
+   "events": 56,
+   "trades": 1186,
+   "shares": 264363,
+   "usd": 17013,
+   "centsPerShare": -6.32,
+   "ci95": [
+    -8.2,
+    -4.41
+   ],
+   "roiPct": -98.26
+  },
+  {
+   "fam": "tennis",
+   "tier": "all tiers",
+   "timing": "in-play",
+   "makerBuyPrice": "(0.20,0.50]",
+   "events": 36,
+   "trades": 1982,
+   "shares": 550108,
+   "usd": 204991,
+   "centsPerShare": -6.94,
+   "ci95": [
+    -22.4,
+    11.54
+   ],
+   "roiPct": -18.61
+  },
+  {
+   "fam": "tennis",
+   "tier": "all tiers",
+   "timing": "in-play",
+   "makerBuyPrice": "(0.50,0.80]",
+   "events": 38,
+   "trades": 1544,
+   "shares": 399923,
+   "usd": 254165,
+   "centsPerShare": 12.88,
+   "ci95": [
+    -5.7,
+    27.13
+   ],
+   "roiPct": 20.26
+  },
+  {
+   "fam": "tennis",
+   "tier": "all tiers",
+   "timing": "in-play",
+   "makerBuyPrice": "(0.80,1)",
+   "events": 56,
+   "trades": 921,
+   "shares": 417041,
+   "usd": 395863,
+   "centsPerShare": 3.88,
+   "ci95": [
+    0.27,
+    7.17
+   ],
+   "roiPct": 4.09
+  },
+  {
+   "fam": "tennis",
+   "tier": "all tiers",
+   "timing": "in-play",
+   "makerBuyPrice": "all prices",
+   "events": 58,
+   "trades": 5633,
+   "shares": 1631435,
+   "usd": 872033,
+   "centsPerShare": 0.79,
+   "ci95": [
+    -3.56,
+    4.42
+   ],
+   "roiPct": 1.47
+  },
+  {
+   "fam": "tennis",
+   "tier": "all tiers",
+   "timing": "pre-match",
+   "makerBuyPrice": "(0.20,0.50]",
+   "events": 36,
+   "trades": 501,
+   "shares": 49203,
+   "usd": 19008,
+   "centsPerShare": 18.65,
+   "ci95": [
+    -29.1,
+    42.84
+   ],
+   "roiPct": 48.27
+  },
+  {
+   "fam": "tennis",
+   "tier": "all tiers",
+   "timing": "pre-match",
+   "makerBuyPrice": "(0.50,0.80]",
+   "events": 35,
+   "trades": 472,
+   "shares": 67805,
+   "usd": 45137,
+   "centsPerShare": -16.86,
+   "ci95": [
+    -49.79,
+    24.92
+   ],
+   "roiPct": -25.32
+  },
+  {
+   "fam": "tennis",
+   "tier": "all tiers",
+   "timing": "pre-match",
+   "makerBuyPrice": "all prices",
+   "events": 55,
+   "trades": 1178,
+   "shares": 142919,
+   "usd": 72480,
+   "centsPerShare": -2.04,
+   "ci95": [
+    -18.66,
+    6.23
+   ],
+   "roiPct": -4.01
+  },
+  {
+   "fam": "tennis",
+   "tier": "T1 <5k",
+   "timing": "all timing",
+   "makerBuyPrice": "all prices",
+   "events": 35,
+   "trades": 941,
+   "shares": 69468,
+   "usd": 33149,
+   "centsPerShare": 1.91,
+   "ci95": [
+    -3.52,
+    7.41
+   ],
+   "roiPct": 4
+  },
+  {
+   "fam": "tennis",
+   "tier": "T1 <5k",
+   "timing": "in-play",
+   "makerBuyPrice": "all prices",
+   "events": 35,
+   "trades": 551,
+   "shares": 51557,
+   "usd": 25801,
+   "centsPerShare": 2.06,
+   "ci95": [
+    -3.59,
+    8.62
+   ],
+   "roiPct": 4.12
+  },
+  {
+   "fam": "tennis",
+   "tier": "T1 <5k",
+   "timing": "pre-match",
+   "makerBuyPrice": "all prices",
+   "events": 32,
+   "trades": 390,
+   "shares": 17911,
+   "usd": 7348,
+   "centsPerShare": 1.47,
+   "ci95": [
+    -12.55,
+    16.6
+   ],
+   "roiPct": 3.58
+  }
+ ]
+}

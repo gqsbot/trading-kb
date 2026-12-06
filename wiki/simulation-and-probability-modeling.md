@@ -2,7 +2,8 @@
 title: "Simulation & Probability Modeling for Prediction Markets"
 type: wiki
 tags: [monte-carlo, importance-sampling, particle-filters, copulas, agent-based-modeling, prediction-markets, variance-reduction]
-sources: [raw/gemchange_ltd-2027744530124951831.md]
+sources: [raw/gemchange_ltd-2027744530124951831.md, raw/Mikocrypto11-2127276086677700915.md]
+source_count: 2
 last_compiled: 2026-04-12
 ---
 
@@ -55,6 +56,10 @@ Three techniques combine multiplicatively with all Monte Carlo methods above:
 3. **Stratified Sampling (Divide and Conquer):** Partition the probability space into J strata, sample within each, and combine. Variance is always less than or equal to crude MC (by the law of total variance), with maximum gain from Neyman allocation: oversample strata with high variance.
 
 Stacking all three -- antithetic variates inside each stratum with control variate correction -- routinely achieves 100-500x variance reduction over crude Monte Carlo. This is described as "table stakes" for production systems.
+
+### Path-Dependent Example: Two-Leg In-Play Trades
+
+Endpoint simulation cannot price a strategy whose second leg depends on the path. For a tennis wallet that buys one player and later the other, the pair cost is fixed only when the second leg fills, and results split sharply on it: +21.8% before fees below $1, and -5.4% at or above it. [Source: Mikocrypto11-2127276086677700915.md; image 2127276086677700915_1.png] Conditioning a backtest on the final pair cost would be look-ahead bias. A simulation should draw full in-play price paths, model second-leg fill probability and delay, and score every started pair. See [Tennis In-Play Two-Sided Trading](tennis-in-play-two-sided-trading.md).
 
 ## Copulas: Modeling Tail Dependence
 
@@ -118,10 +123,13 @@ A complete production system layers five components:
 ## Sources
 
 - [raw/gemchange_ltd-2027744530124951831.md](../raw/gemchange_ltd-2027744530124951831.md) — Complete simulation stack from Monte Carlo foundations through importance sampling, particle filters, copulas, agent-based modeling, and production architecture. Includes runnable Python code for each layer. Post had 6,600 likes, 26,337 bookmarks, and 3.8M views.
+- [raw/Mikocrypto11-2127276086677700915.md](../raw/Mikocrypto11-2127276086677700915.md) -- PnL by pair cost for a two-leg in-play strategy, used here as a path-dependence example
 
 ## Related
 
 - [weather-trading-bots.md](weather-trading-bots.md) — Weather bots use simpler probability models but share the same Polymarket execution layer; Monte Carlo Dropout in LSTM models echoes the variance estimation techniques covered here
+- [Tennis In-Play Two-Sided Trading](tennis-in-play-two-sided-trading.md) -- A path-dependent two-leg strategy where conditioning on the final pair cost would be look-ahead bias
+- [Maker Edge Map from the Public Tape](maker-edge-map-from-the-public-tape.md) -- What the tape cannot show (own queue position, own fills) and so must be modeled [Source: generated exploration 2026-12-04]
 
 ## Open Questions
 

@@ -42,12 +42,13 @@
   "https://x.com/runes_leo/status/2040805394021589090?s=20": {
     "status": "fetched",
     "file": "raw/runes_leo-2040805394021589090.md",
-    "type": "tweet",
-    "credits_used": 1,
+    "type": "x_article",
+    "source_method": "x_api_v2_article_plain_text",
     "links_found": [
-      "http://x.com/i/article/2040448466636439552"
+      "https://x.com/i/article/2040448466636439552"
     ],
-    "fetched_at": "2026-04-13T05:26:52.628Z"
+    "fetched_at": "2026-12-02T05:14:32.464Z",
+    "replies_fetched": 25
   },
   "https://x.com/gemchange_ltd/status/2027744530124951831?s=20": {
     "status": "fetched",
@@ -136,5 +137,62 @@
       "http://x.com/i/article/2030275665493204993"
     ],
     "fetched_at": "2026-04-13T05:27:09.248Z"
+  },
+  "https://x.com/qwerty_ytrevvq/status/2002825218453356843?s=20": {
+    "status": "fetched",
+    "file": "raw/qwerty_ytrevvq-2002825218453356843.md",
+    "type": "tweet",
+    "credits_used": 1,
+    "links_found": [
+      "https://polymarket.com/@VvVv?via=qwerty"
+    ],
+    "fetched_at": "2026-04-13T06:20:02.129Z"
+  },
+  "https://x.com/0x_Discover/status/2039266206377488463?s=20": {
+    "status": "fetched",
+    "file": "raw/0x_Discover-2039266206377488463.md",
+    "type": "tweet",
+    "credits_used": 1,
+    "links_found": [
+      "http://x.com/i/article/2039265226336452608"
+    ],
+    "fetched_at": "2026-04-13T07:06:31.997Z"
+  },
+  "https://x.com/Chris_Worsey/status/2031821234795659717?s=20": {
+    "status": "fetched",
+    "file": "raw/Chris_Worsey-2031821234795659717.md",
+    "type": "tweet",
+    "credits_used": 1,
+    "links_found": [
+      "https://github.com/chrisworsey55/atlas-gic"
+    ],
+    "fetched_at": "2026-04-13T07:23:33.921Z"
+  },
+  "https://github.com/chrisworsey55/atlas-gic": {
+    "status": "fetched",
+    "file": "raw/chrisworsey55-atlas-gic.md",
+    "type": "github",
+    "branch": "main",
+    "fetched_at": "2026-04-13T07:28:41.119Z"
+  },
+  "https://x.com/runes_leo/status/2026824251165258235?s=20": {
+    "status": "fetched",
+    "file": "raw/runes_leo-2026824251165258235.md",
+    "type": "x_article",
+    "source_method": "x_api_v2_article_plain_text",
+    "links_found": [
+      "https://x.com/i/article/2026306933029036032"
+    ],
+    "fetched_at": "2026-12-02T05:14:28.080Z",
+    "replies_fetched": 43
+  },
+  "https://x.com/Mikocrypto11/status/2127276086677700915?s=20": {
+    "status": "fetched",
+    "file": "raw/Mikocrypto11-2127276086677700915.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [],
+    "fetched_at": "2026-12-02T05:14:24.027Z",
+    "replies_fetched": 20
   }
 }

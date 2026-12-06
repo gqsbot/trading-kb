@@ -20,3 +20,37 @@ Append-only log of all ingest, compile, and query operations.
 - **2026-04-13T05:27:09.249Z** — Ingested tweet: https://x.com/Mikocrypto11/status/2030499843819368666?s=20 → raw/Mikocrypto11-2030499843819368666.md
 - **2026-04-13T05:27:09.250Z** — Batch ingest complete: 14 fetched, 0 skipped, 0 failed from 14 URLs
 - **2026-04-13T05:55:13Z** — Compiled 14 sources into 8 wiki articles. 8 new articles, 0 updated. 0 health issues.
+
+- **2026-04-13T06:07:15Z** — Query answered: 'What are the main approaches to Polymarket arbitrage?' → outputs/2026-04-13-answer-what-are-the-main-approaches-to-polymarket-arbitra.md (4 sources cited)
+
+- **2026-04-13T06:20:02.129Z** — Ingested tweet: https://x.com/qwerty_ytrevvq/status/2002825218453356843?s=20 → raw/qwerty_ytrevvq-2002825218453356843.md
+- **2026-04-13T06:20:02.131Z** — Batch ingest complete: 1 fetched, 0 skipped, 0 failed from 1 URLs
+- **2026-04-13T06:22:45Z** — Compiled 1 source into 1 article. 0 new articles, 1 updated (polymarket-trading-strategies.md). 0 health issues.
+
+- **2026-04-13T07:06:31.997Z** — Ingested tweet: https://x.com/0x_Discover/status/2039266206377488463?s=20 → raw/0x_Discover-2039266206377488463.md
+- **2026-04-13T07:06:32.000Z** — Batch ingest complete: 1 fetched, 0 skipped, 0 failed from 1 URLs
+- **2026-04-13T07:18:19Z** — Compiled 1 source into 1 article. 1 new article (latency-arbitrage-bots.md), 0 updated. 0 health issues.
+
+- **2026-04-13T07:23:33.921Z** — Ingested tweet: https://x.com/Chris_Worsey/status/2031821234795659717?s=20 → raw/Chris_Worsey-2031821234795659717.md
+- **2026-04-13T07:23:33.924Z** — Batch ingest complete: 1 fetched, 0 skipped, 0 failed from 1 URLs
+- **2026-04-13T07:28:41.120Z** — Ingested GitHub: https://github.com/chrisworsey55/atlas-gic → raw/chrisworsey55-atlas-gic.md
+- **2026-04-13T07:28:41.121Z** — Batch ingest complete: 1 fetched, 0 skipped, 0 failed from 1 URLs
+- **2026-04-13T07:30:39.626Z** — Ingested tweet: https://x.com/runes_leo/status/2026824251165258235?s=20 → raw/runes_leo-2026824251165258235.md
+- **2026-04-13T07:30:39.628Z** — Batch ingest complete: 1 fetched, 0 skipped, 0 failed from 1 URLs
+- **2026-04-13T07:37:35Z** — Compiled 3 sources into 2 articles. 0 new articles, 2 updated (autoresearch-and-ai-agents.md, polymarket-trading-strategies.md). 0 health issues.
+
+- **2026-04-13T08:09:10Z** — Generated GPT-5.4 Pro mega-prompt: outputs/2026-04-13-READY-gpt54-mega-prompt.md (16,186 words, ~21K tokens, 9 wiki articles inlined)
+
+- **2026-04-14T02:15:45Z** — Generated structured critique for GPT-5.4 Pro: 4 critical, 6 high, 10 medium issues + 25 drill-down questions. Synthesized from 5 parallel expert reviewers.
+
+- **2026-12-01T07:25:07.388Z** — Ingested X Article via xai_grok_fallback (ScrapeCreators down): https://x.com/Mikocrypto11/status/2127276086677700915?s=20 → raw/Mikocrypto11-2127276086677700915.md
+- **2026-12-01T07:25:07.390Z** — Batch ingest complete: 1 fetched, 0 skipped, 0 failed from 1 URLs
+- **2026-12-01T07:46:11Z** — Compiled 1 source (post + attached image) into 9 articles. 1 new article (tennis-in-play-two-sided-trading.md), 8 updated. 32 health issues (38 before; all remaining are pre-existing classes). 2 contradictions recorded.
+
+- **2026-12-02T05:14:24.028Z** — Re-fetched tweet via x_api_v2_note_tweet_text: https://x.com/Mikocrypto11/status/2127276086677700915?s=20 → raw/Mikocrypto11-2127276086677700915.md (20 replies)
+- **2026-12-02T05:14:28.081Z** — Re-fetched X Article via x_api_v2_article_plain_text: https://x.com/runes_leo/status/2026824251165258235?s=20 → raw/runes_leo-2026824251165258235.md (43 replies)
+- **2026-12-02T05:14:32.464Z** — Re-fetched X Article via x_api_v2_article_plain_text: https://x.com/runes_leo/status/2040805394021589090?s=20 → raw/runes_leo-2040805394021589090.md (25 replies)
+- **2026-12-02T05:14:32.466Z** — Batch ingest complete: 3 fetched, 0 skipped, 0 failed from 3 URLs
+- **2026-12-02T05:26:44.000Z** — Re-fetched 3 X sources through X API v2 with replies: Mikocrypto11-2127276086677700915 (20 replies, plus a video thumbnail showing the wallet profile), runes_leo-2026824251165258235 (43 replies) and runes_leo-2040805394021589090 (25 replies). The two runes_leo files had been Grok reconstructions with UTF-8 damage; the wiki claims drawn from them were checked against the real text and none changed. Compiled the replies and the profile screenshot into 5 articles (tennis-in-play-two-sided-trading, polymarket-trading-strategies, latency-arbitrage-bots, competitive-landscape-market-evolution, data-infrastructure-production-systems). New contradiction: what kind of rebates the tennis wallet earned (post: liquidity; one reply: taker; another: maker). Corrected a reply misreading: the profile 10,913 is markets traded, not trades. 0 uncompiled; 32 health issues.
+- **2026-12-04T07:45:00Z** — Exploration: 10 wiki articles read; public-data measurements of football flow timing (143 fixtures, 348,355 trades), two wallet tear-downs (thestingsnake, RN1), a maker edge map and a seven-day census. Found 5 connections and 3 wiki contradictions (none written to the wiki). 0 new wiki pages. Saved to outputs/explore-2026-12-04.md with data in outputs/explore-2026-12-04-data/.
+- **2026-12-05T00:22:26Z** — Exploration follow-up: the operator chose (a) for all five connections. Created 5 generated wiki pages (in-play-sports-flow-and-maker-fills, fees-rebates-and-who-keeps-the-spread, order-caps-choose-the-price-band, maker-edge-map-from-the-public-tape, niche-selection-by-learning-rate) and added 22 backlink lines to the Related sections of 9 existing articles. The 3 contradictions are presented in the new pages with both readings; none is resolved. Index regenerated (15 articles); health check shows 0 errors. Recorded in outputs/explore-2026-12-04.md § 8.

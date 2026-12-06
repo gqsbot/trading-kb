@@ -1,0 +1,787 @@
+{
+ "generatedAt": "2026-12-04T07:13:06.872Z",
+ "inputs": "C:\\Users\\dunliu\\AppData\\Local\\Temp\\claude\\af9455b6e817bf53\\1c98daac-a15d-4193-82bd-8e7373f90168\\scratchpad\\flow",
+ "fixtures": 143,
+ "legsRead": 429,
+ "trades": 347275,
+ "controls": {
+  "missingFiles": 0,
+  "winnerSumNot1": 0,
+  "badOutcome": 0,
+  "noBand": 0
+ },
+ "bootstrap": {
+  "resamples": 2000,
+  "unit": "fixture"
+ },
+ "rows": [
+  {
+   "period": "pre >2h",
+   "band": "(0,0.20]",
+   "side": "maker LONG yes (buys from YES-sellers / NO-buyers)",
+   "fixturesWithFlow": 81,
+   "trades": 4728,
+   "shares": 1832362,
+   "makerPnlUsd": 100018,
+   "centsPerShare": 5.46,
+   "ci95": [
+    -2.37,
+    25.52
+   ],
+   "roiOnCapitalPct": 86.4,
+   "takerFeeCentsPerShare": 0.28
+  },
+  {
+   "period": "pre >2h",
+   "band": "(0,0.20]",
+   "side": "maker SHORT yes (sells to YES-buyers)",
+   "fixturesWithFlow": 74,
+   "trades": 4803,
+   "shares": 1493849,
+   "makerPnlUsd": -156538,
+   "centsPerShare": -10.48,
+   "ci95": [
+    -23.88,
+    0.61
+   ],
+   "roiOnCapitalPct": -11.61,
+   "takerFeeCentsPerShare": 0.43
+  },
+  {
+   "period": "pre >2h",
+   "band": "(0.20,0.50]",
+   "side": "maker LONG yes (buys from YES-sellers / NO-buyers)",
+   "fixturesWithFlow": 95,
+   "trades": 7368,
+   "shares": 2644118,
+   "makerPnlUsd": 6872,
+   "centsPerShare": 0.26,
+   "ci95": [
+    -20.1,
+    18.52
+   ],
+   "roiOnCapitalPct": 0.65,
+   "takerFeeCentsPerShare": 1.17
+  },
+  {
+   "period": "pre >2h",
+   "band": "(0.20,0.50]",
+   "side": "maker SHORT yes (sells to YES-buyers)",
+   "fixturesWithFlow": 103,
+   "trades": 15845,
+   "shares": 4074570,
+   "makerPnlUsd": 58136,
+   "centsPerShare": 1.43,
+   "ci95": [
+    -7.99,
+    11.49
+   ],
+   "roiOnCapitalPct": 2.3,
+   "takerFeeCentsPerShare": 1.14
+  },
+  {
+   "period": "pre >2h",
+   "band": "(0.50,0.80]",
+   "side": "maker LONG yes (buys from YES-sellers / NO-buyers)",
+   "fixturesWithFlow": 82,
+   "trades": 3804,
+   "shares": 1265538,
+   "makerPnlUsd": -106311,
+   "centsPerShare": -8.4,
+   "ci95": [
+    -29.43,
+    13.66
+   ],
+   "roiOnCapitalPct": -13.26,
+   "takerFeeCentsPerShare": 1.13
+  },
+  {
+   "period": "pre >2h",
+   "band": "(0.50,0.80]",
+   "side": "maker SHORT yes (sells to YES-buyers)",
+   "fixturesWithFlow": 88,
+   "trades": 16841,
+   "shares": 2647918,
+   "makerPnlUsd": 333584,
+   "centsPerShare": 12.6,
+   "ci95": [
+    -7.57,
+    30.46
+   ],
+   "roiOnCapitalPct": 34.99,
+   "takerFeeCentsPerShare": 1.13
+  },
+  {
+   "period": "pre >2h",
+   "band": "(0.80,1)",
+   "side": "maker LONG yes (buys from YES-sellers / NO-buyers)",
+   "fixturesWithFlow": 14,
+   "trades": 946,
+   "shares": 810946,
+   "makerPnlUsd": -54006,
+   "centsPerShare": -6.66,
+   "ci95": [
+    -46.73,
+    15.46
+   ],
+   "roiOnCapitalPct": -7.74,
+   "takerFeeCentsPerShare": 0.59
+  },
+  {
+   "period": "pre >2h",
+   "band": "(0.80,1)",
+   "side": "maker SHORT yes (sells to YES-buyers)",
+   "fixturesWithFlow": 17,
+   "trades": 4741,
+   "shares": 2199665,
+   "makerPnlUsd": -125374,
+   "centsPerShare": -5.7,
+   "ci95": [
+    -15.56,
+    27.15
+   ],
+   "roiOnCapitalPct": -42.83,
+   "takerFeeCentsPerShare": 0.57
+  },
+  {
+   "period": "pre 2h-30m",
+   "band": "(0,0.20]",
+   "side": "maker LONG yes (buys from YES-sellers / NO-buyers)",
+   "fixturesWithFlow": 76,
+   "trades": 1453,
+   "shares": 523663,
+   "makerPnlUsd": -14073,
+   "centsPerShare": -2.69,
+   "ci95": [
+    -7.22,
+    3.29
+   ],
+   "roiOnCapitalPct": -30.64,
+   "takerFeeCentsPerShare": 0.39
+  },
+  {
+   "period": "pre 2h-30m",
+   "band": "(0,0.20]",
+   "side": "maker SHORT yes (sells to YES-buyers)",
+   "fixturesWithFlow": 73,
+   "trades": 1460,
+   "shares": 1212936,
+   "makerPnlUsd": -12599,
+   "centsPerShare": -1.04,
+   "ci95": [
+    -16.02,
+    6.67
+   ],
+   "roiOnCapitalPct": -1.15,
+   "takerFeeCentsPerShare": 0.43
+  },
+  {
+   "period": "pre 2h-30m",
+   "band": "(0.20,0.50]",
+   "side": "maker LONG yes (buys from YES-sellers / NO-buyers)",
+   "fixturesWithFlow": 92,
+   "trades": 2261,
+   "shares": 6713868,
+   "makerPnlUsd": -271116,
+   "centsPerShare": -4.04,
+   "ci95": [
+    -28.23,
+    32.43
+   ],
+   "roiOnCapitalPct": -10.84,
+   "takerFeeCentsPerShare": 1.13
+  },
+  {
+   "period": "pre 2h-30m",
+   "band": "(0.20,0.50]",
+   "side": "maker SHORT yes (sells to YES-buyers)",
+   "fixturesWithFlow": 99,
+   "trades": 4924,
+   "shares": 5063285,
+   "makerPnlUsd": 92214,
+   "centsPerShare": 1.82,
+   "ci95": [
+    -25.87,
+    31.42
+   ],
+   "roiOnCapitalPct": 3.13,
+   "takerFeeCentsPerShare": 1.19
+  },
+  {
+   "period": "pre 2h-30m",
+   "band": "(0.50,0.80]",
+   "side": "maker LONG yes (buys from YES-sellers / NO-buyers)",
+   "fixturesWithFlow": 74,
+   "trades": 1208,
+   "shares": 1738551,
+   "makerPnlUsd": 68977,
+   "centsPerShare": 3.97,
+   "ci95": [
+    -17.3,
+    23.41
+   ],
+   "roiOnCapitalPct": 6.21,
+   "takerFeeCentsPerShare": 1.12
+  },
+  {
+   "period": "pre 2h-30m",
+   "band": "(0.50,0.80]",
+   "side": "maker SHORT yes (sells to YES-buyers)",
+   "fixturesWithFlow": 79,
+   "trades": 4999,
+   "shares": 3386112,
+   "makerPnlUsd": -702568,
+   "centsPerShare": -20.75,
+   "ci95": [
+    -31.58,
+    7.48
+   ],
+   "roiOnCapitalPct": -57.45,
+   "takerFeeCentsPerShare": 1.13
+  },
+  {
+   "period": "pre 2h-30m",
+   "band": "(0.80,1)",
+   "side": "maker LONG yes (buys from YES-sellers / NO-buyers)",
+   "fixturesWithFlow": 11,
+   "trades": 161,
+   "shares": 324186,
+   "makerPnlUsd": 30008,
+   "centsPerShare": 9.26,
+   "ci95": [
+    -2.45,
+    15.83
+   ],
+   "roiOnCapitalPct": 10.39,
+   "takerFeeCentsPerShare": 0.48
+  },
+  {
+   "period": "pre 2h-30m",
+   "band": "(0.80,1)",
+   "side": "maker SHORT yes (sells to YES-buyers)",
+   "fixturesWithFlow": 12,
+   "trades": 926,
+   "shares": 1083050,
+   "makerPnlUsd": 319177,
+   "centsPerShare": 29.47,
+   "ci95": [
+    -14.65,
+    85.25
+   ],
+   "roiOnCapitalPct": 269.31,
+   "takerFeeCentsPerShare": 0.48
+  },
+  {
+   "period": "pre last 30m",
+   "band": "(0,0.20]",
+   "side": "maker LONG yes (buys from YES-sellers / NO-buyers)",
+   "fixturesWithFlow": 77,
+   "trades": 1853,
+   "shares": 949767,
+   "makerPnlUsd": 17761,
+   "centsPerShare": 1.87,
+   "ci95": [
+    -7.71,
+    14.45
+   ],
+   "roiOnCapitalPct": 14.91,
+   "takerFeeCentsPerShare": 0.53
+  },
+  {
+   "period": "pre last 30m",
+   "band": "(0,0.20]",
+   "side": "maker SHORT yes (sells to YES-buyers)",
+   "fixturesWithFlow": 73,
+   "trades": 1493,
+   "shares": 1468953,
+   "makerPnlUsd": 56291,
+   "centsPerShare": 3.83,
+   "ci95": [
+    -12.32,
+    8.7
+   ],
+   "roiOnCapitalPct": 4.25,
+   "takerFeeCentsPerShare": 0.44
+  },
+  {
+   "period": "pre last 30m",
+   "band": "(0.20,0.50]",
+   "side": "maker LONG yes (buys from YES-sellers / NO-buyers)",
+   "fixturesWithFlow": 93,
+   "trades": 3071,
+   "shares": 1949271,
+   "makerPnlUsd": -318792,
+   "centsPerShare": -16.35,
+   "ci95": [
+    -25.35,
+    -3.36
+   ],
+   "roiOnCapitalPct": -45.9,
+   "takerFeeCentsPerShare": 1.1
+  },
+  {
+   "period": "pre last 30m",
+   "band": "(0.20,0.50]",
+   "side": "maker SHORT yes (sells to YES-buyers)",
+   "fixturesWithFlow": 98,
+   "trades": 5907,
+   "shares": 4711835,
+   "makerPnlUsd": 388096,
+   "centsPerShare": 8.24,
+   "ci95": [
+    -13.07,
+    25.82
+   ],
+   "roiOnCapitalPct": 14.14,
+   "takerFeeCentsPerShare": 1.18
+  },
+  {
+   "period": "pre last 30m",
+   "band": "(0.50,0.80]",
+   "side": "maker LONG yes (buys from YES-sellers / NO-buyers)",
+   "fixturesWithFlow": 77,
+   "trades": 1809,
+   "shares": 1239436,
+   "makerPnlUsd": 202615,
+   "centsPerShare": 16.35,
+   "ci95": [
+    -8.94,
+    30.35
+   ],
+   "roiOnCapitalPct": 26.02,
+   "takerFeeCentsPerShare": 1.13
+  },
+  {
+   "period": "pre last 30m",
+   "band": "(0.50,0.80]",
+   "side": "maker SHORT yes (sells to YES-buyers)",
+   "fixturesWithFlow": 77,
+   "trades": 5830,
+   "shares": 3230076,
+   "makerPnlUsd": -153161,
+   "centsPerShare": -4.74,
+   "ci95": [
+    -20.86,
+    13.73
+   ],
+   "roiOnCapitalPct": -12.91,
+   "takerFeeCentsPerShare": 1.12
+  },
+  {
+   "period": "pre last 30m",
+   "band": "(0.80,1)",
+   "side": "maker LONG yes (buys from YES-sellers / NO-buyers)",
+   "fixturesWithFlow": 10,
+   "trades": 216,
+   "shares": 286584,
+   "makerPnlUsd": -175169,
+   "centsPerShare": -61.12,
+   "ci95": [
+    -87.08,
+    15.61
+   ],
+   "roiOnCapitalPct": -68.16,
+   "takerFeeCentsPerShare": 0.46
+  },
+  {
+   "period": "pre last 30m",
+   "band": "(0.80,1)",
+   "side": "maker SHORT yes (sells to YES-buyers)",
+   "fixturesWithFlow": 11,
+   "trades": 1159,
+   "shares": 716017,
+   "makerPnlUsd": 289467,
+   "centsPerShare": 40.43,
+   "ci95": [
+    -14.64,
+    70.47
+   ],
+   "roiOnCapitalPct": 335.19,
+   "takerFeeCentsPerShare": 0.53
+  },
+  {
+   "period": "PRE to fence (K-30m)",
+   "band": "(0,0.20]",
+   "side": "maker LONG yes (buys from YES-sellers / NO-buyers)",
+   "fixturesWithFlow": 82,
+   "trades": 6181,
+   "shares": 2356024,
+   "makerPnlUsd": 85945,
+   "centsPerShare": 3.65,
+   "ci95": [
+    -3.29,
+    17.77
+   ],
+   "roiOnCapitalPct": 53.15,
+   "takerFeeCentsPerShare": 0.31
+  },
+  {
+   "period": "PRE to fence (K-30m)",
+   "band": "(0,0.20]",
+   "side": "maker SHORT yes (sells to YES-buyers)",
+   "fixturesWithFlow": 76,
+   "trades": 6263,
+   "shares": 2706785,
+   "makerPnlUsd": -169137,
+   "centsPerShare": -6.25,
+   "ci95": [
+    -18.02,
+    2.43
+   ],
+   "roiOnCapitalPct": -6.92,
+   "takerFeeCentsPerShare": 0.43
+  },
+  {
+   "period": "PRE to fence (K-30m)",
+   "band": "(0.20,0.50]",
+   "side": "maker LONG yes (buys from YES-sellers / NO-buyers)",
+   "fixturesWithFlow": 97,
+   "trades": 9629,
+   "shares": 9357987,
+   "makerPnlUsd": -264244,
+   "centsPerShare": -2.82,
+   "ci95": [
+    -23.35,
+    24.47
+   ],
+   "roiOnCapitalPct": -7.44,
+   "takerFeeCentsPerShare": 1.14
+  },
+  {
+   "period": "PRE to fence (K-30m)",
+   "band": "(0.20,0.50]",
+   "side": "maker SHORT yes (sells to YES-buyers)",
+   "fixturesWithFlow": 104,
+   "trades": 20769,
+   "shares": 9137856,
+   "makerPnlUsd": 150350,
+   "centsPerShare": 1.65,
+   "ci95": [
+    -15.64,
+    19.69
+   ],
+   "roiOnCapitalPct": 2.74,
+   "takerFeeCentsPerShare": 1.17
+  },
+  {
+   "period": "PRE to fence (K-30m)",
+   "band": "(0.50,0.80]",
+   "side": "maker LONG yes (buys from YES-sellers / NO-buyers)",
+   "fixturesWithFlow": 83,
+   "trades": 5012,
+   "shares": 3004089,
+   "makerPnlUsd": -37334,
+   "centsPerShare": -1.24,
+   "ci95": [
+    -21.45,
+    17.75
+   ],
+   "roiOnCapitalPct": -1.95,
+   "takerFeeCentsPerShare": 1.13
+  },
+  {
+   "period": "PRE to fence (K-30m)",
+   "band": "(0.50,0.80]",
+   "side": "maker SHORT yes (sells to YES-buyers)",
+   "fixturesWithFlow": 93,
+   "trades": 21840,
+   "shares": 6034030,
+   "makerPnlUsd": -368984,
+   "centsPerShare": -6.12,
+   "ci95": [
+    -21.54,
+    17.49
+   ],
+   "roiOnCapitalPct": -16.95,
+   "takerFeeCentsPerShare": 1.13
+  },
+  {
+   "period": "PRE to fence (K-30m)",
+   "band": "(0.80,1)",
+   "side": "maker LONG yes (buys from YES-sellers / NO-buyers)",
+   "fixturesWithFlow": 14,
+   "trades": 1107,
+   "shares": 1135132,
+   "makerPnlUsd": -23998,
+   "centsPerShare": -2.11,
+   "ci95": [
+    -38.47,
+    15.28
+   ],
+   "roiOnCapitalPct": -2.43,
+   "takerFeeCentsPerShare": 0.56
+  },
+  {
+   "period": "PRE to fence (K-30m)",
+   "band": "(0.80,1)",
+   "side": "maker SHORT yes (sells to YES-buyers)",
+   "fixturesWithFlow": 17,
+   "trades": 5667,
+   "shares": 3282715,
+   "makerPnlUsd": 193804,
+   "centsPerShare": 5.9,
+   "ci95": [
+    -15.33,
+    50.28
+   ],
+   "roiOnCapitalPct": 47.12,
+   "takerFeeCentsPerShare": 0.54
+  },
+  {
+   "period": "PRE-MATCH all",
+   "band": "(0,0.20]",
+   "side": "maker LONG yes (buys from YES-sellers / NO-buyers)",
+   "fixturesWithFlow": 83,
+   "trades": 8034,
+   "shares": 3305792,
+   "makerPnlUsd": 103706,
+   "centsPerShare": 3.14,
+   "ci95": [
+    -3.8,
+    14.14
+   ],
+   "roiOnCapitalPct": 36.93,
+   "takerFeeCentsPerShare": 0.37
+  },
+  {
+   "period": "PRE-MATCH all",
+   "band": "(0,0.20]",
+   "side": "maker SHORT yes (sells to YES-buyers)",
+   "fixturesWithFlow": 77,
+   "trades": 7756,
+   "shares": 4175738,
+   "makerPnlUsd": -112846,
+   "centsPerShare": -2.7,
+   "ci95": [
+    -13.17,
+    4.26
+   ],
+   "roiOnCapitalPct": -3,
+   "takerFeeCentsPerShare": 0.43
+  },
+  {
+   "period": "PRE-MATCH all",
+   "band": "(0.20,0.50]",
+   "side": "maker LONG yes (buys from YES-sellers / NO-buyers)",
+   "fixturesWithFlow": 97,
+   "trades": 12700,
+   "shares": 11307258,
+   "makerPnlUsd": -583036,
+   "centsPerShare": -5.16,
+   "ci95": [
+    -23.11,
+    17.7
+   ],
+   "roiOnCapitalPct": -13.73,
+   "takerFeeCentsPerShare": 1.13
+  },
+  {
+   "period": "PRE-MATCH all",
+   "band": "(0.20,0.50]",
+   "side": "maker SHORT yes (sells to YES-buyers)",
+   "fixturesWithFlow": 104,
+   "trades": 26676,
+   "shares": 13849690,
+   "makerPnlUsd": 538446,
+   "centsPerShare": 3.89,
+   "ci95": [
+    -13.48,
+    20.89
+   ],
+   "roiOnCapitalPct": 6.55,
+   "takerFeeCentsPerShare": 1.17
+  },
+  {
+   "period": "PRE-MATCH all",
+   "band": "(0.50,0.80]",
+   "side": "maker LONG yes (buys from YES-sellers / NO-buyers)",
+   "fixturesWithFlow": 86,
+   "trades": 6821,
+   "shares": 4243524,
+   "makerPnlUsd": 165281,
+   "centsPerShare": 3.89,
+   "ci95": [
+    -14.97,
+    20.68
+   ],
+   "roiOnCapitalPct": 6.14,
+   "takerFeeCentsPerShare": 1.13
+  },
+  {
+   "period": "PRE-MATCH all",
+   "band": "(0.50,0.80]",
+   "side": "maker SHORT yes (sells to YES-buyers)",
+   "fixturesWithFlow": 93,
+   "trades": 27670,
+   "shares": 9264107,
+   "makerPnlUsd": -522145,
+   "centsPerShare": -5.64,
+   "ci95": [
+    -19.76,
+    15.11
+   ],
+   "roiOnCapitalPct": -15.53,
+   "takerFeeCentsPerShare": 1.13
+  },
+  {
+   "period": "PRE-MATCH all",
+   "band": "(0.80,1)",
+   "side": "maker LONG yes (buys from YES-sellers / NO-buyers)",
+   "fixturesWithFlow": 14,
+   "trades": 1323,
+   "shares": 1421715,
+   "makerPnlUsd": -199166,
+   "centsPerShare": -14.01,
+   "ci95": [
+    -60.48,
+    15.09
+   ],
+   "roiOnCapitalPct": -16.02,
+   "takerFeeCentsPerShare": 0.54
+  },
+  {
+   "period": "PRE-MATCH all",
+   "band": "(0.80,1)",
+   "side": "maker SHORT yes (sells to YES-buyers)",
+   "fixturesWithFlow": 18,
+   "trades": 6826,
+   "shares": 3998732,
+   "makerPnlUsd": 483271,
+   "centsPerShare": 12.09,
+   "ci95": [
+    -15.04,
+    56.83
+   ],
+   "roiOnCapitalPct": 97.11,
+   "takerFeeCentsPerShare": 0.54
+  },
+  {
+   "period": "in-play",
+   "band": "(0,0.20]",
+   "side": "maker LONG yes (buys from YES-sellers / NO-buyers)",
+   "fixturesWithFlow": 143,
+   "trades": 41695,
+   "shares": 11746461,
+   "makerPnlUsd": 16510,
+   "centsPerShare": 0.14,
+   "ci95": [
+    -2.68,
+    3.7
+   ],
+   "roiOnCapitalPct": 1.91,
+   "takerFeeCentsPerShare": 0.32
+  },
+  {
+   "period": "in-play",
+   "band": "(0,0.20]",
+   "side": "maker SHORT yes (sells to YES-buyers)",
+   "fixturesWithFlow": 143,
+   "trades": 38763,
+   "shares": 14378998,
+   "makerPnlUsd": -26794,
+   "centsPerShare": -0.19,
+   "ci95": [
+    -3.14,
+    2.53
+   ],
+   "roiOnCapitalPct": -0.2,
+   "takerFeeCentsPerShare": 0.28
+  },
+  {
+   "period": "in-play",
+   "band": "(0.20,0.50]",
+   "side": "maker LONG yes (buys from YES-sellers / NO-buyers)",
+   "fixturesWithFlow": 132,
+   "trades": 26691,
+   "shares": 7991783,
+   "makerPnlUsd": -674360,
+   "centsPerShare": -8.44,
+   "ci95": [
+    -14.55,
+    -2.22
+   ],
+   "roiOnCapitalPct": -23.81,
+   "takerFeeCentsPerShare": 1.1
+  },
+  {
+   "period": "in-play",
+   "band": "(0.20,0.50]",
+   "side": "maker SHORT yes (sells to YES-buyers)",
+   "fixturesWithFlow": 133,
+   "trades": 36491,
+   "shares": 8663069,
+   "makerPnlUsd": 547949,
+   "centsPerShare": 6.33,
+   "ci95": [
+    2.37,
+    10.03
+   ],
+   "roiOnCapitalPct": 9.67,
+   "takerFeeCentsPerShare": 1.09
+  },
+  {
+   "period": "in-play",
+   "band": "(0.50,0.80]",
+   "side": "maker LONG yes (buys from YES-sellers / NO-buyers)",
+   "fixturesWithFlow": 141,
+   "trades": 21828,
+   "shares": 7754604,
+   "makerPnlUsd": -92586,
+   "centsPerShare": -1.19,
+   "ci95": [
+    -12.64,
+    9.67
+   ],
+   "roiOnCapitalPct": -1.82,
+   "takerFeeCentsPerShare": 1.09
+  },
+  {
+   "period": "in-play",
+   "band": "(0.50,0.80]",
+   "side": "maker SHORT yes (sells to YES-buyers)",
+   "fixturesWithFlow": 141,
+   "trades": 35809,
+   "shares": 9240410,
+   "makerPnlUsd": 169605,
+   "centsPerShare": 1.84,
+   "ci95": [
+    -7.47,
+    11.49
+   ],
+   "roiOnCapitalPct": 5.36,
+   "takerFeeCentsPerShare": 1.09
+  },
+  {
+   "period": "in-play",
+   "band": "(0.80,1)",
+   "side": "maker LONG yes (buys from YES-sellers / NO-buyers)",
+   "fixturesWithFlow": 143,
+   "trades": 23917,
+   "shares": 11594609,
+   "makerPnlUsd": -283777,
+   "centsPerShare": -2.45,
+   "ci95": [
+    -8.11,
+    2.42
+   ],
+   "roiOnCapitalPct": -2.59,
+   "takerFeeCentsPerShare": 0.25
+  },
+  {
+   "period": "in-play",
+   "band": "(0.80,1)",
+   "side": "maker SHORT yes (sells to YES-buyers)",
+   "fixturesWithFlow": 143,
+   "trades": 24275,
+   "shares": 9916274,
+   "makerPnlUsd": 173538,
+   "centsPerShare": 1.75,
+   "ci95": [
+    -3.33,
+    7.86
+   ],
+   "roiOnCapitalPct": 21.71,
+   "takerFeeCentsPerShare": 0.35
+  }
+ ]
+}

@@ -2,7 +2,8 @@
 title: "Arbitrage Detection & Mathematical Foundations"
 type: wiki
 tags: [arbitrage, integer-programming, frank-wolfe, bregman-projection, polymarket, marginal-polytope, optimization]
-sources: [raw/RohOnChain-2017314080395296995.md, raw/RohOnChain-2019131428378931408.md]
+sources: [raw/RohOnChain-2017314080395296995.md, raw/RohOnChain-2019131428378931408.md, raw/Mikocrypto11-2127276086677700915.md]
+source_count: 3
 last_compiled: 2026-04-12
 ---
 
@@ -102,6 +103,8 @@ Top 10 extractors took $8,127,849 (20.5% of total). The top extractor operated w
 
 Mathematical correctness is necessary but not sufficient. Polymarket uses a Central Limit Order Book (CLOB) where execution is sequential (non-atomic), creating leg risk. A trade that should yield $0.40 profit can produce a $0.08 loss if the second leg fills at a worse price after the first leg moves the market.
 
+**Sequential legging is not the same trade.** The single-condition category above buys both sides at once for less than $1. A tennis wallet that buys the two sides minutes or hours apart, waiting for the score to move, shows how much of that guarantee disappears: only 38.7% of its two-sided matches (3,256 of 8,420) finished with a pair cost below $1, and the other 5,164 lost $495,225 before fees. Of the pairs below $1, 500 still lost money, and 2,508 of those at or above $1 made money, which is impossible for equal-sized pairs held to settlement. The legs were therefore mismatched or sold early. [Source: Mikocrypto11-2127276086677700915.md; image 2127276086677700915_1.png] See [Tennis In-Play Two-Sided Trading](tennis-in-play-two-sided-trading.md).
+
 **Latency hierarchy:** Sophisticated systems achieve ~2,040ms total (dominated by the unavoidable ~2,000ms Polygon block time), versus ~2,650ms for retail. The critical advantage is 20-30ms decision-to-mempool time with parallel execution of all legs in the same block.
 
 **Execution success rates:**
@@ -117,9 +120,13 @@ Market makers face a fundamental impossibility: fast price updates create arbitr
 ## Sources
 - [raw/RohOnChain-2017314080395296995.md](../raw/RohOnChain-2017314080395296995.md) -- Provides the complete mathematical framework: marginal polytopes, Bregman projections, Frank-Wolfe algorithm, execution constraints, and the $40M empirical results. Based on arXiv:2508.03474v1 and arXiv:1606.02825v2.
 - [raw/RohOnChain-2019131428378931408.md](../raw/RohOnChain-2019131428378931408.md) -- Covers implementation details: InitFW initialization (Algorithm 3), Barrier Frank-Wolfe with adaptive contraction, profit guarantee formula (Proposition 4.1), stopping conditions, and market maker economics explaining why mispricing persists.
+- [raw/Mikocrypto11-2127276086677700915.md](../raw/Mikocrypto11-2127276086677700915.md) -- Empirical leg-risk data from a wallet that buys the two sides of a match sequentially
 
 ## Related
 - [Financial Mathematics for Trading](financial-mathematics-for-trading.md) -- The mathematical foundations (linear algebra, stochastic processes, GARCH, portfolio theory) that underpin the models used in arbitrage systems
+- [Tennis In-Play Two-Sided Trading](tennis-in-play-two-sided-trading.md) -- Sequential version of the buy-both-under-$1 trade, where leg risk replaces the guarantee
+- [Polymarket Making & Trading Strategies](polymarket-trading-strategies.md) -- Two-sided strategies that resemble arbitrage but carry inventory or leg risk
+- [Latency Arbitrage Bots on Polymarket](latency-arbitrage-bots.md) -- Single-leg speed arbitrage, in contrast to the multi-leg optimization here
 
 ## Open Questions
 - How does the Frank-Wolfe approach scale to markets beyond political events and sports tournaments (e.g., crypto or financial markets with continuous outcomes)?

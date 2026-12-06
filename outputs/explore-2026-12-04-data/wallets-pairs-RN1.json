@@ -1,0 +1,64 @@
+{
+ "handle": "RN1",
+ "note": "DERIVED from BUY fills in the sample window. A paired set = 1 share of each outcome of one binary market (pays exactly $1). Cost uses the account's average buy price per outcome; fees/rebates excluded.",
+ "all": {
+  "markets": 38005,
+  "marketsBothOutcomesBought": 16707,
+  "sharesBought": 115970216,
+  "usdBought": 54576341,
+  "pairedSets": 32733471,
+  "pctOfSharesBoughtThatArePaired": 56.45,
+  "avgCostPerPairedSetUsd_sizeWeighted": 0.9685,
+  "impliedGrossEdgeOnPairsUsd": 1030612,
+  "pairCostQuantiles_perMarket": {
+   "n": 16707,
+   "min": 0.073,
+   "p10": 0.7366,
+   "p25": 0.8788,
+   "p50": 0.9839,
+   "p75": 1.066,
+   "p90": 1.1838,
+   "max": 1.8489
+  }
+ },
+ "footballEurope": {
+  "markets": 13149,
+  "marketsBothOutcomesBought": 4953,
+  "sharesBought": 36760192,
+  "usdBought": 16182715,
+  "pairedSets": 8478056,
+  "pctOfSharesBoughtThatArePaired": 46.13,
+  "avgCostPerPairedSetUsd_sizeWeighted": 0.9369,
+  "impliedGrossEdgeOnPairsUsd": 534805,
+  "pairCostQuantiles_perMarket": {
+   "n": 4953,
+   "min": 0.16,
+   "p10": 0.7034,
+   "p25": 0.8633,
+   "p50": 0.98,
+   "p75": 1.0519,
+   "p90": 1.1778,
+   "max": 1.8489
+  }
+ },
+ "tennis": {
+  "markets": 1868,
+  "marketsBothOutcomesBought": 1239,
+  "sharesBought": 22377401,
+  "usdBought": 11586460,
+  "pairedSets": 7553936,
+  "pctOfSharesBoughtThatArePaired": 67.51,
+  "avgCostPerPairedSetUsd_sizeWeighted": 1.013,
+  "impliedGrossEdgeOnPairsUsd": -98342,
+  "pairCostQuantiles_perMarket": {
+   "n": 1239,
+   "min": 0.2698,
+   "p10": 0.7572,
+   "p25": 0.8832,
+   "p50": 0.9905,
+   "p75": 1.0911,
+   "p90": 1.211,
+   "max": 1.6481
+  }
+ }
+}

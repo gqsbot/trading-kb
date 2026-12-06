@@ -2,7 +2,8 @@
 title: "Competitive Landscape & Market Evolution"
 type: wiki
 tags: [market-making, competition, institutional-trading, polymarket, profitability-decay]
-sources: [raw/gemchange_ltd-2025313265551651240.md]
+sources: [raw/gemchange_ltd-2025313265551651240.md, raw/Mikocrypto11-2127276086677700915.md]
+source_count: 2
 last_compiled: 2026-04-12
 ---
 
@@ -62,11 +63,21 @@ The era where $10K and a Python script could compete is over. The firms that und
 
 Polymarket distributes roughly $12 million annually in liquidity rewards. The reward formula uses a quadratic spread function that penalizes orders far from midpoint, and two-sided quoting earns approximately 3x the rewards of single-sided. Institutional market makers optimize against these reward parameters, effectively subsidizing their spread risk with platform incentives -- a feedback loop that further disadvantages smaller participants who cannot maintain continuous two-sided quotes.
 
+## Counter-Evidence: A Niche Wallet Without Visible Decay
+
+A tennis-only wallet's realized PnL before fees ran Jun +$34,695, Jul +$139,634, Aug +$82,177, Sep +$111,645, Oct +$148,274 and Nov (to the 28th) +$111,735, with no visible decline over six months. Rebates of $134,084 made up about 30% of its +$444,580 net, against $312,513 in fees. [Source: Mikocrypto11-2127276086677700915.md; image 2127276086677700915_1.png] This sits beside the decay narrative above rather than refuting it: it is one wallet, selected for its success, in one niche, over six months, and unverified. It is consistent with the point that rebates act as a moat, since the analysis says only "a fast, rebate-earning operation" keeps the edge. That reading needs the rebates to be maker rebates, and replies under the post disagree: one claims they were taker rebates, with about $1 of maker rebates, while another calls them maker rebates. The wallet's profile, shown in a video attached to the post, puts lifetime PnL at +$627,503 on $40.3M of volume, which matches the before-fees figure, not the net. [Source: Mikocrypto11-2127276086677700915.md; image 2127276086677700915_0.jpg] See [Tennis In-Play Two-Sided Trading](tennis-in-play-two-sided-trading.md).
+
 ## Sources
 - [raw/gemchange_ltd-2025313265551651240.md](../raw/gemchange_ltd-2025313265551651240.md) -- Provided the full narrative of profitability decay from @defiance_cr's $10K bot to Jump Trading's equity stakes, all competitive landscape data, arbitrage window compression metrics, and the institutional entrant timeline
+- [raw/Mikocrypto11-2127276086677700915.md](../raw/Mikocrypto11-2127276086677700915.md) -- Monthly PnL, fee and rebate totals for a tennis-only wallet (tables in the attached image)
 
 ## Related
 - [data-infrastructure-production-systems.md](data-infrastructure-production-systems.md) -- The production systems and infrastructure that institutional competitors deploy
+- [Tennis In-Play Two-Sided Trading](tennis-in-play-two-sided-trading.md) -- Monthly PnL and fee/rebate split of a niche sports bot, set against the decay narrative
+- [Latency Arbitrage Bots on Polymarket](latency-arbitrage-bots.md) -- Edge-compression data (12s to 2.7s) that corroborates the timeline here
+- [Polymarket Making & Trading Strategies](polymarket-trading-strategies.md) -- The maker strategies whose economics this competition shapes
+- [Fees, Rebates and Who Keeps the Spread](fees-rebates-and-who-keeps-the-spread.md) -- Rebate tiers since 2026-11-20 and reward minimums; records a contradiction with the moat section here [Source: generated exploration 2026-12-04]
+- [Choosing a Niche by Learning Rate and Reachable Size](niche-selection-by-learning-rate.md) -- Where a small account can gather evidence; records a tension with the concentration figures here [Source: generated exploration 2026-12-04]
 
 ## Open Questions
 - What is the precise market share breakdown between Jump, DRW, SIG, and unattributed algorithmic accounts on Polymarket as of 2026?

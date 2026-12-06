@@ -2,7 +2,8 @@
 title: "Polymarket Making & Trading Strategies"
 type: wiki
 tags: [polymarket, market-making, prediction-markets, trading-strategies, pnl-analysis, quantitative-trading]
-sources: [raw/runes_leo-2043319977244008509.md, raw/runes_leo-2040805394021589090.md, raw/gemchange_ltd-1981372754315161615.md]
+sources: [raw/runes_leo-2043319977244008509.md, raw/runes_leo-2040805394021589090.md, raw/gemchange_ltd-1981372754315161615.md, raw/qwerty_ytrevvq-2002825218453356843.md, raw/runes_leo-2026824251165258235.md, raw/Mikocrypto11-2127276086677700915.md]
+source_count: 6
 last_compiled: 2026-04-12
 ---
 
@@ -52,6 +53,8 @@ Leo's analysis (data as of 2026-03-20 to 2026-03-29) mapped the entire Polymarke
 | Science | <$800 | -- | 53 | Almost no competition, but almost no liquidity |
 
 Key finding: Crypto's top earner ($5.73M) was nearly 3x the top Sports earner (~$2M). Politics, despite massive participation during election seasons, had a surprisingly low top-10 threshold of just $16K -- 1/14th of Crypto's. Science was the most extreme: only 53 profitable addresses total, top earner under $800.
+
+In replies, a reader asked whether Crypto leads because its data is the most transparent. Leo answered that transparency is only part of it; what matters more is high frequency, fast capital turnover and settlement, and market makers active in the market, conditions that Crypto and Sports both meet. In the same thread Leo told another reader that posting a limit order (挂限价单) makes you a maker, and a third reader added the caveat that matters: a limit order is a maker order only if it rests on the book and fills passively, and one that crosses the spread on arrival is a taker. [Source: runes_leo-2040805394021589090.md]
 
 ### Leo's Personal Coverage
 
@@ -135,15 +138,98 @@ Gemchanger (@gemchange_ltd) compiled a practitioner-tested guide to Polymarket t
 - **@zscdao*** -- Network of real traders
 - **@predictionarc*** -- Largest community, supported by Polymarket, good for beginners
 
+## Favorite-Longshot Bias Exploitation (RN1 Case Study)
+
+Leo (@runes_leo) reverse-engineered the strategy of RN1, a Polymarket Top 12 account that earned $5.1M PnL over 6 months with $56.6M in trading volume across 17,809 markets. The key finding: RN1's edge was not prediction accuracy but exploiting Polymarket's **systematic pricing errors**.
+
+### RN1's Strategy
+
+RN1 is a market maker, not a bettor. 91.4% of trades were maker (limit orders), with 530K maker buys ($56.58M) vs only 64 maker sells ($70K). The strategy: place buy orders on both YES and NO sides, earn the spread, then hold 88.5% of positions to settlement. Median trade size: $17. Focus: European football (72%), other sports (18%), tennis (7%), esports (3%). Operating hours: UTC 17:00-23:00 (European match windows).
+
+### The Favorite-Longshot Bias
+
+Polymarket systematically underprices favorites and overprices longshots. From 3,188 settled markets:
+
+| Entry Price | Implied Win Rate | Actual Win Rate | Edge |
+|---|---|---|---|
+| $0.60-0.70 | ~65% | 79.8% | +14.8% |
+| $0.70-0.80 | ~75% | 89.1% | +14.1% |
+| $0.10-0.30 | ~20% | Below implied | Negative |
+
+**By league (all positive ROI):**
+- English Premier League: 13.8% ROI
+- Serie A: 10.7%
+- Ligue 1: 10.1%
+- La Liga: 9.4%
+
+Overall: $3.98M invested, +$290K PnL, 7.3% ROI, 60.9% win rate across the analyzed subset.
+
+### Why the Bias Persists
+
+Two structural reasons:
+1. **Polymarket's pricing mechanism**: Traditional betting uses 3-way pricing (win/draw/lose, probabilities sum to ~100% + vig). Polymarket opens separate YES/NO markets for each outcome, each with its own vig. Hot favorites get squeezed by triple vig layers.
+2. **Retail "lottery ticket" behavior**: Spending $5 at 10x odds feels more exciting than $70 at 1.4x. Retail chases longshots → longshots overpriced → favorites underpriced.
+
+These are structural, not temporary. As long as Polymarket uses independent 2-way pricing for sports, the bias likely persists.
+
+### Leo's Extracted Strategy
+
+From RN1's 17,809 markets, Leo filtered to the optimal subset:
+- Only European football (EPL, Serie A, Ligue 1, La Liga)
+- Only favorites: Polymarket price $0.50-0.85
+- Use Pinnacle (most accurate bookmaker) as reference — only enter when Polymarket price is significantly below Pinnacle's implied probability
+- First scan: 32 qualifying signals on day one
+
+**Replies under the RN1 article.** Asked whether RN1 might be a market maker, Leo agreed. Another reader asked why RN1 still quotes the longshot side if that side has negative edge; Leo said it trades both sides to earn the spread and to control one-sided inventory risk. On Pinnacle, Leo said the study worked backwards from on-chain data, that Pinnacle's data quality was still under study, and that RN1's profits show its data source must be good. The article does not show which data source RN1 uses, so the Pinnacle anchor above is Leo's filter. A few days after publication, one reader said the price gap seemed gone when they ran the strategy with openclaw; Leo replied that it is probably dynamic and gets filled quickly. [Source: runes_leo-2026824251165258235.md]
+
+## Two-Sided In-Play Tennis (thestingsnake Case Study)
+
+A tennis-only wallet reportedly netted +$444,580 (May to 28 Nov 2026) by buying both players at different moments of live matches, paying $312,513 in taker fees and receiving $134,084 in rebates. Only 3,256 of its 8,420 two-sided matches ended with a pair cost below $1 (+$1,001,367 before fees); the other 5,164 lost $495,225. [Source: Mikocrypto11-2127276086677700915.md; image 2127276086677700915_1.png] Full breakdown: [Tennis In-Play Two-Sided Trading](tennis-in-play-two-sided-trading.md).
+
+**Compared with RN1.** Both wallets buy both sides, and both lose on cheap entries while profiting on favorites. The mechanisms differ: RN1 is 91.4% maker and holds 88.5% of positions to settlement [Source: runes_leo-2026824251165258235.md], while the tennis wallet pays substantial taker fees and is reported to sell many legs early. [Source: Mikocrypto11-2127276086677700915.md; image 2127276086677700915_1.png]
+
+**Contradiction with the fill-rate section above, unresolved:**
+
+> Leo (raw/runes_leo-2043319977244008509.md) claims that after the ~March 2026 fee-curve revision, pure taker strategies are increasingly unviable.
+> The tennis analysis (raw/Mikocrypto11-2127276086677700915.md and its image) reports a wallet that paid $312,513 in taker fees after that revision and stayed profitable; its figures imply +$310,496 even without rebates.
+
+The two can both hold: the tennis wallet also earns rebates, so it is not a pure taker, and it is one wallet selected for its success. Its PnL has not been independently verified.
+
+That reconciliation assumes the $134K were maker rebates. Replies under the post disagree: one claims they were taker rebates, with about $1 of maker rebates, which would make the wallet close to a pure taker; another calls them maker rebates. The author also agreed with a reader that the bot's edge comes from speed, so if the wallet is a taker, it is a fast one. [Source: Mikocrypto11-2127276086677700915.md] Details: "Replies Under the Post" in [Tennis In-Play Two-Sided Trading](tennis-in-play-two-sided-trading.md).
+
+## Copy-Trading as a Third Path
+
+Qwerty (@qwerty_ytrevvq) argues that copying bots on Polymarket is a "fast way to lose money" and advocates instead for copying real human traders with smart automation. The approach selects traders with proven track records (the example trader had $217K net profit across 3,332 predictions, mostly political events, with reputation since 2024).
+
+**Key principle:** Don't copy blindly. Add entry/exit logic on top of the signal:
+
+- Trader buys at price X. Bot checks: if price already up Y% → skip (too late). If price is down → buy (better entry). If price is flat → follow.
+- Always set your own take-profit. Don't ride trades to the end with the trader.
+- "We care about the ENTRY. After that, set your own TP."
+
+This represents a third viable path alongside Leo's HF bilateral and directional maker strategies: using human trader signals as alpha, with automated execution and independent risk management. The advantage is lower infrastructure requirements than HF market-making and potentially higher win rates than pure directional strategies.
+
 ## Sources
 
 - [raw/runes_leo-2043319977244008509.md](../raw/runes_leo-2043319977244008509.md) -- Two viable market-making paths, fill rate bottleneck, fee curve impact, HF vs directional maker analysis
-- [raw/runes_leo-2040805394021589090.md](../raw/runes_leo-2040805394021589090.md) -- Platform-wide category map (11 categories, 164 subcategories, 7,880/38,637 markets), PnL analysis by category, three-round category selection framework, quantitative viability criteria, research priorities
+- [raw/runes_leo-2040805394021589090.md](../raw/runes_leo-2040805394021589090.md) -- Platform-wide category map (11 categories, 164 subcategories, 7,880/38,637 markets), PnL analysis by category, three-round category selection framework, quantitative viability criteria, research priorities. Replies: why Crypto leads, and a reader's correction of when a limit order counts as maker
 - [raw/gemchange_ltd-1981372754315161615.md](../raw/gemchange_ltd-1981372754315161615.md) -- Comprehensive Polymarket tooling ecosystem guide with practitioner ratings across AI, data, trading, and community categories
+- [raw/qwerty_ytrevvq-2002825218453356843.md](../raw/qwerty_ytrevvq-2002825218453356843.md) -- Copy-trading approach: follow real human traders with automated entry/exit logic, not blind bot copying
+- [raw/runes_leo-2026824251165258235.md](../raw/runes_leo-2026824251165258235.md) -- RN1 case study: $5.1M PnL from favorite-longshot bias exploitation, 91.4% maker, European football focus, structural pricing reasons the bias persists. Replies: Leo on two-sided quoting, the unverified Pinnacle link, and a reader's report that the gap had closed
+- [raw/Mikocrypto11-2127276086677700915.md](../raw/Mikocrypto11-2127276086677700915.md) -- Tennis wallet case study: two-sided in-play buying, taker fees against rebates, PnL by pair cost and by entry price (tables in the attached image). Replies dispute the rebate type
 
 ## Related
 
 - [Autoresearch & AI Agent Optimization for Trading](autoresearch-and-ai-agents.md) -- The Paradigm hackathon used a simulated prediction market-making challenge; autoresearch methods could potentially be applied to optimize the real Polymarket strategies described here
+- [Tennis In-Play Two-Sided Trading](tennis-in-play-two-sided-trading.md) -- In-play two-leg tennis trading: a partly taker counterpart to RN1, with a favorite-longshot-like entry-price pattern
+- [Arbitrage Detection & Mathematical Foundations](arbitrage-detection-mathematical-foundations.md) -- Simultaneous buy-both arbitrage, the locked version of the two-sided strategies described here
+- [Latency Arbitrage Bots on Polymarket](latency-arbitrage-bots.md) -- Four bot types that extend this strategy taxonomy
+- [Competitive Landscape & Market Evolution](competitive-landscape-market-evolution.md) -- How institutional entry erodes the maker strategies described here
+- [In-Play Is Where Sports Flow and Maker Fills Are](in-play-sports-flow-and-maker-fills.md) -- Measured 2026-12-04: 98% of RN1's fills are in-play; records a contradiction with the RN1 section here [Source: generated exploration 2026-12-04]
+- [Fees, Rebates and Who Keeps the Spread](fees-rebates-and-who-keeps-the-spread.md) -- RN1's month split into trading profit and rebates [Source: generated exploration 2026-12-04]
+- [Order Caps Choose the Price Band](order-caps-choose-the-price-band.md) -- Return by entry price across RN1, the tennis wallet, thin markets and Kalshi [Source: generated exploration 2026-12-04]
+- [Maker Edge Map from the Public Tape](maker-edge-map-from-the-public-tape.md) -- RN1 and all makers scored at settlement from the public tape [Source: generated exploration 2026-12-04]
+- [Choosing a Niche by Learning Rate and Reachable Size](niche-selection-by-learning-rate.md) -- Extends the category selection framework with learning rate and reachable size [Source: generated exploration 2026-12-04]
 
 ## Open Questions
 

@@ -1,0 +1,767 @@
+{
+ "generatedAt": "2026-12-04T07:16:02.615Z",
+ "fills": 275962,
+ "used": 274779,
+ "controls": {
+  "sells": 0,
+  "noMeta": 0,
+  "notClosed": 1183,
+  "noIdx": 0,
+  "nonBinaryPayout": 98
+ },
+ "events": 8876,
+ "rows": [
+  {
+   "scope": "ALL sports",
+   "role": "maker+taker",
+   "timing": "all timing",
+   "band": "all bands",
+   "events": 8876,
+   "fills": 274779,
+   "usd": 54331349,
+   "pnlUsd": 83350,
+   "centsPerShare": 0.07,
+   "roiPct": 0.15,
+   "roiCi95": [
+    -0.98,
+    1.25
+   ]
+  },
+  {
+   "scope": "ALL sports",
+   "role": "maker",
+   "timing": "after",
+   "band": "all bands",
+   "events": 16,
+   "fills": 327,
+   "usd": 32231,
+   "pnlUsd": -4842,
+   "centsPerShare": -7.1,
+   "roiPct": -15.02,
+   "roiCi95": [
+    -46.42,
+    16.04
+   ]
+  },
+  {
+   "scope": "ALL sports",
+   "role": "maker",
+   "timing": "in-play",
+   "band": "(0,0.20]",
+   "events": 6222,
+   "fills": 51483,
+   "usd": 1718705,
+   "pnlUsd": -58600,
+   "centsPerShare": -0.29,
+   "roiPct": -3.41,
+   "roiCi95": [
+    -15.07,
+    9.56
+   ]
+  },
+  {
+   "scope": "ALL sports",
+   "role": "maker",
+   "timing": "in-play",
+   "band": "(0.20,0.50]",
+   "events": 5385,
+   "fills": 84690,
+   "usd": 12598168,
+   "pnlUsd": -176866,
+   "centsPerShare": -0.53,
+   "roiPct": -1.4,
+   "roiCi95": [
+    -4.87,
+    2.54
+   ]
+  },
+  {
+   "scope": "ALL sports",
+   "role": "maker",
+   "timing": "in-play",
+   "band": "(0.50,0.80]",
+   "events": 5308,
+   "fills": 75409,
+   "usd": 19687145,
+   "pnlUsd": 116987,
+   "centsPerShare": 0.38,
+   "roiPct": 0.59,
+   "roiCi95": [
+    -1.69,
+    3.26
+   ]
+  },
+  {
+   "scope": "ALL sports",
+   "role": "maker",
+   "timing": "in-play",
+   "band": "(0.80,1)",
+   "events": 4753,
+   "fills": 30287,
+   "usd": 11947391,
+   "pnlUsd": 66767,
+   "centsPerShare": 0.51,
+   "roiPct": 0.56,
+   "roiCi95": [
+    -0.78,
+    1.91
+   ]
+  },
+  {
+   "scope": "ALL sports",
+   "role": "maker",
+   "timing": "in-play",
+   "band": "all bands",
+   "events": 8576,
+   "fills": 241869,
+   "usd": 45951409,
+   "pnlUsd": -51712,
+   "centsPerShare": -0.05,
+   "roiPct": -0.11,
+   "roiCi95": [
+    -1.44,
+    1.2
+   ]
+  },
+  {
+   "scope": "ALL sports",
+   "role": "maker",
+   "timing": "pre-match",
+   "band": "(0,0.20]",
+   "events": 167,
+   "fills": 685,
+   "usd": 38912,
+   "pnlUsd": -5105,
+   "centsPerShare": -1.75,
+   "roiPct": -13.12,
+   "roiCi95": [
+    -90.72,
+    118.33
+   ]
+  },
+  {
+   "scope": "ALL sports",
+   "role": "maker",
+   "timing": "pre-match",
+   "band": "(0.20,0.50]",
+   "events": 567,
+   "fills": 2350,
+   "usd": 1102082,
+   "pnlUsd": 56709,
+   "centsPerShare": 2.02,
+   "roiPct": 5.15,
+   "roiCi95": [
+    -12.62,
+    23.41
+   ]
+  },
+  {
+   "scope": "ALL sports",
+   "role": "maker",
+   "timing": "pre-match",
+   "band": "(0.50,0.80]",
+   "events": 347,
+   "fills": 1375,
+   "usd": 1181873,
+   "pnlUsd": 37581,
+   "centsPerShare": 1.92,
+   "roiPct": 3.18,
+   "roiCi95": [
+    -8.14,
+    14.25
+   ]
+  },
+  {
+   "scope": "ALL sports",
+   "role": "maker",
+   "timing": "pre-match",
+   "band": "all bands",
+   "events": 942,
+   "fills": 4531,
+   "usd": 2518188,
+   "pnlUsd": 103498,
+   "centsPerShare": 1.96,
+   "roiPct": 4.11,
+   "roiCi95": [
+    -4.69,
+    13.93
+   ]
+  },
+  {
+   "scope": "ALL sports",
+   "role": "taker",
+   "timing": "in-play",
+   "band": "(0,0.20]",
+   "events": 918,
+   "fills": 5052,
+   "usd": 239546,
+   "pnlUsd": 11637,
+   "centsPerShare": 0.51,
+   "roiPct": 4.86,
+   "roiCi95": [
+    -26.76,
+    45.5
+   ]
+  },
+  {
+   "scope": "ALL sports",
+   "role": "taker",
+   "timing": "in-play",
+   "band": "(0.20,0.50]",
+   "events": 884,
+   "fills": 9404,
+   "usd": 1623465,
+   "pnlUsd": -152318,
+   "centsPerShare": -3.46,
+   "roiPct": -9.38,
+   "roiCi95": [
+    -18.83,
+    0.17
+   ]
+  },
+  {
+   "scope": "ALL sports",
+   "role": "taker",
+   "timing": "in-play",
+   "band": "(0.50,0.80]",
+   "events": 918,
+   "fills": 9463,
+   "usd": 2476687,
+   "pnlUsd": 103719,
+   "centsPerShare": 2.65,
+   "roiPct": 4.19,
+   "roiCi95": [
+    -2.07,
+    11.15
+   ]
+  },
+  {
+   "scope": "ALL sports",
+   "role": "taker",
+   "timing": "in-play",
+   "band": "(0.80,1)",
+   "events": 793,
+   "fills": 3806,
+   "usd": 1147146,
+   "pnlUsd": 54310,
+   "centsPerShare": 4.18,
+   "roiPct": 4.73,
+   "roiCi95": [
+    1.35,
+    7.25
+   ]
+  },
+  {
+   "scope": "ALL sports",
+   "role": "taker",
+   "timing": "in-play",
+   "band": "all bands",
+   "events": 1907,
+   "fills": 27725,
+   "usd": 5486844,
+   "pnlUsd": 17347,
+   "centsPerShare": 0.15,
+   "roiPct": 0.32,
+   "roiCi95": [
+    -4.18,
+    4.63
+   ]
+  },
+  {
+   "scope": "ALL sports",
+   "role": "taker",
+   "timing": "pre-match",
+   "band": "all bands",
+   "events": 141,
+   "fills": 323,
+   "usd": 341296,
+   "pnlUsd": 19795,
+   "centsPerShare": 3.02,
+   "roiPct": 5.8,
+   "roiCi95": [
+    -19.72,
+    32.88
+   ]
+  },
+  {
+   "scope": "soccer",
+   "role": "maker+taker",
+   "timing": "all timing",
+   "band": "all bands",
+   "events": 5260,
+   "fills": 110993,
+   "usd": 20206817,
+   "pnlUsd": 237847,
+   "centsPerShare": 0.52,
+   "roiPct": 1.18,
+   "roiCi95": [
+    -0.48,
+    2.89
+   ]
+  },
+  {
+   "scope": "soccer",
+   "role": "maker",
+   "timing": "after",
+   "band": "all bands",
+   "events": 9,
+   "fills": 315,
+   "usd": 30354,
+   "pnlUsd": -4851,
+   "centsPerShare": -7.37,
+   "roiPct": -15.98,
+   "roiCi95": [
+    -52.39,
+    7.36
+   ]
+  },
+  {
+   "scope": "soccer",
+   "role": "maker",
+   "timing": "in-play",
+   "band": "(0,0.20]",
+   "events": 3993,
+   "fills": 32839,
+   "usd": 1031203,
+   "pnlUsd": -91843,
+   "centsPerShare": -0.68,
+   "roiPct": -8.91,
+   "roiCi95": [
+    -22.85,
+    5.62
+   ]
+  },
+  {
+   "scope": "soccer",
+   "role": "maker",
+   "timing": "in-play",
+   "band": "(0.20,0.50]",
+   "events": 3248,
+   "fills": 30682,
+   "usd": 3647430,
+   "pnlUsd": -17890,
+   "centsPerShare": -0.18,
+   "roiPct": -0.49,
+   "roiCi95": [
+    -6.53,
+    5.25
+   ]
+  },
+  {
+   "scope": "soccer",
+   "role": "maker",
+   "timing": "in-play",
+   "band": "(0.50,0.80]",
+   "events": 3117,
+   "fills": 25817,
+   "usd": 5852665,
+   "pnlUsd": 123093,
+   "centsPerShare": 1.35,
+   "roiPct": 2.1,
+   "roiCi95": [
+    -1.93,
+    5.36
+   ]
+  },
+  {
+   "scope": "soccer",
+   "role": "maker",
+   "timing": "in-play",
+   "band": "(0.80,1)",
+   "events": 3031,
+   "fills": 17291,
+   "usd": 6797061,
+   "pnlUsd": 53619,
+   "centsPerShare": 0.73,
+   "roiPct": 0.79,
+   "roiCi95": [
+    -0.83,
+    2.26
+   ]
+  },
+  {
+   "scope": "soccer",
+   "role": "maker",
+   "timing": "in-play",
+   "band": "all bands",
+   "events": 5156,
+   "fills": 106629,
+   "usd": 17328359,
+   "pnlUsd": 66980,
+   "centsPerShare": 0.17,
+   "roiPct": 0.39,
+   "roiCi95": [
+    -1.23,
+    2.12
+   ]
+  },
+  {
+   "scope": "soccer",
+   "role": "maker",
+   "timing": "pre-match",
+   "band": "(0,0.20]",
+   "events": 60,
+   "fills": 299,
+   "usd": 22635,
+   "pnlUsd": 4703,
+   "centsPerShare": 2.67,
+   "roiPct": 20.78,
+   "roiCi95": [
+    -98.77,
+    241.63
+   ]
+  },
+  {
+   "scope": "soccer",
+   "role": "maker",
+   "timing": "pre-match",
+   "band": "(0.20,0.50]",
+   "events": 217,
+   "fills": 521,
+   "usd": 696588,
+   "pnlUsd": -17556,
+   "centsPerShare": -1.01,
+   "roiPct": -2.52,
+   "roiCi95": [
+    -22.08,
+    20.57
+   ]
+  },
+  {
+   "scope": "soccer",
+   "role": "maker",
+   "timing": "pre-match",
+   "band": "(0.50,0.80]",
+   "events": 261,
+   "fills": 748,
+   "usd": 1052620,
+   "pnlUsd": 41648,
+   "centsPerShare": 2.39,
+   "roiPct": 3.96,
+   "roiCi95": [
+    -10.95,
+    16.62
+   ]
+  },
+  {
+   "scope": "soccer",
+   "role": "maker",
+   "timing": "pre-match",
+   "band": "all bands",
+   "events": 497,
+   "fills": 1635,
+   "usd": 1924331,
+   "pnlUsd": 39511,
+   "centsPerShare": 1.03,
+   "roiPct": 2.05,
+   "roiCi95": [
+    -9.13,
+    14.63
+   ]
+  },
+  {
+   "scope": "soccer",
+   "role": "taker",
+   "timing": "in-play",
+   "band": "(0,0.20]",
+   "events": 442,
+   "fills": 794,
+   "usd": 47731,
+   "pnlUsd": 46557,
+   "centsPerShare": 7.65,
+   "roiPct": 97.54,
+   "roiCi95": [
+    -12.74,
+    205.11
+   ]
+  },
+  {
+   "scope": "soccer",
+   "role": "taker",
+   "timing": "in-play",
+   "band": "(0.20,0.50]",
+   "events": 294,
+   "fills": 439,
+   "usd": 117682,
+   "pnlUsd": -4449,
+   "centsPerShare": -1.37,
+   "roiPct": -3.78,
+   "roiCi95": [
+    -34.81,
+    30.93
+   ]
+  },
+  {
+   "scope": "soccer",
+   "role": "taker",
+   "timing": "in-play",
+   "band": "(0.50,0.80]",
+   "events": 313,
+   "fills": 499,
+   "usd": 288834,
+   "pnlUsd": 59169,
+   "centsPerShare": 12.94,
+   "roiPct": 20.49,
+   "roiCi95": [
+    -1.28,
+    35.3
+   ]
+  },
+  {
+   "scope": "soccer",
+   "role": "taker",
+   "timing": "in-play",
+   "band": "(0.80,1)",
+   "events": 285,
+   "fills": 463,
+   "usd": 249723,
+   "pnlUsd": 14010,
+   "centsPerShare": 5.01,
+   "roiPct": 5.61,
+   "roiCi95": [
+    -1,
+    9.81
+   ]
+  },
+  {
+   "scope": "soccer",
+   "role": "taker",
+   "timing": "in-play",
+   "band": "all bands",
+   "events": 961,
+   "fills": 2195,
+   "usd": 703970,
+   "pnlUsd": 115288,
+   "centsPerShare": 6.9,
+   "roiPct": 16.38,
+   "roiCi95": [
+    4.03,
+    29.34
+   ]
+  },
+  {
+   "scope": "soccer",
+   "role": "taker",
+   "timing": "pre-match",
+   "band": "all bands",
+   "events": 112,
+   "fills": 216,
+   "usd": 218425,
+   "pnlUsd": 21659,
+   "centsPerShare": 5.26,
+   "roiPct": 9.92,
+   "roiCi95": [
+    -10.71,
+    34.78
+   ]
+  },
+  {
+   "scope": "tennis",
+   "role": "maker+taker",
+   "timing": "all timing",
+   "band": "all bands",
+   "events": 1866,
+   "fills": 21256,
+   "usd": 11586005,
+   "pnlUsd": -248015,
+   "centsPerShare": -1.11,
+   "roiPct": -2.14,
+   "roiCi95": [
+    -4.74,
+    0.79
+   ]
+  },
+  {
+   "scope": "tennis",
+   "role": "maker",
+   "timing": "in-play",
+   "band": "(0,0.20]",
+   "events": 923,
+   "fills": 3524,
+   "usd": 250963,
+   "pnlUsd": 14860,
+   "centsPerShare": 0.59,
+   "roiPct": 5.92,
+   "roiCi95": [
+    -26.85,
+    42.23
+   ]
+  },
+  {
+   "scope": "tennis",
+   "role": "maker",
+   "timing": "in-play",
+   "band": "(0.20,0.50]",
+   "events": 1044,
+   "fills": 6149,
+   "usd": 2450646,
+   "pnlUsd": -214875,
+   "centsPerShare": -3.35,
+   "roiPct": -8.77,
+   "roiCi95": [
+    -18.29,
+    3.62
+   ]
+  },
+  {
+   "scope": "tennis",
+   "role": "maker",
+   "timing": "in-play",
+   "band": "(0.50,0.80]",
+   "events": 1035,
+   "fills": 5946,
+   "usd": 5306762,
+   "pnlUsd": 19085,
+   "centsPerShare": 0.23,
+   "roiPct": 0.36,
+   "roiCi95": [
+    -5.21,
+    5.73
+   ]
+  },
+  {
+   "scope": "tennis",
+   "role": "maker",
+   "timing": "in-play",
+   "band": "(0.80,1)",
+   "events": 752,
+   "fills": 2327,
+   "usd": 2495642,
+   "pnlUsd": -42833,
+   "centsPerShare": -1.54,
+   "roiPct": -1.72,
+   "roiCi95": [
+    -7.28,
+    3
+   ]
+  },
+  {
+   "scope": "tennis",
+   "role": "maker",
+   "timing": "in-play",
+   "band": "all bands",
+   "events": 1693,
+   "fills": 17946,
+   "usd": 10504013,
+   "pnlUsd": -223763,
+   "centsPerShare": -1.12,
+   "roiPct": -2.13,
+   "roiCi95": [
+    -5.63,
+    0.95
+   ]
+  },
+  {
+   "scope": "tennis",
+   "role": "maker",
+   "timing": "pre-match",
+   "band": "(0.20,0.50]",
+   "events": 287,
+   "fills": 930,
+   "usd": 330368,
+   "pnlUsd": 65936,
+   "centsPerShare": 7.44,
+   "roiPct": 19.96,
+   "roiCi95": [
+    -6.7,
+    47.1
+   ]
+  },
+  {
+   "scope": "tennis",
+   "role": "maker",
+   "timing": "pre-match",
+   "band": "all bands",
+   "events": 372,
+   "fills": 1190,
+   "usd": 436805,
+   "pnlUsd": 57784,
+   "centsPerShare": 5.18,
+   "roiPct": 13.23,
+   "roiCi95": [
+    -6.67,
+    33.38
+   ]
+  },
+  {
+   "scope": "tennis",
+   "role": "taker",
+   "timing": "in-play",
+   "band": "(0,0.20]",
+   "events": 221,
+   "fills": 320,
+   "usd": 28227,
+   "pnlUsd": -11542,
+   "centsPerShare": -3.98,
+   "roiPct": -40.89,
+   "roiCi95": [
+    -94.69,
+    56.69
+   ]
+  },
+  {
+   "scope": "tennis",
+   "role": "taker",
+   "timing": "in-play",
+   "band": "(0.20,0.50]",
+   "events": 283,
+   "fills": 639,
+   "usd": 128158,
+   "pnlUsd": -43952,
+   "centsPerShare": -12.32,
+   "roiPct": -34.3,
+   "roiCi95": [
+    -63.1,
+    4.74
+   ]
+  },
+  {
+   "scope": "tennis",
+   "role": "taker",
+   "timing": "in-play",
+   "band": "(0.50,0.80]",
+   "events": 302,
+   "fills": 673,
+   "usd": 325758,
+   "pnlUsd": -52905,
+   "centsPerShare": -10.68,
+   "roiPct": -16.24,
+   "roiCi95": [
+    -44.21,
+    15.6
+   ]
+  },
+  {
+   "scope": "tennis",
+   "role": "taker",
+   "timing": "in-play",
+   "band": "(0.80,1)",
+   "events": 281,
+   "fills": 439,
+   "usd": 146216,
+   "pnlUsd": 14892,
+   "centsPerShare": 8.88,
+   "roiPct": 10.18,
+   "roiCi95": [
+    3.01,
+    14.92
+   ]
+  },
+  {
+   "scope": "tennis",
+   "role": "taker",
+   "timing": "in-play",
+   "band": "all bands",
+   "events": 604,
+   "fills": 2071,
+   "usd": 628359,
+   "pnlUsd": -93508,
+   "centsPerShare": -7.14,
+   "roiPct": -14.88,
+   "roiCi95": [
+    -32.12,
+    2.91
+   ]
+  }
+ ]
+}

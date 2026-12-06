@@ -1,0 +1,2985 @@
+{
+ "generatedAt": "2026-12-04T07:10:30.001Z",
+ "note": "OBSERVED = returned by the named public endpoint; DERIVED = computed from those rows by the stated rule. Percentages carry their sample N.",
+ "thestingsnake": {
+  "wallet": "0xeea3f08e8a36081233e4c4b4142fd61a7b56a6a2",
+  "headline_OBSERVED": {
+   "handle": "thestingsnake",
+   "wallet": "0xeea3f08e8a36081233e4c4b4142fd61a7b56a6a2",
+   "fetchedAt": "2026-12-04T07:03:45.008Z",
+   "resolve": {
+    "method": "Gamma /public-search?q=<handle>&search_profiles=true -> profile with name === handle; confirmed by Gamma /public-profile?address= (name matches) and by the address appearing on polymarket.com/@<handle>",
+    "exactNameMatches": [
+     {
+      "name": "thestingsnake",
+      "pseudonym": "Cumbersome-Dock-Shield",
+      "proxyWallet": "0xeea3f08e8a36081233e4c4b4142fd61a7b56a6a2"
+     }
+    ],
+    "otherProfilesReturned": 0
+   },
+   "publicProfile": {
+    "name": "thestingsnake",
+    "pseudonym": "Cumbersome-Dock-Shield",
+    "createdAt": "2026-05-22T19:44:39.667658Z",
+    "xUsername": null,
+    "takerTierName": "Gold",
+    "weightedVolume": 829621.379299,
+    "proxyWallet": "0xeea3f08e8a36081233e4c4b4142fd61a7b56a6a2"
+   },
+   "leaderboard": {
+    "ALL": {
+     "pnl": 314916.709644,
+     "volume": 41108541.52918106,
+     "rank_pnl": 677,
+     "rank_volume": 676,
+     "user_name": "thestingsnake"
+    },
+    "MONTH": {
+     "pnl": 84831.519028099,
+     "volume": 4597055.324911997,
+     "rank_pnl": 306,
+     "rank_volume": 294,
+     "user_name": "thestingsnake"
+    },
+    "WEEK": {
+     "pnl": 17245.4134252425,
+     "volume": 835643.6132600006,
+     "rank_pnl": 431,
+     "rank_volume": 421,
+     "user_name": "thestingsnake"
+    },
+    "DAY": {
+     "pnl": 11.709900000000019,
+     "volume": 73.98,
+     "rank_pnl": 8334,
+     "rank_volume": 11984,
+     "user_name": "thestingsnake"
+    }
+   },
+   "positionsValue": 0,
+   "profilePage": {
+    "status": 200,
+    "bytes": 756661,
+    "containsWallet": true,
+    "proxyStatsRaw": "proxyStats\":{\"trades\":11163,\"largestWin\":3021.189294,\"views\":7543,\"joinDate\":\"2026-05-22T19:44:39.000Z\",\"volume\":40780376.363804,\"headlinePnl\":632404.574893,\"takerRebateEarned\":134702.3063,\"makerRebateEarned\":1.0042},\"primaryStats\":\"$dd:proxyStats\",\"positionsValue\":0}n\"])</script><div hidden id=\"S:12\"><div class=\"w-full overflow",
+    "proxyStats": {
+     "trades_marketsTraded": 11163,
+     "largestWin": 3021.189294,
+     "views": 7543,
+     "volume": 40780376.363804,
+     "headlinePnl": 632404.574893,
+     "takerRebateEarned": 134702.3063,
+     "makerRebateEarned": 1.0042,
+     "positionsValue": 0
+    }
+   }
+  },
+  "window": {
+   "T0": 1780062209,
+   "T1": 1796365543,
+   "T0Iso": "2026-05-29T13:43:29.000Z",
+   "T1Iso": "2026-12-04T06:25:43.000Z",
+   "days": 188.7,
+   "activeDays": 183,
+   "firstFillIso": "2026-05-29T13:43:29.000Z",
+   "lastFillIso": "2026-12-04T00:29:46.000Z",
+   "lagSecExcludedBeforeFetch": 600,
+   "lifetimeComplete": true
+  },
+  "fetch": {
+   "all": {
+    "pages": 318,
+    "rows": 317020,
+    "stop": "end(has_more=false)",
+    "oldest": "2026-05-29T13:43:29.000Z",
+    "newest": "2026-12-04T00:29:46.000Z"
+   },
+   "taker": {
+    "pages": 315,
+    "rows": 314573,
+    "stop": "end(has_more=false)",
+    "oldest": "2026-05-29T13:43:29.000Z",
+    "newest": "2026-12-04T00:29:46.000Z"
+   }
+  },
+  "integrity": {
+   "allRowsInWindow": 317020,
+   "takerRowsInWindow": 314573,
+   "takerRowsNotFoundInAll": 0,
+   "sharesInWindow": 41108542,
+   "marketsInWindow": 11163,
+   "gammaFound": 11163,
+   "gammaWithGameStart": 11162,
+   "gammaWithFinishTs": 8846,
+   "marketsGameStartExactMs": 285
+  },
+  "makerTaker_DERIVED": {
+   "rule": "maker = row present under taker_only=false but absent under default (multiset on tx|token|side|price|size|ts); taker = row present in both",
+   "fills": 317020,
+   "usd": 21826249,
+   "makerFills": 2447,
+   "takerFills": 314573,
+   "makerPctFills": 0.77,
+   "makerPctUsd": 1.1,
+   "makerPctShares": 1.21
+  },
+  "timing_all": {
+   "in-play": "85.83% n / 88.27% usd (n=272110, $19265001)",
+   "in-play (no finish ts)": "9.31% n / 6.8% usd (n=29520, $1484940)",
+   "pre <2h": "2.87% n / 3.15% usd (n=9085, $686436)",
+   "pre 24-2h": "1.52% n / 1.24% usd (n=4807, $269707)",
+   "post-finish": "0.22% n / 0.31% usd (n=706, $68297)",
+   "pre >24h": "0.25% n / 0.24% usd (n=790, $51863)",
+   "unknown (no gameStartTime)": "0% n / 0% usd (n=2, $6)"
+  },
+  "timing_maker": {
+   "in-play": "57.38% n / 55.77% usd (n=1404, $133944)",
+   "post-finish": "28.2% n / 27.83% usd (n=690, $66832)",
+   "in-play (no finish ts)": "13.49% n / 15.42% usd (n=330, $37033)",
+   "pre >24h": "0.25% n / 0.38% usd (n=6, $922)",
+   "pre <2h": "0.12% n / 0.33% usd (n=3, $795)",
+   "pre 24-2h": "0.57% n / 0.27% usd (n=14, $640)"
+  },
+  "timing_taker": {
+   "in-play": "86.06% n / 88.63% usd (n=270706, $19131057)",
+   "in-play (no finish ts)": "9.28% n / 6.71% usd (n=29190, $1447907)",
+   "pre <2h": "2.89% n / 3.18% usd (n=9082, $685641)",
+   "pre 24-2h": "1.52% n / 1.25% usd (n=4793, $269067)",
+   "pre >24h": "0.25% n / 0.24% usd (n=784, $50940)",
+   "post-finish": "0.01% n / 0.01% usd (n=16, $1465)",
+   "unknown (no gameStartTime)": "0% n / 0% usd (n=2, $6)"
+  },
+  "bands_all": {
+   "0.50-0.80": "37.3% n / 42.93% usd (n=118245, $9369640)",
+   ">0.80": "17.42% n / 33.49% usd (n=55216, $7310586)",
+   "0.20-0.50": "32.77% n / 20.74% usd (n=103878, $4526592)",
+   "<=0.20": "12.52% n / 2.84% usd (n=39681, $619431)"
+  },
+  "bands_maker": {
+   ">0.80": "57.17% n / 98.93% usd (n=1399, $237606)",
+   "<=0.20": "42.83% n / 1.07% usd (n=1048, $2561)"
+  },
+  "bands_taker": {
+   "0.50-0.80": "37.59% n / 43.41% usd (n=118245, $9369640)",
+   ">0.80": "17.11% n / 32.77% usd (n=53817, $7072980)",
+   "0.20-0.50": "33.02% n / 20.97% usd (n=103878, $4526592)",
+   "<=0.20": "12.28% n / 2.86% usd (n=38633, $616870)"
+  },
+  "sides_all": {
+   "BUY": "73.37% n / 69.37% usd (n=232611, $15140564)",
+   "SELL": "26.63% n / 30.63% usd (n=84409, $6685685)"
+  },
+  "sideByBand": {
+   "BUY 0.50-0.80": "28.39% n / 30.12% usd (n=90016, $6574067)",
+   "BUY >0.80": "13.96% n / 23.97% usd (n=44267, $5232142)",
+   "BUY 0.20-0.50": "23.14% n / 13.62% usd (n=73352, $2972354)",
+   "SELL 0.50-0.80": "8.9% n / 12.81% usd (n=28229, $2795573)",
+   "SELL >0.80": "3.45% n / 9.52% usd (n=10949, $2078444)",
+   "SELL 0.20-0.50": "9.63% n / 7.12% usd (n=30526, $1554238)",
+   "BUY <=0.20": "7.88% n / 1.66% usd (n=24976, $362000)",
+   "SELL <=0.20": "4.64% n / 1.18% usd (n=14705, $257431)"
+  },
+  "tradeSize": {
+   "all": {
+    "usd": {
+     "n": 317020,
+     "min": 0,
+     "p10": 2.3,
+     "p25": 5.43,
+     "p50": 20,
+     "p75": 85.67,
+     "p90": 201.32,
+     "max": 7028.72
+    },
+    "shares": {
+     "n": 317020,
+     "min": 0.01,
+     "p10": 5,
+     "p25": 11,
+     "p50": 43,
+     "p75": 216,
+     "p90": 300.26,
+     "max": 69000
+    }
+   },
+   "maker": {
+    "usd": {
+     "n": 2447,
+     "min": 0,
+     "p10": 0.1,
+     "p25": 0.86,
+     "p50": 6.21,
+     "p75": 97.23,
+     "p90": 449.24,
+     "max": 990
+    },
+    "shares": {
+     "n": 2447,
+     "min": 0.02,
+     "p10": 3.56,
+     "p25": 10.25,
+     "p50": 58,
+     "p75": 251.44,
+     "p90": 600,
+     "max": 3585.49
+    }
+   },
+   "taker": {
+    "usd": {
+     "n": 314573,
+     "min": 0,
+     "p10": 2.35,
+     "p25": 5.5,
+     "p50": 20,
+     "p75": 85.6,
+     "p90": 201,
+     "max": 7028.72
+    },
+    "shares": {
+     "n": 314573,
+     "min": 0.01,
+     "p10": 5,
+     "p25": 11,
+     "p50": 42.8,
+     "p75": 215.76,
+     "p90": 300.2,
+     "max": 69000
+    }
+   }
+  },
+  "perMarket": {
+   "markets": 11163,
+   "fillsPerMarket": {
+    "n": 11163,
+    "min": 1,
+    "p10": 4,
+    "p25": 9,
+    "p50": 21,
+    "p75": 39,
+    "p90": 63,
+    "max": 239
+   },
+   "distinctTxPerMarket": {
+    "n": 11163,
+    "min": 1,
+    "p10": 4,
+    "p25": 9,
+    "p50": 21,
+    "p75": 39,
+    "p90": 63,
+    "max": 239
+   },
+   "usdPerMarket": {
+    "n": 11163,
+    "min": 0.01,
+    "p10": 78.53,
+    "p25": 394.29,
+    "p50": 1289.75,
+    "p75": 2645.5,
+    "p90": 4448.21,
+    "max": 152130.38
+   },
+   "marketsWithBothTokensTraded": 9710,
+   "pctBothTokens": 86.98,
+   "marketsBuyingBothTokens": 9710,
+   "pctBuyingBothTokens": 86.98,
+   "marketsWithBuyAndSellSameToken": 9868,
+   "pctBuyAndSellSameToken": 88.4,
+   "marketsWithAnySell": 9868,
+   "pctAnySell": 88.4,
+   "sharesBought": 27403953,
+   "sharesSold": 13704588,
+   "soldOverBoughtPct": 50.01
+  },
+  "perEvent": {
+   "all": {
+    "events": 11163,
+    "fillsPerEvent": {
+     "n": 11163,
+     "p25": 9,
+     "p50": 21,
+     "p75": 39,
+     "p90": 63,
+     "max": 239
+    },
+    "usdPerEvent": {
+     "n": 11163,
+     "p25": 394.29,
+     "p50": 1289.75,
+     "p75": 2645.5,
+     "p90": 4448.21,
+     "max": 152130.38
+    },
+    "marketsPerEvent": {
+     "n": 11163,
+     "p25": 1,
+     "p50": 1,
+     "p75": 1,
+     "p90": 1,
+     "max": 1
+    }
+   },
+   "footballEurope": {
+    "events": 3,
+    "fillsPerEvent": {
+     "n": 3,
+     "p25": 26,
+     "p50": 48,
+     "p75": 49,
+     "p90": 49.6,
+     "max": 50
+    },
+    "usdPerEvent": {
+     "n": 3,
+     "p25": 30.84,
+     "p50": 56.14,
+     "p75": 170.07,
+     "p90": 238.43,
+     "max": 284
+    },
+    "marketsPerEvent": {
+     "n": 3,
+     "p25": 1,
+     "p50": 1,
+     "p75": 1,
+     "p90": 1,
+     "max": 1
+    }
+   },
+   "tennis": {
+    "events": 11159,
+    "fillsPerEvent": {
+     "n": 11159,
+     "p25": 9,
+     "p50": 21,
+     "p75": 39,
+     "p90": 63,
+     "max": 239
+    },
+    "usdPerEvent": {
+     "n": 11159,
+     "p25": 395.26,
+     "p50": 1289.99,
+     "p75": 2646.2,
+     "p90": 4448.43,
+     "max": 152130.38
+    },
+    "marketsPerEvent": {
+     "n": 11159,
+     "p25": 1,
+     "p50": 1,
+     "p75": 1,
+     "p90": 1,
+     "max": 1
+    }
+   }
+  },
+  "makerShareStability": {
+   "dailyMakerPctFills": {
+    "n": 180,
+    "p25": 0.17,
+    "p50": 0.63,
+    "p75": 1.18,
+    "p90": 1.97,
+    "max": 5.59,
+    "min": 0
+   },
+   "dailyMakerPctUsd": {
+    "n": 180,
+    "p25": 0.02,
+    "p50": 0.96,
+    "p75": 1.64,
+    "p90": 2.5,
+    "max": 8.68,
+    "min": 0
+   },
+   "daysWith200Fills": 180,
+   "weekly": [
+    {
+     "weekFromMon": "2026-10-12",
+     "fills": 8845,
+     "usd": 539456,
+     "makerPctFills": 0.79,
+     "makerPctUsd": 1.98
+    },
+    {
+     "weekFromMon": "2026-10-19",
+     "fills": 5353,
+     "usd": 423197,
+     "makerPctFills": 2.02,
+     "makerPctUsd": 3.03
+    },
+    {
+     "weekFromMon": "2026-10-26",
+     "fills": 9252,
+     "usd": 726142,
+     "makerPctFills": 0.91,
+     "makerPctUsd": 1.34
+    },
+    {
+     "weekFromMon": "2026-11-02",
+     "fills": 9311,
+     "usd": 710041,
+     "makerPctFills": 0.72,
+     "makerPctUsd": 1.35
+    },
+    {
+     "weekFromMon": "2026-11-09",
+     "fills": 8900,
+     "usd": 707467,
+     "makerPctFills": 0.76,
+     "makerPctUsd": 1.22
+    },
+    {
+     "weekFromMon": "2026-11-16",
+     "fills": 7525,
+     "usd": 559538,
+     "makerPctFills": 0.65,
+     "makerPctUsd": 1.4
+    },
+    {
+     "weekFromMon": "2026-11-23",
+     "fills": 6496,
+     "usd": 482519,
+     "makerPctFills": 0.8,
+     "makerPctUsd": 0.96
+    },
+    {
+     "weekFromMon": "2026-11-30",
+     "fills": 3244,
+     "usd": 271509,
+     "makerPctFills": 0.96,
+     "makerPctUsd": 1.15
+    }
+   ]
+  },
+  "inPlayMinutesAfterStart": {
+   "all": {
+    "n": 301630,
+    "min": 0,
+    "p10": 16.4,
+    "p25": 36.67,
+    "p50": 69.25,
+    "p75": 111.42,
+    "p90": 154.05,
+    "max": 2925.78
+   },
+   "maker": {
+    "n": 1734,
+    "min": 0.2,
+    "p10": 94.37,
+    "p25": 113.8,
+    "p50": 144.75,
+    "p75": 176.04,
+    "p90": 218.04,
+    "max": 1473.35
+   },
+   "taker": {
+    "n": 299896,
+    "min": 0,
+    "p10": 16.33,
+    "p25": 36.48,
+    "p50": 68.87,
+    "p75": 110.77,
+    "p90": 153.22,
+    "max": 2925.78
+   }
+  },
+  "marketType": {
+   "moneyline": "100% n / 100% usd (n=317018, $21826244)",
+   "?": "0% n / 0% usd (n=2, $6)"
+  },
+  "bySportGroup": {
+   "tennis": {
+    "fills": 316916,
+    "usd": 21825898,
+    "makerFills": 2447,
+    "takerFills": 314469,
+    "makerPctFills": 0.77,
+    "makerPctUsd": 1.1,
+    "pctOfAllUsd": 100,
+    "pctOfAllFills": 99.97,
+    "buyPctUsd": 69.37,
+    "markets": 11159,
+    "timingAll": {
+     "n": 316916,
+     "usd": 21825898,
+     "prePctN": 4.63,
+     "inPlayPctN": 95.14,
+     "postPctN": 0.22,
+     "prePctUsd": 4.62,
+     "inPlayPctUsd": 95.07,
+     "postPctUsd": 0.31
+    },
+    "timingMaker": {
+     "n": 2447,
+     "usd": 240168,
+     "prePctN": 0.94,
+     "inPlayPctN": 70.86,
+     "postPctN": 28.2,
+     "prePctUsd": 0.98,
+     "inPlayPctUsd": 71.19,
+     "postPctUsd": 27.83
+    },
+    "timingTaker": {
+     "n": 314469,
+     "usd": 21585730,
+     "prePctN": 4.66,
+     "inPlayPctN": 95.33,
+     "postPctN": 0.01,
+     "prePctUsd": 4.66,
+     "inPlayPctUsd": 95.33,
+     "postPctUsd": 0.01
+    },
+    "inPlayMinAfterStart_maker": {
+     "n": 1734,
+     "min": 0.2,
+     "p10": 94.37,
+     "p25": 113.8,
+     "p50": 144.75,
+     "p75": 176.04,
+     "p90": 218.04,
+     "max": 1473.35
+    }
+   },
+   "football: Europe": {
+    "fills": 102,
+    "usd": 346,
+    "makerFills": 0,
+    "takerFills": 102,
+    "makerPctFills": 0,
+    "makerPctUsd": 0,
+    "pctOfAllUsd": 0,
+    "pctOfAllFills": 0.03,
+    "buyPctUsd": 50.61,
+    "markets": 3,
+    "timingAll": {
+     "n": 102,
+     "usd": 346,
+     "prePctN": 0,
+     "inPlayPctN": 100,
+     "postPctN": 0,
+     "prePctUsd": 0,
+     "inPlayPctUsd": 100,
+     "postPctUsd": 0
+    },
+    "timingMaker": {
+     "n": 0,
+     "usd": 0,
+     "prePctN": null,
+     "inPlayPctN": null,
+     "postPctN": null,
+     "prePctUsd": null,
+     "inPlayPctUsd": null,
+     "postPctUsd": null
+    },
+    "timingTaker": {
+     "n": 102,
+     "usd": 346,
+     "prePctN": 0,
+     "inPlayPctN": 100,
+     "postPctN": 0,
+     "prePctUsd": 0,
+     "inPlayPctUsd": 100,
+     "postPctUsd": 0
+    },
+    "inPlayMinAfterStart_maker": null
+   },
+   "other": {
+    "fills": 2,
+    "usd": 6,
+    "makerFills": 0,
+    "takerFills": 2,
+    "makerPctFills": 0,
+    "makerPctUsd": 0,
+    "pctOfAllUsd": 0,
+    "pctOfAllFills": 0,
+    "buyPctUsd": 51.72,
+    "markets": 1,
+    "timingAll": {
+     "n": 2,
+     "usd": 6,
+     "prePctN": 0,
+     "inPlayPctN": 0,
+     "postPctN": 0,
+     "prePctUsd": 0,
+     "inPlayPctUsd": 0,
+     "postPctUsd": 0
+    },
+    "timingMaker": {
+     "n": 0,
+     "usd": 0,
+     "prePctN": null,
+     "inPlayPctN": null,
+     "postPctN": null,
+     "prePctUsd": null,
+     "inPlayPctUsd": null,
+     "postPctUsd": null
+    },
+    "timingTaker": {
+     "n": 2,
+     "usd": 6,
+     "prePctN": 0,
+     "inPlayPctN": 0,
+     "postPctN": 0,
+     "prePctUsd": 0,
+     "inPlayPctUsd": 0,
+     "postPctUsd": 0
+    },
+    "inPlayMinAfterStart_maker": null
+   }
+  },
+  "topLeagues": {
+   "atp|atp": "60.94% n / 62.35% usd (n=193179, $13609287)",
+   "wta|wta": "26.83% n / 30.83% usd (n=85060, $6729187)",
+   "atp|wimbledon": "4.74% n / 3.76% usd (n=15028, $821494)",
+   "wta|wimbledon": "3.15% n / 2.06% usd (n=9982, $450357)",
+   "itf|itf": "4.31% n / 0.99% usd (n=13667, $215574)",
+   "den|denmark-superliga": "0.02% n / 0% usd (n=48, $284)",
+   "isr|israel-premier-league-2026": "0.02% n / 0% usd (n=50, $56)",
+   "highest|nyc-daily-weather": "0% n / 0% usd (n=2, $6)",
+   "es2|la-liga-2": "0% n / 0% usd (n=4, $6)"
+  },
+  "tennisTier_namingHeuristic": {
+   "ATP bare place name (mostly Challenger / 125)": "42.76% n / 41.36% usd (n=135498, $9027605)",
+   "ATP named event (Open/Masters/Slam...: mostly tour level)": "22.94% n / 24.76% usd (n=72709, $5403175)",
+   "WTA named event (Open/Masters/Slam...: mostly tour level)": "20.17% n / 23.6% usd (n=63911, $5151066)",
+   "WTA bare place name (mostly Challenger / 125)": "9.82% n / 9.29% usd (n=31131, $2028477)",
+   "ITF": "4.31% n / 0.99% usd (n=13667, $215574)"
+  },
+  "timingByGameStartPrecision": {
+   "exactMs": {
+    "markets": 285,
+    "firstIso": "2026-07-14T14:11:47.000Z",
+    "n": 2524,
+    "usd": 107494,
+    "prePctN": 1.47,
+    "inPlayPctN": 98.45,
+    "postPctN": 0.08,
+    "prePctUsd": 2.58,
+    "inPlayPctUsd": 96.83,
+    "postPctUsd": 0.58
+   },
+   "roundMinute": {
+    "markets": 10877,
+    "n": 314494,
+    "usd": 21718750,
+    "prePctN": 4.66,
+    "inPlayPctN": 95.12,
+    "postPctN": 0.22,
+    "prePctUsd": 4.63,
+    "inPlayPctUsd": 95.06,
+    "postPctUsd": 0.31
+   }
+  },
+  "footballEurope": {
+   "role": {
+    "fills": 102,
+    "usd": 346,
+    "makerFills": 0,
+    "takerFills": 102,
+    "makerPctFills": 0,
+    "makerPctUsd": 0
+   },
+   "timing_all": {
+    "in-play": "50.98% n / 83.76% usd (n=52, $290)",
+    "in-play (no finish ts)": "49.02% n / 16.24% usd (n=50, $56)"
+   },
+   "timing_maker": {},
+   "timing_taker": {
+    "in-play": "50.98% n / 83.76% usd (n=52, $290)",
+    "in-play (no finish ts)": "49.02% n / 16.24% usd (n=50, $56)"
+   },
+   "bands_all": {
+    ">0.80": "47.06% n / 82.15% usd (n=48, $284)",
+    "<=0.20": "50.98% n / 17.06% usd (n=52, $59)",
+    "0.20-0.50": "1.96% n / 0.78% usd (n=2, $3)"
+   },
+   "bands_maker": {},
+   "sides": {
+    "BUY": "50% n / 50.61% usd (n=51, $175)",
+    "SELL": "50% n / 49.39% usd (n=51, $171)"
+   },
+   "tradeSize": {
+    "all": {
+     "usd": {
+      "n": 102,
+      "min": 0.98,
+      "p10": 1.05,
+      "p25": 1.19,
+      "p50": 1.31,
+      "p75": 5.92,
+      "p90": 5.92,
+      "max": 5.92
+     },
+     "shares": {
+      "n": 102,
+      "min": 5,
+      "p10": 6,
+      "p25": 6,
+      "p50": 7,
+      "p75": 7,
+      "p90": 7,
+      "max": 15
+     }
+    },
+    "maker": {
+     "usd": null,
+     "shares": null
+    },
+    "taker": {
+     "usd": {
+      "n": 102,
+      "min": 0.98,
+      "p10": 1.05,
+      "p25": 1.19,
+      "p50": 1.31,
+      "p75": 5.92,
+      "p90": 5.92,
+      "max": 5.92
+     },
+     "shares": {
+      "n": 102,
+      "min": 5,
+      "p10": 6,
+      "p25": 6,
+      "p50": 7,
+      "p75": 7,
+      "p90": 7,
+      "max": 15
+     }
+    }
+   },
+   "perMarket": {
+    "markets": 3,
+    "fillsPerMarket": {
+     "n": 3,
+     "min": 4,
+     "p10": 12.8,
+     "p25": 26,
+     "p50": 48,
+     "p75": 49,
+     "p90": 49.6,
+     "max": 50
+    },
+    "distinctTxPerMarket": {
+     "n": 3,
+     "min": 4,
+     "p10": 12.8,
+     "p25": 26,
+     "p50": 48,
+     "p75": 49,
+     "p90": 49.6,
+     "max": 50
+    },
+    "usdPerMarket": {
+     "n": 3,
+     "min": 5.55,
+     "p10": 15.67,
+     "p25": 30.84,
+     "p50": 56.14,
+     "p75": 170.07,
+     "p90": 238.43,
+     "max": 284
+    },
+    "marketsWithBothTokensTraded": 0,
+    "pctBothTokens": 0,
+    "marketsBuyingBothTokens": 0,
+    "pctBuyingBothTokens": 0,
+    "marketsWithBuyAndSellSameToken": 3,
+    "pctBuyAndSellSameToken": 100,
+    "marketsWithAnySell": 3,
+    "pctAnySell": 100,
+    "sharesBought": 340,
+    "sharesSold": 339,
+    "soldOverBoughtPct": 99.63
+   },
+   "inPlayMinutesAfterStart": {
+    "all": {
+     "n": 102,
+     "min": 27.9,
+     "p10": 54.3,
+     "p25": 57.48,
+     "p50": 60.53,
+     "p75": 63.33,
+     "p90": 65.58,
+     "max": 68.08
+    },
+    "maker": null,
+    "taker": {
+     "n": 102,
+     "min": 27.9,
+     "p10": 54.3,
+     "p25": 57.48,
+     "p50": 60.53,
+     "p75": 63.33,
+     "p90": 65.58,
+     "max": 68.08
+    }
+   },
+   "marketType": {
+    "moneyline": "100% n / 100% usd (n=102, $346)"
+   },
+   "makerByLeague": {
+    "den|denmark-superliga": {
+     "n": 48,
+     "usd": 284,
+     "makerPctN": 0,
+     "makerPctUsd": 0,
+     "makerFillsInPlayPct": null
+    },
+    "isr|israel-premier-league-2026": {
+     "n": 50,
+     "usd": 56,
+     "makerPctN": 0,
+     "makerPctUsd": 0,
+     "makerFillsInPlayPct": null
+    },
+    "es2|la-liga-2": {
+     "n": 4,
+     "usd": 6,
+     "makerPctN": 0,
+     "makerPctUsd": 0,
+     "makerFillsInPlayPct": null
+    }
+   }
+  },
+  "crossChecks": {
+   "tapes": {
+    "markets": 6,
+    "totals": {
+     "txs": 5041,
+     "ok": 5041,
+     "bad": 0,
+     "acctMk": 29,
+     "acctTk": 293,
+     "acctMkUser": 29,
+     "acctTkUser": 293,
+     "acctMkWithOtherTaker": 29,
+     "rowsAll": 13808,
+     "rowsDef": 5041,
+     "sizeAll": 2859012.69,
+     "sizeDef": 1429506.35,
+     "sizeRatioAllOverDefault": 2
+    }
+   },
+   "fees_allComparedPositions": {
+    "note": "OBSERVED entry_fees_usdc (data-api /v2/positions) vs DERIVED fee = rate * (p*(1-p))^exponent * shares over BUY fills (Gamma feeSchedule; takerOnly=true). If the taker label is right, observed ~= predictedFromTakerLabel.",
+    "marketsQueried": 250,
+    "marketsWithPositionRows": 41,
+    "positionsCompared_sizeMatched": 41,
+    "positionsWithZeroEntryFee": 0,
+    "sumObservedEntryFeesUsdc": 201.41,
+    "sumPredictedFromTakerLabelledBuys": 247.89,
+    "sumPredictedIfEveryBuyWereTaker": 247.89,
+    "observedOverPredictedTakerLabel": 0.8125,
+    "impliedTakerShareOfBuyFees_observedOverAllTaker": 0.8125,
+    "labelTakerShareOfBuyUsd": 1,
+    "labelTakerShareOfPredictedFees": 1,
+    "perPositionRatio_observedOverAllTaker": {
+     "n": 41,
+     "min": 0.1968830999813127,
+     "p10": 0.5496620648698151,
+     "p25": 0.7893776273652315,
+     "p50": 0.9920861627440913,
+     "p75": 0.9999886753758617,
+     "p90": 0.9999999999999999,
+     "max": 1.0000000002421265
+    }
+   },
+   "fees_noSellSubset": {
+    "note": "positions whose token has no SELL fill (entry_fees_usdc is reduced pro rata once part of a position is sold, so sold positions are not comparable)",
+    "positions": 19,
+    "positionsExcludedBecauseSold": 22,
+    "sumObservedEntryFeesUsdc": 22.698,
+    "sumPredictedFromTakerLabelledBuys": 22.6982,
+    "sumPredictedIfEveryBuyWereTaker": 22.6982,
+    "observedOverPredictedTakerLabel": 0.99999,
+    "observedOverAllTaker": 0.99999,
+    "maxAbsPerPositionErrorUsdc": 0.00003
+   },
+   "rebateCheck": {
+    "note": "DERIVED: taker fees counterparties paid on the account's maker-labelled fills = sum rate*(p(1-p))^exp*shares (Gamma feeSchedule); predicted rebate = that x rebateRate. OBSERVED: sum of /v2/activity MAKER_REBATE rows in the window. Rebates are paid daily in arrears and the pro-rata rule is the venue's, so only the order of magnitude is comparable.",
+    "fills": 317020,
+    "fillsInMarketsWithoutFeeSchedule": 0,
+    "feeSchedulesSeen": {
+     "rate=0.05,exp=1,rebate=0.15": 224304,
+     "rate=0.01,exp=1,rebate=0.25": 2,
+     "rate=0.03,exp=1,rebate=0.25": 92714
+    },
+    "takerFeesGeneratedOnMakerFillsUsdc": 233,
+    "predictedRebateUsdc": 37,
+    "observedMakerRebateUsdcInWindow": 1,
+    "observedOverPredicted": 0.027,
+    "feesPaidOnOwnTakerFillsUsdc_predicted": 321879
+   },
+   "flows": {
+    "note": "OBSERVED data-api /v2/activity?type=..., rows inside the trade sample window 2026-05-29T13:43:29.000Z .. 2026-12-04T06:25:43.000Z",
+    "MAKER_REBATE": {
+     "rowsInWindow": 1,
+     "usdcInWindow": 1,
+     "sizeInWindow": 1,
+     "pagesRead": 1,
+     "rowsRead": 1,
+     "oldestReadIso": "2026-07-09T00:45:10.000Z",
+     "stop": "end",
+     "daysWithEntries": 1,
+     "medianPerDayUsdc": 1
+    },
+    "REWARD": {
+     "rowsInWindow": 0,
+     "usdcInWindow": 0,
+     "sizeInWindow": 0,
+     "pagesRead": 1,
+     "rowsRead": 0,
+     "oldestReadIso": null,
+     "stop": "end",
+     "daysWithEntries": 0,
+     "medianPerDayUsdc": null
+    },
+    "MERGE": {
+     "rowsInWindow": 0,
+     "usdcInWindow": 0,
+     "sizeInWindow": 0,
+     "pagesRead": 1,
+     "rowsRead": 0,
+     "oldestReadIso": null,
+     "stop": "end",
+     "daysWithEntries": 0,
+     "medianPerDayUsdc": null
+    },
+    "SPLIT": {
+     "rowsInWindow": 0,
+     "usdcInWindow": 0,
+     "sizeInWindow": 0,
+     "pagesRead": 1,
+     "rowsRead": 0,
+     "oldestReadIso": null,
+     "stop": "end",
+     "daysWithEntries": 0,
+     "medianPerDayUsdc": null
+    },
+    "CONVERSION": {
+     "rowsInWindow": 0,
+     "usdcInWindow": 0,
+     "sizeInWindow": 0,
+     "pagesRead": 1,
+     "rowsRead": 0,
+     "oldestReadIso": null,
+     "stop": "end",
+     "daysWithEntries": 0,
+     "medianPerDayUsdc": null
+    },
+    "REDEEM": {
+     "rowsInWindow": 15854,
+     "usdcInWindow": 9091595.98,
+     "sizeInWindow": 12413831.64,
+     "pagesRead": 16,
+     "rowsRead": 15854,
+     "oldestReadIso": "2026-05-29T20:59:14.000Z",
+     "stop": "end",
+     "daysWithEntries": 183,
+     "medianPerDayUsdc": 48789.8
+    }
+   }
+  },
+  "gap_apiOrderInsideSecond": {
+   "source": "OBSERVED: data-api /v2/trades?condition=<id> (default taker_only=true: one row per taker order), whole-second timestamps. Gaps DERIVED; order inside one second = reverse API order (assumption).",
+   "sample": {
+    "marketsWithFills": 11163,
+    "sampled": 150,
+    "fetched": 150,
+    "skippedTruncatedOrError": 0,
+    "rowsOutOfTimeOrderAfterReversal": 0,
+    "rule": "every 74th market by sorted condition id; a market whose tape exceeds 60 pages is skipped"
+   },
+   "crossCheck_acctTakerRows": {
+    "inMarketTapes": 4518,
+    "inUserRouteTakerLabel": 4518
+   },
+   "account": {
+    "gapToPrevTradeByAnotherWallet_sec": {
+     "n": 4518,
+     "q": {
+      "n": 4518,
+      "min": 0,
+      "p10": 0,
+      "p25": 1,
+      "p50": 10,
+      "p75": 27,
+      "p90": 60,
+      "max": 11945
+     },
+     "pctSameSecond": 22.8,
+     "pctLe2s": 31.72,
+     "pctLe5s": 39.71,
+     "pctLe10s": 50.53,
+     "pctLe30s": 77.49,
+     "pctLe60s": 90.17
+    },
+    "gapToPrevTradeByAnotherWallet_inPlayOnly_sec": {
+     "n": 4194,
+     "q": {
+      "n": 4194,
+      "min": 0,
+      "p10": 0,
+      "p25": 1,
+      "p50": 10,
+      "p75": 27,
+      "p90": 59,
+      "max": 11945
+     },
+     "pctSameSecond": 22.72,
+     "pctLe2s": 31.9,
+     "pctLe5s": 39.96,
+     "pctLe10s": 50.88,
+     "pctLe30s": 78.02,
+     "pctLe60s": 90.39
+    },
+    "gapToPrevTradeAnyWallet_sec": {
+     "n": 4518,
+     "q": {
+      "n": 4518,
+      "min": 0,
+      "p10": 0,
+      "p25": 0,
+      "p50": 6,
+      "p75": 24,
+      "p90": 48,
+      "max": 11945
+     },
+     "pctSameSecond": 30.99,
+     "pctLe2s": 40.13,
+     "pctLe5s": 47.17,
+     "pctLe10s": 56.49,
+     "pctLe30s": 80.74,
+     "pctLe60s": 92.52
+    },
+    "gapToNextTradeByAnotherWallet_sec": {
+     "n": 4518,
+     "q": {
+      "n": 4518,
+      "min": 0,
+      "p10": 0,
+      "p25": 0,
+      "p50": 2,
+      "p75": 6,
+      "p90": 33,
+      "max": 3107
+     },
+     "pctSameSecond": 33.16,
+     "pctLe2s": 62.77,
+     "pctLe5s": 74.21,
+     "pctLe10s": 79.59,
+     "pctLe30s": 88.93,
+     "pctLe60s": 94.91
+    },
+    "leadFollow": {
+     "n": 4518,
+     "follows another wallet's trade within 2 s": "31.72% (n=1433)",
+     "first after >=10 s quiet, another wallet trades within 2 s": "27.27% (n=1232)",
+     "in between": "26.21% (n=1184)",
+     "isolated (>=10 s both sides)": "14.81% (n=669)"
+    }
+   },
+   "baseline_otherWalletsInPlay": {
+    "gapToPrevTradeByAnotherWallet_sec": {
+     "n": 76611,
+     "q": {
+      "n": 76611,
+      "min": 0,
+      "p10": 0,
+      "p25": 0,
+      "p50": 3,
+      "p75": 11,
+      "p90": 30,
+      "max": 95895
+     },
+     "pctSameSecond": 26.15,
+     "pctLe2s": 46.28,
+     "pctLe5s": 61.74,
+     "pctLe10s": 73.81,
+     "pctLe30s": 90.1,
+     "pctLe60s": 95.75
+    },
+    "gapToPrevTradeAnyWallet_sec": {
+     "n": 76611,
+     "q": {
+      "n": 76611,
+      "min": 0,
+      "p10": 0,
+      "p25": 0,
+      "p50": 2,
+      "p75": 9,
+      "p90": 27,
+      "max": 95895
+     },
+     "pctSameSecond": 29.49,
+     "pctLe2s": 50.04,
+     "pctLe5s": 64.99,
+     "pctLe10s": 76.24,
+     "pctLe30s": 91.41,
+     "pctLe60s": 96.52
+    },
+    "gapToNextTradeByAnotherWallet_sec": {
+     "n": 76582,
+     "q": {
+      "n": 76582,
+      "min": 0,
+      "p10": 0,
+      "p25": 0,
+      "p50": 3,
+      "p75": 12,
+      "p90": 32,
+      "max": 17341
+     },
+     "pctSameSecond": 25.49,
+     "pctLe2s": 44.42,
+     "pctLe5s": 59.56,
+     "pctLe10s": 71.82,
+     "pctLe30s": 89.4,
+     "pctLe60s": 95.65
+    },
+    "leadFollow": {
+     "n": 76614,
+     "follows another wallet's trade within 2 s": "46.27% (n=35452)",
+     "in between": "33.44% (n=25622)",
+     "isolated (>=10 s both sides)": "13.52% (n=10359)",
+     "first after >=10 s quiet, another wallet trades within 2 s": "6.76% (n=5181)"
+    }
+   },
+   "perMarketTapeRows": {
+    "n": 150,
+    "min": 5,
+    "p10": 107.7,
+    "p25": 205.75,
+    "p50": 402.5,
+    "p75": 874.75,
+    "p90": 1438.6,
+    "max": 4417
+   },
+   "perMarketWallets": {
+    "n": 150,
+    "min": 4,
+    "p10": 42.9,
+    "p25": 79.25,
+    "p50": 157,
+    "p75": 258.75,
+    "p90": 410.4,
+    "max": 1245
+   }
+  },
+  "gap_sameSecondAsTies": {
+   "handle": "thestingsnake",
+   "markets": 150,
+   "note": "DERIVED from the saved market tapes; same-second trades are ties (no intra-second ordering used). prev/next = seconds to the nearest EARLIER / LATER second in which another wallet traded in the same market.",
+   "account": {
+    "prevOtherEarlierSecond": {
+     "n": 4518,
+     "p25": 6,
+     "p50": 15,
+     "p75": 33,
+     "p90": 63.30000000000018,
+     "pctLe2s": 13.5,
+     "pctLe5s": 24.75,
+     "pctLe10s": 39.15,
+     "pctLe30s": 73.55
+    },
+    "nextOtherLaterSecond": {
+     "n": 4518,
+     "p25": 1,
+     "p50": 3,
+     "p75": 12,
+     "p90": 40.30000000000018,
+     "pctLe2s": 49.07,
+     "pctLe5s": 65.56,
+     "pctLe10s": 73.24,
+     "pctLe30s": 86.61
+    },
+    "classes": {
+     "n": 4518,
+     "pctAnotherWalletTradesInSameSecond": 46.5,
+     "pctFollows_otherWalletTraded1to2sEarlier": 13.5,
+     "pctLeadsBurst_noOtherWalletInPrior10s_andOneWithinSameSecondOrNext2s": 37.76,
+     "pctIsolated_noOtherWallet10sEitherSide": 14.17,
+     "pctOther": 34.57
+    }
+   },
+   "baseline_otherWalletsInPlay": {
+    "prevOtherEarlierSecond": {
+     "n": 76611,
+     "p25": 2,
+     "p50": 5,
+     "p75": 14,
+     "p90": 35,
+     "pctLe2s": 33.64,
+     "pctLe5s": 53.89,
+     "pctLe10s": 68.7,
+     "pctLe30s": 88.34
+    },
+    "nextOtherLaterSecond": {
+     "n": 76579,
+     "p25": 2,
+     "p50": 5,
+     "p75": 15,
+     "p90": 35,
+     "pctLe2s": 32.97,
+     "pctLe5s": 52.94,
+     "pctLe10s": 67.76,
+     "pctLe30s": 88.16
+    },
+    "classes": {
+     "n": 76614,
+     "pctAnotherWalletTradesInSameSecond": 40.52,
+     "pctFollows_otherWalletTraded1to2sEarlier": 33.64,
+     "pctLeadsBurst_noOtherWalletInPrior10s_andOneWithinSameSecondOrNext2s": 11.51,
+     "pctIsolated_noOtherWallet10sEitherSide": 12.6,
+     "pctOther": 42.25
+    }
+   }
+  },
+  "roundTrip": {
+   "handle": "thestingsnake",
+   "note": "DERIVED from the account's own fills (data-api /v2/trades user route)",
+   "tokens": 20873,
+   "tokensWithBuy": 20873,
+   "tokensWithBuyAndSell": 17587,
+   "pctTokensBoughtThatWereAlsoSold": 84.26,
+   "tokensSellOnly": 0,
+   "secondsFromLatestBuyToSell_sameToken": {
+    "n": 84409,
+    "min": 0,
+    "p10": 39,
+    "p25": 81,
+    "p50": 215,
+    "p75": 533,
+    "p90": 1098,
+    "max": 165151
+   },
+   "secondsFirstBuyToFirstSell_sameToken": {
+    "n": 17587,
+    "min": 3,
+    "p10": 65,
+    "p25": 180,
+    "p50": 564,
+    "p75": 1569,
+    "p90": 3081.4,
+    "max": 171702
+   },
+   "tokensWhereAvgSellPriceAboveAvgBuy": 7534,
+   "tokensWhereAvgSellPriceAtOrBelowAvgBuy": 10053,
+   "pctSoldHigher": 42.84,
+   "shareOfBoughtSizeSold_perToken": {
+    "n": 17587,
+    "min": 0,
+    "p10": 0.05,
+    "p25": 0.2,
+    "p50": 0.59,
+    "p75": 1,
+    "p90": 1,
+    "max": 1
+   },
+   "grossRoundTripPnlUsd_avgPriceBasis_exFees": -489213,
+   "markets": 11163,
+   "pctMarketsFirstFillIsBuy": 100,
+   "minutesBetweenFirstAndLastFillInMarket": {
+    "n": 11163,
+    "min": 0,
+    "p10": 25.56,
+    "p25": 57.55,
+    "p50": 85.72,
+    "p75": 121,
+    "p90": 154.19,
+    "max": 2902.4
+   }
+  },
+  "pairs": {
+   "handle": "thestingsnake",
+   "note": "DERIVED from BUY fills in the sample window. A paired set = 1 share of each outcome of one binary market (pays exactly $1). Cost uses the account's average buy price per outcome; fees/rebates excluded.",
+   "all": {
+    "markets": 11163,
+    "marketsBothOutcomesBought": 9710,
+    "sharesBought": 27403953,
+    "usdBought": 15140564,
+    "pairedSets": 8754514,
+    "pctOfSharesBoughtThatArePaired": 63.89,
+    "avgCostPerPairedSetUsd_sizeWeighted": 1.0491,
+    "impliedGrossEdgeOnPairsUsd": -429600,
+    "pairCostQuantiles_perMarket": {
+     "n": 9710,
+     "min": 0.168,
+     "p10": 0.8784,
+     "p25": 0.961,
+     "p50": 1.0317,
+     "p75": 1.1204,
+     "p90": 1.2249,
+     "max": 1.7451
+    }
+   },
+   "footballEurope": {
+    "markets": 3,
+    "marketsBothOutcomesBought": 0,
+    "sharesBought": 340,
+    "usdBought": 175,
+    "pairedSets": 0,
+    "pctOfSharesBoughtThatArePaired": 0,
+    "avgCostPerPairedSetUsd_sizeWeighted": null,
+    "impliedGrossEdgeOnPairsUsd": 0,
+    "pairCostQuantiles_perMarket": null
+   },
+   "tennis": {
+    "markets": 11159,
+    "marketsBothOutcomesBought": 9710,
+    "sharesBought": 27403608,
+    "usdBought": 15140386,
+    "pairedSets": 8754514,
+    "pctOfSharesBoughtThatArePaired": 63.89,
+    "avgCostPerPairedSetUsd_sizeWeighted": 1.0491,
+    "impliedGrossEdgeOnPairsUsd": -429600,
+    "pairCostQuantiles_perMarket": {
+     "n": 9710,
+     "min": 0.168,
+     "p10": 0.8784,
+     "p25": 0.961,
+     "p50": 1.0317,
+     "p75": 1.1204,
+     "p90": 1.2249,
+     "max": 1.7451
+    }
+   }
+  }
+ },
+ "RN1": {
+  "wallet": "0x2005d16a84ceefa912d4e380cd32e7ff827875ea",
+  "headline_OBSERVED": {
+   "handle": "RN1",
+   "wallet": "0x2005d16a84ceefa912d4e380cd32e7ff827875ea",
+   "fetchedAt": "2026-12-04T07:03:52.289Z",
+   "resolve": {
+    "method": "Gamma /public-search?q=<handle>&search_profiles=true -> profile with name === handle; confirmed by Gamma /public-profile?address= (name matches) and by the address appearing on polymarket.com/@<handle>",
+    "exactNameMatches": [
+     {
+      "name": "RN1",
+      "pseudonym": "Scary-Edible",
+      "proxyWallet": "0x2005d16a84ceefa912d4e380cd32e7ff827875ea"
+     }
+    ],
+    "otherProfilesReturned": 6
+   },
+   "publicProfile": {
+    "name": "RN1",
+    "pseudonym": "Scary-Edible",
+    "createdAt": "2024-12-12T16:25:53.777762Z",
+    "xUsername": "RN1polymarket",
+    "takerTierName": "Platinum",
+    "weightedVolume": 2232620.057254,
+    "proxyWallet": "0x2005d16a84ceefa912d4e380cd32e7ff827875ea"
+   },
+   "leaderboard": {
+    "ALL": {
+     "pnl": 13360747.346613,
+     "volume": 1584862490.246344,
+     "rank_pnl": 4,
+     "rank_volume": 2,
+     "user_name": "RN1"
+    },
+    "MONTH": {
+     "pnl": 97886.84131806233,
+     "volume": 111770425.73726793,
+     "rank_pnl": 275,
+     "rank_volume": 4,
+     "user_name": "RN1"
+    },
+    "WEEK": {
+     "pnl": -160359.49522413636,
+     "volume": 28216768.05370296,
+     "rank_pnl": 506765,
+     "rank_volume": 5,
+     "user_name": "RN1"
+    },
+    "DAY": {
+     "pnl": -12732.886064570193,
+     "volume": 912585.4765720008,
+     "rank_pnl": 276692,
+     "rank_volume": 6,
+     "user_name": "RN1"
+    }
+   },
+   "positionsValue": 296541.9842,
+   "profilePage": {
+    "status": 200,
+    "bytes": 760987,
+    "containsWallet": true,
+    "proxyStatsRaw": "proxyStats\":{\"trades\":220980,\"largestWin\":151843.897319,\"views\":1604240,\"joinDate\":\"2024-12-12T16:25:53.000Z\",\"volume\":1583083025.917436,\"headlinePnl\":14890659.586664,\"takerRebateEarned\":627858.8442,\"makerRebateEarned\":1338557.5992},\"primaryStats\":\"$da:proxyStats\",\"positionsValue\":296541.9842}n\"])</script><script>self.__next_f.p",
+    "proxyStats": {
+     "trades_marketsTraded": 220980,
+     "largestWin": 151843.897319,
+     "views": 1604240,
+     "volume": 1583083025.917436,
+     "headlinePnl": 14890659.586664,
+     "takerRebateEarned": 627858.8442,
+     "makerRebateEarned": 1338557.5992,
+     "positionsValue": 296541.9842
+    }
+   }
+  },
+  "window": {
+   "T0": 1793671040,
+   "T1": 1796366012,
+   "T0Iso": "2026-11-03T01:57:20.000Z",
+   "T1Iso": "2026-12-04T06:33:32.000Z",
+   "days": 31.19,
+   "activeDays": 32,
+   "firstFillIso": "2026-11-03T01:57:25.000Z",
+   "lastFillIso": "2026-12-04T06:33:13.000Z",
+   "lagSecExcludedBeforeFetch": 600,
+   "lifetimeComplete": false
+  },
+  "fetch": {
+   "all": {
+    "pages": 276,
+    "rows": 276000,
+    "stop": "window(since reached)",
+    "oldest": "2026-11-03T01:57:19.000Z",
+    "newest": "2026-12-04T06:42:57.000Z"
+   },
+   "taker": {
+    "pages": 29,
+    "rows": 29000,
+    "stop": "window(since reached)",
+    "oldest": "2026-11-01T11:11:54.000Z",
+    "newest": "2026-12-04T05:56:36.000Z"
+   }
+  },
+  "integrity": {
+   "allRowsInWindow": 275962,
+   "takerRowsInWindow": 28180,
+   "takerRowsNotFoundInAll": 0,
+   "sharesInWindow": 115970216,
+   "marketsInWindow": 38005,
+   "gammaFound": 38005,
+   "gammaWithGameStart": 38005,
+   "gammaWithFinishTs": 33080,
+   "marketsGameStartExactMs": 223
+  },
+  "makerTaker_DERIVED": {
+   "rule": "maker = row present under taker_only=false but absent under default (multiset on tx|token|side|price|size|ts); taker = row present in both",
+   "fills": 275962,
+   "usd": 54576341,
+   "makerFills": 247782,
+   "takerFills": 28180,
+   "makerPctFills": 89.79,
+   "makerPctUsd": 89.23,
+   "makerPctShares": 89.06
+  },
+  "timing_all": {
+   "in-play": "79.77% n / 80.1% usd (n=220133, $43713348)",
+   "in-play (no finish ts)": "18.35% n / 14.6% usd (n=50635, $7969442)",
+   "pre <2h": "1.31% n / 4.43% usd (n=3603, $2419118)",
+   "pre 24-2h": "0.44% n / 0.78% usd (n=1217, $427501)",
+   "post-finish": "0.12% n / 0.06% usd (n=331, $33611)",
+   "pre >24h": "0.02% n / 0.02% usd (n=43, $13319)"
+  },
+  "timing_maker": {
+   "in-play": "78.9% n / 80.71% usd (n=195496, $39300827)",
+   "in-play (no finish ts)": "19.14% n / 14.06% usd (n=47419, $6844843)",
+   "pre <2h": "1.34% n / 4.33% usd (n=3315, $2109804)",
+   "pre 24-2h": "0.48% n / 0.81% usd (n=1189, $396195)",
+   "post-finish": "0.13% n / 0.07% usd (n=327, $32231)",
+   "pre >24h": "0.01% n / 0.03% usd (n=36, $12644)"
+  },
+  "timing_taker": {
+   "in-play": "87.43% n / 75.05% usd (n=24637, $4412521)",
+   "in-play (no finish ts)": "11.41% n / 19.13% usd (n=3216, $1124599)",
+   "pre <2h": "1.02% n / 5.26% usd (n=288, $309314)",
+   "pre 24-2h": "0.1% n / 0.53% usd (n=28, $31307)",
+   "post-finish": "0.01% n / 0.02% usd (n=4, $1380)",
+   "pre >24h": "0.02% n / 0.01% usd (n=7, $675)"
+  },
+  "bands_all": {
+   "0.50-0.80": "31.42% n / 43.34% usd (n=86713, $23652523)",
+   "0.20-0.50": "35.31% n / 28.52% usd (n=97432, $15564521)",
+   ">0.80": "12.45% n / 24.47% usd (n=34356, $13353144)",
+   "<=0.20": "20.82% n / 3.68% usd (n=57461, $2006153)"
+  },
+  "bands_maker": {
+   "0.50-0.80": "31.09% n / 43% usd (n=77032, $20941191)",
+   "0.20-0.50": "35.45% n / 28.33% usd (n=87829, $13796842)",
+   ">0.80": "12.32% n / 25.04% usd (n=30532, $12192944)",
+   "<=0.20": "21.14% n / 3.63% usd (n=52389, $1765566)"
+  },
+  "bands_taker": {
+   "0.50-0.80": "34.35% n / 46.11% usd (n=9681, $2711331)",
+   "0.20-0.50": "34.08% n / 30.06% usd (n=9603, $1767679)",
+   ">0.80": "13.57% n / 19.73% usd (n=3824, $1160200)",
+   "<=0.20": "18% n / 4.09% usd (n=5072, $240587)"
+  },
+  "sides_all": {
+   "BUY": "100% n / 100% usd (n=275962, $54576341)"
+  },
+  "sideByBand": {
+   "BUY 0.50-0.80": "31.42% n / 43.34% usd (n=86713, $23652523)",
+   "BUY 0.20-0.50": "35.31% n / 28.52% usd (n=97432, $15564521)",
+   "BUY >0.80": "12.45% n / 24.47% usd (n=34356, $13353144)",
+   "BUY <=0.20": "20.82% n / 3.68% usd (n=57461, $2006153)"
+  },
+  "tradeSize": {
+   "all": {
+    "usd": {
+     "n": 275962,
+     "min": 0,
+     "p10": 1.15,
+     "p25": 4.22,
+     "p50": 26.39,
+     "p75": 144.83,
+     "p90": 490.87,
+     "max": 28000
+    },
+    "shares": {
+     "n": 275962,
+     "min": 0.01,
+     "p10": 5,
+     "p25": 12.67,
+     "p50": 80,
+     "p75": 345.88,
+     "p90": 1123.59,
+     "max": 51550
+    }
+   },
+   "maker": {
+    "usd": {
+     "n": 247782,
+     "min": 0,
+     "p10": 1.06,
+     "p25": 3.92,
+     "p50": 24.2,
+     "p75": 140,
+     "p90": 496.92,
+     "max": 25775
+    },
+    "shares": {
+     "n": 247782,
+     "min": 0.01,
+     "p10": 5,
+     "p25": 12.06,
+     "p50": 71.53,
+     "p75": 330.96,
+     "p90": 1192.49,
+     "max": 51550
+    }
+   },
+   "taker": {
+    "usd": {
+     "n": 28180,
+     "min": 0,
+     "p10": 2.7,
+     "p25": 9.15,
+     "p50": 50.81,
+     "p75": 182,
+     "p90": 449.31,
+     "max": 28000
+    },
+    "shares": {
+     "n": 28180,
+     "min": 0.01,
+     "p10": 5,
+     "p25": 25,
+     "p50": 139,
+     "p75": 401,
+     "p90": 979,
+     "max": 50909.09
+    }
+   }
+  },
+  "perMarket": {
+   "markets": 38005,
+   "fillsPerMarket": {
+    "n": 38005,
+    "min": 1,
+    "p10": 1,
+    "p25": 1,
+    "p50": 3,
+    "p75": 7,
+    "p90": 15,
+    "max": 591
+   },
+   "distinctTxPerMarket": {
+    "n": 38005,
+    "min": 1,
+    "p10": 1,
+    "p25": 1,
+    "p50": 3,
+    "p75": 7,
+    "p90": 15,
+    "max": 526
+   },
+   "usdPerMarket": {
+    "n": 38005,
+    "min": 0,
+    "p10": 2.18,
+    "p25": 17.14,
+    "p50": 174.85,
+    "p75": 818.78,
+    "p90": 2922.59,
+    "max": 169524.54
+   },
+   "marketsWithBothTokensTraded": 16707,
+   "pctBothTokens": 43.96,
+   "marketsBuyingBothTokens": 16707,
+   "pctBuyingBothTokens": 43.96,
+   "marketsWithBuyAndSellSameToken": 0,
+   "pctBuyAndSellSameToken": 0,
+   "marketsWithAnySell": 0,
+   "pctAnySell": 0,
+   "sharesBought": 115970216,
+   "sharesSold": 0,
+   "soldOverBoughtPct": 0
+  },
+  "perEvent": {
+   "all": {
+    "events": 8882,
+    "fillsPerEvent": {
+     "n": 8882,
+     "p25": 2,
+     "p50": 7,
+     "p75": 23,
+     "p90": 71,
+     "max": 1128
+    },
+    "usdPerEvent": {
+     "n": 8882,
+     "p25": 63.39,
+     "p50": 696.22,
+     "p75": 4249.33,
+     "p90": 17302.2,
+     "max": 215942.18
+    },
+    "marketsPerEvent": {
+     "n": 8882,
+     "p25": 1,
+     "p50": 2,
+     "p75": 4,
+     "p90": 9,
+     "max": 71
+    }
+   },
+   "footballEurope": {
+    "events": 3513,
+    "fillsPerEvent": {
+     "n": 3513,
+     "p25": 3,
+     "p50": 8,
+     "p75": 23,
+     "p90": 63,
+     "max": 445
+    },
+    "usdPerEvent": {
+     "n": 3513,
+     "p25": 61.11,
+     "p50": 721.69,
+     "p75": 3823.9,
+     "p90": 13800.82,
+     "max": 123975.03
+    },
+    "marketsPerEvent": {
+     "n": 3513,
+     "p25": 2,
+     "p50": 3,
+     "p75": 4,
+     "p90": 9,
+     "max": 21
+    }
+   },
+   "tennis": {
+    "events": 1868,
+    "fillsPerEvent": {
+     "n": 1868,
+     "p25": 3,
+     "p50": 6,
+     "p75": 14,
+     "p90": 28,
+     "max": 189
+    },
+    "usdPerEvent": {
+     "n": 1868,
+     "p25": 111.86,
+     "p50": 885.75,
+     "p75": 5720.32,
+     "p90": 17930.59,
+     "max": 169524.54
+    },
+    "marketsPerEvent": {
+     "n": 1868,
+     "p25": 1,
+     "p50": 1,
+     "p75": 1,
+     "p90": 1,
+     "max": 1
+    }
+   }
+  },
+  "makerShareStability": {
+   "dailyMakerPctFills": {
+    "n": 32,
+    "p25": 86.58,
+    "p50": 91.82,
+    "p75": 93.52,
+    "p90": 94.91,
+    "max": 96.43,
+    "min": 67.75
+   },
+   "dailyMakerPctUsd": {
+    "n": 32,
+    "p25": 85.51,
+    "p50": 89.69,
+    "p75": 92.74,
+    "p90": 95.45,
+    "max": 96.51,
+    "min": 72.94
+   },
+   "daysWith200Fills": 32,
+   "weekly": [
+    {
+     "weekFromMon": "2026-11-02",
+     "fills": 54533,
+     "usd": 14363761,
+     "makerPctFills": 93.32,
+     "makerPctUsd": 90.46
+    },
+    {
+     "weekFromMon": "2026-11-09",
+     "fills": 52746,
+     "usd": 10662268,
+     "makerPctFills": 81.46,
+     "makerPctUsd": 83.14
+    },
+    {
+     "weekFromMon": "2026-11-16",
+     "fills": 64519,
+     "usd": 11527367,
+     "makerPctFills": 90.85,
+     "makerPctUsd": 94.02
+    },
+    {
+     "weekFromMon": "2026-11-23",
+     "fills": 62402,
+     "usd": 11241247,
+     "makerPctFills": 92.63,
+     "makerPctUsd": 91.07
+    },
+    {
+     "weekFromMon": "2026-11-30",
+     "fills": 41762,
+     "usd": 6781698,
+     "makerPctFills": 89.81,
+     "makerPctUsd": 84.99
+    }
+   ]
+  },
+  "inPlayMinutesAfterStart": {
+   "all": {
+    "n": 270768,
+    "min": 0,
+    "p10": 15.3,
+    "p25": 34.92,
+    "p50": 73.53,
+    "p75": 104.92,
+    "p90": 134.47,
+    "max": 2544.23
+   },
+   "maker": {
+    "n": 242915,
+    "min": 0,
+    "p10": 15.47,
+    "p25": 35.97,
+    "p50": 75.32,
+    "p75": 105.32,
+    "p90": 135.58,
+    "max": 2544.23
+   },
+   "taker": {
+    "n": 27853,
+    "min": 0.02,
+    "p10": 14.67,
+    "p25": 27.8,
+    "p50": 56.87,
+    "p75": 100.67,
+    "p90": 125.53,
+    "max": 1761.27
+   }
+  },
+  "marketType": {
+   "moneyline": "40.93% n / 57.3% usd (n=112956, $31271300)",
+   "totals": "26.56% n / 18.25% usd (n=73282, $9961598)",
+   "spreads": "17.36% n / 13.07% usd (n=47920, $7132884)",
+   "child_moneyline": "5.6% n / 4.83% usd (n=15465, $2637773)",
+   "soccer_exact_score": "3.55% n / 2.93% usd (n=9805, $1601571)",
+   "first_half_totals": "3.78% n / 2.06% usd (n=10422, $1123210)",
+   "both_teams_to_score": "0.68% n / 0.5% usd (n=1884, $271949)",
+   "soccer_halftime_result": "0.67% n / 0.47% usd (n=1852, $255926)",
+   "map_handicap": "0.36% n / 0.34% usd (n=984, $183158)",
+   "soccer_team_totals": "0.11% n / 0.15% usd (n=295, $79206)",
+   "first_half_spreads": "0.29% n / 0.08% usd (n=803, $45335)",
+   "team_totals": "0.09% n / 0.01% usd (n=244, $7981)",
+   "soccer_team_to_advance": "0.01% n / 0.01% usd (n=27, $3707)",
+   "first_half_team_totals": "0.01% n / 0% usd (n=23, $742)"
+  },
+  "bySportGroup": {
+   "football: Europe": {
+    "fills": 79906,
+    "usd": 16182715,
+    "makerFills": 78205,
+    "takerFills": 1701,
+    "makerPctFills": 97.87,
+    "makerPctUsd": 95.7,
+    "pctOfAllUsd": 29.65,
+    "pctOfAllFills": 28.96,
+    "buyPctUsd": 100,
+    "markets": 13149,
+    "timingAll": {
+     "n": 79906,
+     "usd": 16182715,
+     "prePctN": 1.57,
+     "inPlayPctN": 98.43,
+     "postPctN": 0,
+     "prePctUsd": 9.38,
+     "inPlayPctUsd": 90.62,
+     "postPctUsd": 0
+    },
+    "timingMaker": {
+     "n": 78205,
+     "usd": 15486073,
+     "prePctN": 1.41,
+     "inPlayPctN": 98.59,
+     "postPctN": 0,
+     "prePctUsd": 8.91,
+     "inPlayPctUsd": 91.09,
+     "postPctUsd": 0
+    },
+    "timingTaker": {
+     "n": 1701,
+     "usd": 696643,
+     "prePctN": 8.58,
+     "inPlayPctN": 91.42,
+     "postPctN": 0,
+     "prePctUsd": 19.74,
+     "inPlayPctUsd": 80.26,
+     "postPctUsd": 0
+    },
+    "inPlayMinAfterStart_maker": {
+     "n": 77099,
+     "min": 0.03,
+     "p10": 12.72,
+     "p25": 30.47,
+     "p50": 66.52,
+     "p75": 94.12,
+     "p90": 105.42,
+     "max": 223.88
+    }
+   },
+   "tennis": {
+    "fills": 21265,
+    "usd": 11586460,
+    "makerFills": 19152,
+    "takerFills": 2113,
+    "makerPctFills": 90.06,
+    "makerPctUsd": 94.43,
+    "pctOfAllUsd": 21.23,
+    "pctOfAllFills": 7.71,
+    "buyPctUsd": 100,
+    "markets": 1868,
+    "timingAll": {
+     "n": 21265,
+     "usd": 11586460,
+     "prePctN": 5.83,
+     "inPlayPctN": 94.13,
+     "postPctN": 0.04,
+     "prePctUsd": 3.92,
+     "inPlayPctUsd": 96.08,
+     "postPctUsd": 0
+    },
+    "timingMaker": {
+     "n": 19152,
+     "usd": 10941566,
+     "prePctN": 6.26,
+     "inPlayPctN": 93.7,
+     "postPctN": 0.04,
+     "prePctUsd": 4,
+     "inPlayPctUsd": 96,
+     "postPctUsd": 0
+    },
+    "timingTaker": {
+     "n": 2113,
+     "usd": 644893,
+     "prePctN": 1.94,
+     "inPlayPctN": 98.01,
+     "postPctN": 0.05,
+     "prePctUsd": 2.56,
+     "inPlayPctUsd": 97.44,
+     "postPctUsd": 0
+    },
+    "inPlayMinAfterStart_maker": {
+     "n": 17946,
+     "min": 0,
+     "p10": 18.36,
+     "p25": 43.35,
+     "p50": 77.92,
+     "p75": 117.75,
+     "p90": 161.52,
+     "max": 1742.78
+    }
+   },
+   "american football": {
+    "fills": 37825,
+    "usd": 11412463,
+    "makerFills": 37182,
+    "takerFills": 643,
+    "makerPctFills": 98.3,
+    "makerPctUsd": 97.28,
+    "pctOfAllUsd": 20.91,
+    "pctOfAllFills": 13.71,
+    "buyPctUsd": 100,
+    "markets": 5120,
+    "timingAll": {
+     "n": 37825,
+     "usd": 11412463,
+     "prePctN": 0.01,
+     "inPlayPctN": 99.98,
+     "postPctN": 0.01,
+     "prePctUsd": 0,
+     "inPlayPctUsd": 99.99,
+     "postPctUsd": 0.01
+    },
+    "timingMaker": {
+     "n": 37182,
+     "usd": 11102092,
+     "prePctN": 0.01,
+     "inPlayPctN": 99.98,
+     "postPctN": 0.01,
+     "prePctUsd": 0,
+     "inPlayPctUsd": 99.99,
+     "postPctUsd": 0.01
+    },
+    "timingTaker": {
+     "n": 643,
+     "usd": 310371,
+     "prePctN": 0,
+     "inPlayPctN": 100,
+     "postPctN": 0,
+     "prePctUsd": 0,
+     "inPlayPctUsd": 100,
+     "postPctUsd": 0
+    },
+    "inPlayMinAfterStart_maker": {
+     "n": 37173,
+     "min": 0.03,
+     "p10": 19.02,
+     "p25": 46.22,
+     "p50": 96.97,
+     "p75": 153.23,
+     "p90": 183.05,
+     "max": 296.87
+    }
+   },
+   "esports": {
+    "fills": 33107,
+    "usd": 5564212,
+    "makerFills": 30812,
+    "takerFills": 2295,
+    "makerPctFills": 93.07,
+    "makerPctUsd": 80.39,
+    "pctOfAllUsd": 10.2,
+    "pctOfAllFills": 12,
+    "buyPctUsd": 100,
+    "markets": 333,
+    "timingAll": {
+     "n": 33107,
+     "usd": 5564212,
+     "prePctN": 1.04,
+     "inPlayPctN": 98.96,
+     "postPctN": 0,
+     "prePctUsd": 2.91,
+     "inPlayPctUsd": 97.09,
+     "postPctUsd": 0
+    },
+    "timingMaker": {
+     "n": 30812,
+     "usd": 4473163,
+     "prePctN": 0.9,
+     "inPlayPctN": 99.1,
+     "postPctN": 0,
+     "prePctUsd": 1.24,
+     "inPlayPctUsd": 98.76,
+     "postPctUsd": 0
+    },
+    "timingTaker": {
+     "n": 2295,
+     "usd": 1091049,
+     "prePctN": 2.88,
+     "inPlayPctN": 97.12,
+     "postPctN": 0,
+     "prePctUsd": 9.75,
+     "inPlayPctUsd": 90.25,
+     "postPctUsd": 0
+    },
+    "inPlayMinAfterStart_maker": {
+     "n": 30535,
+     "min": 0.08,
+     "p10": 11.04,
+     "p25": 30.71,
+     "p50": 73,
+     "p75": 113.17,
+     "p90": 150.02,
+     "max": 223.73
+    }
+   },
+   "basketball": {
+    "fills": 71452,
+    "usd": 5537485,
+    "makerFills": 50770,
+    "takerFills": 20682,
+    "makerPctFills": 71.05,
+    "makerPctUsd": 47.6,
+    "pctOfAllUsd": 10.15,
+    "pctOfAllFills": 25.89,
+    "buyPctUsd": 100,
+    "markets": 10923,
+    "timingAll": {
+     "n": 71452,
+     "usd": 5537485,
+     "prePctN": 1.99,
+     "inPlayPctN": 98.01,
+     "postPctN": 0,
+     "prePctUsd": 1.79,
+     "inPlayPctUsd": 98.21,
+     "postPctUsd": 0
+    },
+    "timingMaker": {
+     "n": 50770,
+     "usd": 2636046,
+     "prePctN": 2.8,
+     "inPlayPctN": 97.2,
+     "postPctN": 0,
+     "prePctUsd": 3.76,
+     "inPlayPctUsd": 96.24,
+     "postPctUsd": 0
+    },
+    "timingTaker": {
+     "n": 20682,
+     "usd": 2901438,
+     "prePctN": 0,
+     "inPlayPctN": 100,
+     "postPctN": 0,
+     "prePctUsd": 0,
+     "inPlayPctUsd": 100,
+     "postPctUsd": 0
+    },
+    "inPlayMinAfterStart_maker": {
+     "n": 49347,
+     "min": 0.02,
+     "p10": 22.77,
+     "p25": 43.97,
+     "p50": 82.52,
+     "p75": 116.62,
+     "p90": 132.03,
+     "max": 2544.23
+    }
+   },
+   "football: rest of world": {
+    "fills": 31114,
+    "usd": 4028260,
+    "makerFills": 30401,
+    "takerFills": 713,
+    "makerPctFills": 97.71,
+    "makerPctUsd": 94.36,
+    "pctOfAllUsd": 7.38,
+    "pctOfAllFills": 11.27,
+    "buyPctUsd": 100,
+    "markets": 6065,
+    "timingAll": {
+     "n": 31114,
+     "usd": 4028260,
+     "prePctN": 1.93,
+     "inPlayPctN": 97.05,
+     "postPctN": 1.02,
+     "prePctUsd": 15.51,
+     "inPlayPctUsd": 83.7,
+     "postPctUsd": 0.79
+    },
+    "timingMaker": {
+     "n": 30401,
+     "usd": 3801130,
+     "prePctN": 1.74,
+     "inPlayPctN": 97.22,
+     "postPctN": 1.04,
+     "prePctUsd": 14.31,
+     "inPlayPctUsd": 84.89,
+     "postPctUsd": 0.8
+    },
+    "timingTaker": {
+     "n": 713,
+     "usd": 227130,
+     "prePctN": 9.82,
+     "inPlayPctN": 89.76,
+     "postPctN": 0.42,
+     "prePctUsd": 35.61,
+     "inPlayPctUsd": 63.79,
+     "postPctUsd": 0.61
+    },
+    "inPlayMinAfterStart_maker": {
+     "n": 29557,
+     "min": 0.02,
+     "p10": 13.15,
+     "p25": 31.1,
+     "p50": 68.75,
+     "p75": 95,
+     "p90": 106.38,
+     "max": 184.8
+    }
+   },
+   "ice hockey": {
+    "fills": 1293,
+    "usd": 264746,
+    "makerFills": 1260,
+    "takerFills": 33,
+    "makerPctFills": 97.45,
+    "makerPctUsd": 96.88,
+    "pctOfAllUsd": 0.49,
+    "pctOfAllFills": 0.47,
+    "buyPctUsd": 100,
+    "markets": 547,
+    "timingAll": {
+     "n": 1293,
+     "usd": 264746,
+     "prePctN": 0.15,
+     "inPlayPctN": 99.85,
+     "postPctN": 0,
+     "prePctUsd": 0.88,
+     "inPlayPctUsd": 99.12,
+     "postPctUsd": 0
+    },
+    "timingMaker": {
+     "n": 1260,
+     "usd": 256473,
+     "prePctN": 0.16,
+     "inPlayPctN": 99.84,
+     "postPctN": 0,
+     "prePctUsd": 0.91,
+     "inPlayPctUsd": 99.09,
+     "postPctUsd": 0
+    },
+    "timingTaker": {
+     "n": 33,
+     "usd": 8273,
+     "prePctN": 0,
+     "inPlayPctN": 100,
+     "postPctN": 0,
+     "prePctUsd": 0,
+     "inPlayPctUsd": 100,
+     "postPctUsd": 0
+    },
+    "inPlayMinAfterStart_maker": {
+     "n": 1258,
+     "min": 1.22,
+     "p10": 17.3,
+     "p25": 64.37,
+     "p50": 124.96,
+     "p75": 151.45,
+     "p90": 163.42,
+     "max": 238.42
+    }
+   }
+  },
+  "topLeagues": {
+   "atp|atp": "3.91% n / 13.54% usd (n=10802, $7388877)",
+   "cfb|cfb-2026": "9.77% n / 11.68% usd (n=26962, $6376621)",
+   "cs2|counter-strike": "12% n / 10.2% usd (n=33107, $5564212)",
+   "nba|nba-2026": "23.66% n / 9.64% usd (n=65281, $5262605)",
+   "nfl|nfl-2026": "3.94% n / 9.23% usd (n=10863, $5035842)",
+   "wta|wta": "1.85% n / 7.06% usd (n=5103, $3852707)",
+   "ucl|ucl-2025": "2.79% n / 4.45% usd (n=7711, $2428498)",
+   "epl|premier-league-2025": "3.52% n / 4.11% usd (n=9701, $2244666)",
+   "unl|soccer-unl": "3.84% n / 3.58% usd (n=10587, $1954154)",
+   "lal|la-liga-2025": "2.55% n / 3.13% usd (n=7034, $1707962)",
+   "sea|serie-a-2025": "1.8% n / 2.28% usd (n=4975, $1244212)",
+   "uel|uel-2025": "1.64% n / 2.12% usd (n=4535, $1155844)",
+   "bun|bundesliga-2025": "1.13% n / 1.33% usd (n=3132, $723914)",
+   "bra|brazil-serie-a": "2.67% n / 1.18% usd (n=7357, $645604)",
+   "fl1|ligue-1-2025": "0.74% n / 0.94% usd (n=2052, $513700)",
+   "uwcl|womens-champions-league": "0.85% n / 0.77% usd (n=2333, $421019)",
+   "jap|japan-j-league": "0.83% n / 0.71% usd (n=2283, $389094)",
+   "acle|afc-champions-league-elite-2026": "0.94% n / 0.69% usd (n=2586, $377228)",
+   "fif|fifa-friendly": "0.99% n / 0.66% usd (n=2729, $359972)",
+   "mex|mex-2025": "0.9% n / 0.65% usd (n=2477, $352544)",
+   "itf|itf": "1.94% n / 0.63% usd (n=5360, $344875)",
+   "elc|efl-championship": "0.85% n / 0.59% usd (n=2356, $323380)",
+   "tur|tur-2025": "0.64% n / 0.52% usd (n=1758, $284121)",
+   "col1|primera-a": "0.74% n / 0.49% usd (n=2052, $268526)",
+   "nhl|nhl-2026": "0.47% n / 0.49% usd (n=1293, $264746)"
+  },
+  "tennisTier_namingHeuristic": {
+   "ATP bare place name (mostly Challenger / 125)": "37.62% n / 46.7% usd (n=8000, $5410762)",
+   "ATP named event (Open/Masters/Slam...: mostly tour level)": "13.18% n / 17.07% usd (n=2802, $1978115)",
+   "WTA named event (Open/Masters/Slam...: mostly tour level)": "10.92% n / 16.65% usd (n=2322, $1929647)",
+   "WTA bare place name (mostly Challenger / 125)": "13.08% n / 16.6% usd (n=2781, $1923060)",
+   "ITF": "25.21% n / 2.98% usd (n=5360, $344875)"
+  },
+  "timingByGameStartPrecision": {
+   "exactMs": {
+    "markets": 223,
+    "firstIso": "2026-11-04T18:28:54.000Z",
+    "n": 1662,
+    "usd": 162660,
+    "prePctN": 0.12,
+    "inPlayPctN": 99.88,
+    "postPctN": 0,
+    "prePctUsd": 0.05,
+    "inPlayPctUsd": 99.95,
+    "postPctUsd": 0
+   },
+   "roundMinute": {
+    "markets": 37782,
+    "n": 274300,
+    "usd": 54413680,
+    "prePctN": 1.77,
+    "inPlayPctN": 98.11,
+    "postPctN": 0.12,
+    "prePctUsd": 5.26,
+    "inPlayPctUsd": 94.68,
+    "postPctUsd": 0.06
+   }
+  },
+  "footballEurope": {
+   "role": {
+    "fills": 79906,
+    "usd": 16182715,
+    "makerFills": 78205,
+    "takerFills": 1701,
+    "makerPctFills": 97.87,
+    "makerPctUsd": 95.7
+   },
+   "timing_all": {
+    "in-play": "90.07% n / 85.46% usd (n=71970, $13829252)",
+    "pre <2h": "1.2% n / 8.04% usd (n=959, $1301740)",
+    "in-play (no finish ts)": "8.36% n / 5.16% usd (n=6684, $835399)",
+    "pre 24-2h": "0.33% n / 1.27% usd (n=264, $204841)",
+    "pre >24h": "0.04% n / 0.07% usd (n=29, $11484)"
+   },
+   "timing_maker": {
+    "in-play": "90.3% n / 86% usd (n=70619, $13318219)",
+    "pre <2h": "1.07% n / 7.64% usd (n=838, $1183843)",
+    "in-play (no finish ts)": "8.29% n / 5.08% usd (n=6480, $787338)",
+    "pre 24-2h": "0.31% n / 1.2% usd (n=246, $185863)",
+    "pre >24h": "0.03% n / 0.07% usd (n=22, $10809)"
+   },
+   "timing_taker": {
+    "in-play": "79.42% n / 73.36% usd (n=1351, $511033)",
+    "pre <2h": "7.11% n / 16.92% usd (n=121, $117897)",
+    "in-play (no finish ts)": "11.99% n / 6.9% usd (n=204, $48060)",
+    "pre 24-2h": "1.06% n / 2.72% usd (n=18, $18978)",
+    "pre >24h": "0.41% n / 0.1% usd (n=7, $675)"
+   },
+   "bands_all": {
+    ">0.80": "16.99% n / 37.32% usd (n=13574, $6039478)",
+    "0.50-0.80": "23.82% n / 34.8% usd (n=19032, $5631410)",
+    "0.20-0.50": "28.43% n / 22.3% usd (n=22715, $3608770)",
+    "<=0.20": "30.77% n / 5.58% usd (n=24585, $903057)"
+   },
+   "bands_maker": {
+    ">0.80": "16.93% n / 37.63% usd (n=13240, $5827320)",
+    "0.50-0.80": "23.78% n / 34.32% usd (n=18595, $5314222)",
+    "0.20-0.50": "28.6% n / 22.45% usd (n=22367, $3476020)",
+    "<=0.20": "30.69% n / 5.61% usd (n=24003, $868511)"
+   },
+   "sides": {
+    "BUY": "100% n / 100% usd (n=79906, $16182715)"
+   },
+   "tradeSize": {
+    "all": {
+     "usd": {
+      "n": 79906,
+      "min": 0,
+      "p10": 0.76,
+      "p25": 2.91,
+      "p50": 17.11,
+      "p75": 127.65,
+      "p90": 625.85,
+      "max": 28000
+     },
+     "shares": {
+      "n": 79906,
+      "min": 0.01,
+      "p10": 5,
+      "p25": 11.98,
+      "p50": 59.55,
+      "p75": 454.55,
+      "p90": 1495,
+      "max": 51550
+     }
+    },
+    "maker": {
+     "usd": {
+      "n": 78205,
+      "min": 0,
+      "p10": 0.75,
+      "p25": 2.85,
+      "p50": 16.36,
+      "p75": 123.34,
+      "p90": 615.75,
+      "max": 25775
+     },
+     "shares": {
+      "n": 78205,
+      "min": 0.01,
+      "p10": 5,
+      "p25": 11.63,
+      "p50": 56.43,
+      "p75": 442.84,
+      "p90": 1492,
+      "max": 51550
+     }
+    },
+    "taker": {
+     "usd": {
+      "n": 1701,
+      "min": 0.01,
+      "p10": 3.3,
+      "p25": 17,
+      "p50": 89.1,
+      "p75": 310.06,
+      "p90": 1068.2,
+      "max": 28000
+     },
+     "shares": {
+      "n": 1701,
+      "min": 0.2,
+      "p10": 14.93,
+      "p25": 100,
+      "p50": 230,
+      "p75": 865.91,
+      "p90": 2350,
+      "max": 50909.09
+     }
+    }
+   },
+   "perMarket": {
+    "markets": 13149,
+    "fillsPerMarket": {
+     "n": 13149,
+     "min": 1,
+     "p10": 1,
+     "p25": 1,
+     "p50": 2,
+     "p75": 6,
+     "p90": 14,
+     "max": 298
+    },
+    "distinctTxPerMarket": {
+     "n": 13149,
+     "min": 1,
+     "p10": 1,
+     "p25": 1,
+     "p50": 2,
+     "p75": 6,
+     "p90": 14,
+     "max": 290
+    },
+    "usdPerMarket": {
+     "n": 13149,
+     "min": 0,
+     "p10": 1.51,
+     "p25": 8.52,
+     "p50": 104.45,
+     "p75": 914.02,
+     "p90": 3151.6,
+     "max": 90459.81
+    },
+    "marketsWithBothTokensTraded": 4953,
+    "pctBothTokens": 37.67,
+    "marketsBuyingBothTokens": 4953,
+    "pctBuyingBothTokens": 37.67,
+    "marketsWithBuyAndSellSameToken": 0,
+    "pctBuyAndSellSameToken": 0,
+    "marketsWithAnySell": 0,
+    "pctAnySell": 0,
+    "sharesBought": 36760192,
+    "sharesSold": 0,
+    "soldOverBoughtPct": 0
+   },
+   "inPlayMinutesAfterStart": {
+    "all": {
+     "n": 78654,
+     "min": 0.03,
+     "p10": 12.72,
+     "p25": 30.5,
+     "p50": 66.83,
+     "p75": 94.35,
+     "p90": 105.72,
+     "max": 223.88
+    },
+    "maker": {
+     "n": 77099,
+     "min": 0.03,
+     "p10": 12.72,
+     "p25": 30.47,
+     "p50": 66.52,
+     "p75": 94.12,
+     "p90": 105.42,
+     "max": 223.88
+    },
+    "taker": {
+     "n": 1555,
+     "min": 0.27,
+     "p10": 12.53,
+     "p25": 31.13,
+     "p50": 78.85,
+     "p75": 108.26,
+     "p90": 113.09,
+     "max": 143.87
+    }
+   },
+   "marketType": {
+    "moneyline": "41.7% n / 49.57% usd (n=33319, $8021814)",
+    "totals": "33.01% n / 29.88% usd (n=26374, $4834620)",
+    "soccer_exact_score": "9.63% n / 8.99% usd (n=7694, $1454660)",
+    "first_half_totals": "7.93% n / 5.14% usd (n=6339, $831679)",
+    "spreads": "3.81% n / 3.13% usd (n=3046, $506616)",
+    "both_teams_to_score": "1.85% n / 1.47% usd (n=1481, $237464)",
+    "soccer_halftime_result": "1.67% n / 1.32% usd (n=1331, $212950)",
+    "soccer_team_totals": "0.37% n / 0.49% usd (n=295, $79206)",
+    "soccer_team_to_advance": "0.03% n / 0.02% usd (n=27, $3707)"
+   },
+   "makerByLeague": {
+    "ucl|ucl-2025": {
+     "n": 7711,
+     "usd": 2428498,
+     "makerPctN": 96.78,
+     "makerPctUsd": 94.53,
+     "makerFillsInPlayPct": 98.78
+    },
+    "epl|premier-league-2025": {
+     "n": 9701,
+     "usd": 2244666,
+     "makerPctN": 98.62,
+     "makerPctUsd": 97.4,
+     "makerFillsInPlayPct": 99.12
+    },
+    "unl|soccer-unl": {
+     "n": 10587,
+     "usd": 1954154,
+     "makerPctN": 99.74,
+     "makerPctUsd": 99.91,
+     "makerFillsInPlayPct": 97.83
+    },
+    "lal|la-liga-2025": {
+     "n": 7034,
+     "usd": 1707962,
+     "makerPctN": 98.82,
+     "makerPctUsd": 95.92,
+     "makerFillsInPlayPct": 99.34
+    },
+    "sea|serie-a-2025": {
+     "n": 4975,
+     "usd": 1244212,
+     "makerPctN": 98.85,
+     "makerPctUsd": 96.03,
+     "makerFillsInPlayPct": 97.91
+    },
+    "uel|uel-2025": {
+     "n": 4535,
+     "usd": 1155844,
+     "makerPctN": 96.54,
+     "makerPctUsd": 94.53,
+     "makerFillsInPlayPct": 98.22
+    },
+    "bun|bundesliga-2025": {
+     "n": 3132,
+     "usd": 723914,
+     "makerPctN": 98.21,
+     "makerPctUsd": 96.23,
+     "makerFillsInPlayPct": 99.71
+    },
+    "fl1|ligue-1-2025": {
+     "n": 2052,
+     "usd": 513700,
+     "makerPctN": 98.78,
+     "makerPctUsd": 98.19,
+     "makerFillsInPlayPct": 98.82
+    },
+    "uwcl|womens-champions-league": {
+     "n": 2333,
+     "usd": 421019,
+     "makerPctN": 99.53,
+     "makerPctUsd": 99.48,
+     "makerFillsInPlayPct": 98.32
+    },
+    "elc|efl-championship": {
+     "n": 2356,
+     "usd": 323380,
+     "makerPctN": 94.02,
+     "makerPctUsd": 91.65,
+     "makerFillsInPlayPct": 98.96
+    },
+    "tur|tur-2025": {
+     "n": 1758,
+     "usd": 284121,
+     "makerPctN": 97.78,
+     "makerPctUsd": 92.35,
+     "makerFillsInPlayPct": 98.6
+    },
+    "es2|la-liga-2": {
+     "n": 1727,
+     "usd": 243718,
+     "makerPctN": 98.67,
+     "makerPctUsd": 98.56,
+     "makerFillsInPlayPct": 98.88
+    },
+    "bl2|bundesliga-2": {
+     "n": 1852,
+     "usd": 238407,
+     "makerPctN": 96.76,
+     "makerPctUsd": 94.1,
+     "makerFillsInPlayPct": 99.83
+    },
+    "ere|ere-2025": {
+     "n": 1868,
+     "usd": 230979,
+     "makerPctN": 97.11,
+     "makerPctUsd": 92.45,
+     "makerFillsInPlayPct": 99.23
+    },
+    "por|primeira-liga": {
+     "n": 1175,
+     "usd": 223118,
+     "makerPctN": 97.02,
+     "makerPctUsd": 92.3,
+     "makerFillsInPlayPct": 99.91
+    },
+    "col|europa-conference-league": {
+     "n": 1695,
+     "usd": 213749,
+     "makerPctN": 95.4,
+     "makerPctUsd": 86.98,
+     "makerFillsInPlayPct": 98.64
+    },
+    "cdr|copa-del-rey": {
+     "n": 1512,
+     "usd": 177988,
+     "makerPctN": 98.61,
+     "makerPctUsd": 99.5,
+     "makerFillsInPlayPct": 99.73
+    },
+    "dfb|dfb-pokal": {
+     "n": 995,
+     "usd": 138541,
+     "makerPctN": 99.8,
+     "makerPctUsd": 99.49,
+     "makerFillsInPlayPct": 100
+    },
+    "bel1|bel1-games": {
+     "n": 815,
+     "usd": 135059,
+     "makerPctN": 95.83,
+     "makerPctUsd": 89.34,
+     "makerFillsInPlayPct": 99.1
+    },
+    "itsb|serie-b": {
+     "n": 727,
+     "usd": 131817,
+     "makerPctN": 95.87,
+     "makerPctUsd": 87.97,
+     "makerFillsInPlayPct": 97.99
+    },
+    "swe|sweden-allsvenskan-2026": {
+     "n": 633,
+     "usd": 105614,
+     "makerPctN": 95.89,
+     "makerPctUsd": 88.02,
+     "makerFillsInPlayPct": 98.35
+    },
+    "el1|soccer-el1": {
+     "n": 691,
+     "usd": 91802,
+     "makerPctN": 96.82,
+     "makerPctUsd": 90.16,
+     "makerFillsInPlayPct": 98.65
+    },
+    "ned2|ned2-games": {
+     "n": 632,
+     "usd": 89767,
+     "makerPctN": 97.47,
+     "makerPctUsd": 93.58,
+     "makerFillsInPlayPct": 71.75
+    },
+    "itc|itc-2025": {
+     "n": 384,
+     "usd": 72599,
+     "makerPctN": 100,
+     "makerPctUsd": 100,
+     "makerFillsInPlayPct": 100
+    },
+    "den|denmark-superliga": {
+     "n": 627,
+     "usd": 66079,
+     "makerPctN": 96.65,
+     "makerPctUsd": 84.09,
+     "makerFillsInPlayPct": 98.84
+    },
+    "ptc|soccer-ptc": {
+     "n": 417,
+     "usd": 63823,
+     "makerPctN": 99.28,
+     "makerPctUsd": 99.74,
+     "makerFillsInPlayPct": 99.28
+    },
+    "efa|fa-cup": {
+     "n": 390,
+     "usd": 62876,
+     "makerPctN": 94.36,
+     "makerPctUsd": 92.4,
+     "makerFillsInPlayPct": 100
+    },
+    "fr2|ligue-2": {
+     "n": 439,
+     "usd": 61502,
+     "makerPctN": 95.67,
+     "makerPctUsd": 78.14,
+     "makerFillsInPlayPct": 99.29
+    },
+    "pol|poland-ekstraklasa": {
+     "n": 380,
+     "usd": 59939,
+     "makerPctN": 94.47,
+     "makerPctUsd": 89.48,
+     "makerFillsInPlayPct": 98.61
+    },
+    "nor|norway-eliteserien": {
+     "n": 525,
+     "usd": 58839,
+     "makerPctN": 95.62,
+     "makerPctUsd": 90.61,
+     "makerFillsInPlayPct": 98.01
+    },
+    "rou1|romania-1": {
+     "n": 669,
+     "usd": 57289,
+     "makerPctN": 97.46,
+     "makerPctUsd": 98.18,
+     "makerFillsInPlayPct": 99.69
+    },
+    "enl|soccer-enl": {
+     "n": 416,
+     "usd": 56496,
+     "makerPctN": 97.6,
+     "makerPctUsd": 99.86,
+     "makerFillsInPlayPct": 99.51
+    },
+    "gre1|gre1-games": {
+     "n": 354,
+     "usd": 50480,
+     "makerPctN": 96.33,
+     "makerPctUsd": 83.87,
+     "makerFillsInPlayPct": 98.53
+    },
+    "tur2|tur2-games": {
+     "n": 417,
+     "usd": 50001,
+     "makerPctN": 96.4,
+     "makerPctUsd": 94.75,
+     "makerFillsInPlayPct": 99
+    },
+    "isr|israel-premier-league-2026": {
+     "n": 327,
+     "usd": 48998,
+     "makerPctN": 96.33,
+     "makerPctUsd": 97.72,
+     "makerFillsInPlayPct": 99.68
+    },
+    "hr1|soccer-hr1": {
+     "n": 368,
+     "usd": 46694,
+     "makerPctN": 98.1,
+     "makerPctUsd": 98.61,
+     "makerFillsInPlayPct": 99.72
+    },
+    "sui|switzerland-super-league": {
+     "n": 368,
+     "usd": 46693,
+     "makerPctN": 94.29,
+     "makerPctUsd": 90.5,
+     "makerFillsInPlayPct": 100
+    },
+    "scop|scottish-premiership": {
+     "n": 524,
+     "usd": 40878,
+     "makerPctN": 96.95,
+     "makerPctUsd": 92.45,
+     "makerFillsInPlayPct": 100
+    },
+    "aut|austria-bundesliga-2026": {
+     "n": 333,
+     "usd": 38391,
+     "makerPctN": 93.09,
+     "makerPctUsd": 71.45,
+     "makerFillsInPlayPct": 99.35
+    },
+    "grc|soccer-grc": {
+     "n": 228,
+     "usd": 30169,
+     "makerPctN": 100,
+     "makerPctUsd": 100,
+     "makerFillsInPlayPct": 100
+    },
+    "wwcquefa|uefa-womens-world-cup-qualification": {
+     "n": 252,
+     "usd": 28891,
+     "makerPctN": 98.41,
+     "makerPctUsd": 99.46,
+     "makerFillsInPlayPct": 100
+    },
+    "wsl|wsl-games": {
+     "n": 208,
+     "usd": 27501,
+     "makerPctN": 98.56,
+     "makerPctUsd": 99.27,
+     "makerFillsInPlayPct": 99.51
+    },
+    "hun|hungary-nb1-2026": {
+     "n": 188,
+     "usd": 27174,
+     "makerPctN": 98.4,
+     "makerPctUsd": 95.77,
+     "makerFillsInPlayPct": 99.46
+    },
+    "cze1|czechia-1": {
+     "n": 271,
+     "usd": 26417,
+     "makerPctN": 95.94,
+     "makerPctUsd": 97.51,
+     "makerFillsInPlayPct": 100
+    },
+    "srb|serbian-superliga-2026": {
+     "n": 261,
+     "usd": 23688,
+     "makerPctN": 97.32,
+     "makerPctUsd": 97.12,
+     "makerFillsInPlayPct": 90.16
+    }
+   }
+  },
+  "crossChecks": {
+   "tapes": {
+    "markets": 12,
+    "totals": {
+     "txs": 4344,
+     "ok": 4343,
+     "bad": 1,
+     "acctMk": 213,
+     "acctTk": 39,
+     "acctMkUser": 213,
+     "acctTkUser": 39,
+     "acctMkWithOtherTaker": 213,
+     "rowsAll": 12094,
+     "rowsDef": 4344,
+     "sizeAll": 1762907.4,
+     "sizeDef": 881453.7,
+     "sizeRatioAllOverDefault": 2
+    }
+   },
+   "fees_allComparedPositions": {
+    "note": "OBSERVED entry_fees_usdc (data-api /v2/positions) vs DERIVED fee = rate * (p*(1-p))^exponent * shares over BUY fills (Gamma feeSchedule; takerOnly=true). If the taker label is right, observed ~= predictedFromTakerLabel.",
+    "marketsQueried": 600,
+    "marketsWithPositionRows": 230,
+    "positionsCompared_sizeMatched": 231,
+    "positionsWithZeroEntryFee": 204,
+    "sumObservedEntryFeesUsdc": 36.03,
+    "sumPredictedFromTakerLabelledBuys": 36.03,
+    "sumPredictedIfEveryBuyWereTaker": 570.76,
+    "observedOverPredictedTakerLabel": 1,
+    "impliedTakerShareOfBuyFees_observedOverAllTaker": 0.0631,
+    "labelTakerShareOfBuyUsd": 0.0757,
+    "labelTakerShareOfPredictedFees": 0.0631,
+    "perPositionRatio_observedOverAllTaker": {
+     "n": 209,
+     "min": 0,
+     "p10": 0,
+     "p25": 0,
+     "p50": 0,
+     "p75": 0,
+     "p90": 0.9205385848734776,
+     "max": 1
+    }
+   },
+   "fees_noSellSubset": {
+    "note": "positions whose token has no SELL fill (entry_fees_usdc is reduced pro rata once part of a position is sold, so sold positions are not comparable)",
+    "positions": 231,
+    "positionsExcludedBecauseSold": 0,
+    "sumObservedEntryFeesUsdc": 36.0261,
+    "sumPredictedFromTakerLabelledBuys": 36.0261,
+    "sumPredictedIfEveryBuyWereTaker": 570.7606,
+    "observedOverPredictedTakerLabel": 1,
+    "observedOverAllTaker": 0.06312,
+    "maxAbsPerPositionErrorUsdc": 0.00002
+   },
+   "rebateCheck": {
+    "note": "DERIVED: taker fees counterparties paid on the account's maker-labelled fills = sum rate*(p(1-p))^exp*shares (Gamma feeSchedule); predicted rebate = that x rebateRate. OBSERVED: sum of /v2/activity MAKER_REBATE rows in the window. Rebates are paid daily in arrears and the pro-rata rule is the venue's, so only the order of magnitude is comparable.",
+    "fills": 275962,
+    "fillsInMarketsWithoutFeeSchedule": 0,
+    "feeSchedulesSeen": {
+     "rate=0.05,exp=1,rebate=0.15": 264572,
+     "rate=0.03,exp=1,rebate=0.15": 11390
+    },
+    "takerFeesGeneratedOnMakerFillsUsdc": 883991,
+    "predictedRebateUsdc": 132599,
+    "observedMakerRebateUsdcInWindow": 131513.59,
+    "observedOverPredicted": 0.992,
+    "feesPaidOnOwnTakerFillsUsdc_predicted": 116418
+   },
+   "flows": {
+    "note": "OBSERVED data-api /v2/activity?type=..., rows inside the trade sample window 2026-11-03T01:57:20.000Z .. 2026-12-04T06:33:32.000Z",
+    "MAKER_REBATE": {
+     "rowsInWindow": 31,
+     "usdcInWindow": 131513.59,
+     "sizeInWindow": 131513.59,
+     "pagesRead": 1,
+     "rowsRead": 268,
+     "oldestReadIso": "2026-03-11T01:01:51.000Z",
+     "stop": "end",
+     "daysWithEntries": 31,
+     "medianPerDayUsdc": 3809.99
+    },
+    "REWARD": {
+     "rowsInWindow": 42,
+     "usdcInWindow": 32535.09,
+     "sizeInWindow": 32535.09,
+     "pagesRead": 1,
+     "rowsRead": 384,
+     "oldestReadIso": "2025-09-06T00:00:10.000Z",
+     "stop": "end",
+     "daysWithEntries": 29,
+     "medianPerDayUsdc": 445.83
+    },
+    "MERGE": {
+     "rowsInWindow": 0,
+     "usdcInWindow": 0,
+     "sizeInWindow": 0,
+     "pagesRead": 1,
+     "rowsRead": 1000,
+     "oldestReadIso": "2026-07-14T20:37:13.000Z",
+     "stop": "window(start reached)",
+     "daysWithEntries": 0,
+     "medianPerDayUsdc": null
+    },
+    "SPLIT": {
+     "rowsInWindow": 0,
+     "usdcInWindow": 0,
+     "sizeInWindow": 0,
+     "pagesRead": 1,
+     "rowsRead": 0,
+     "oldestReadIso": null,
+     "stop": "end",
+     "daysWithEntries": 0,
+     "medianPerDayUsdc": null
+    },
+    "CONVERSION": {
+     "rowsInWindow": 0,
+     "usdcInWindow": 0,
+     "sizeInWindow": 0,
+     "pagesRead": 1,
+     "rowsRead": 1,
+     "oldestReadIso": "2025-12-29T09:44:05.000Z",
+     "stop": "end",
+     "daysWithEntries": 0,
+     "medianPerDayUsdc": null
+    },
+    "REDEEM": {
+     "rowsInWindow": 42368,
+     "usdcInWindow": 54545663.86,
+     "sizeInWindow": 106845204.26,
+     "pagesRead": 43,
+     "rowsRead": 43000,
+     "oldestReadIso": "2026-11-02T19:54:15.000Z",
+     "stop": "window(start reached)",
+     "daysWithEntries": 32,
+     "medianPerDayUsdc": 1567360.1
+    }
+   },
+   "clearBookOnStart": {
+    "note": "OBSERVED Gamma market field on a deterministic sample of the account's markets (football: Europe)",
+    "sampled": 600,
+    "found": 600,
+    "counts": {
+     "clearBookOnStart=true": 600
+    }
+   }
+  },
+  "gap_apiOrderInsideSecond": null,
+  "gap_sameSecondAsTies": null,
+  "roundTrip": null,
+  "pairs": {
+   "handle": "RN1",
+   "note": "DERIVED from BUY fills in the sample window. A paired set = 1 share of each outcome of one binary market (pays exactly $1). Cost uses the account's average buy price per outcome; fees/rebates excluded.",
+   "all": {
+    "markets": 38005,
+    "marketsBothOutcomesBought": 16707,
+    "sharesBought": 115970216,
+    "usdBought": 54576341,
+    "pairedSets": 32733471,
+    "pctOfSharesBoughtThatArePaired": 56.45,
+    "avgCostPerPairedSetUsd_sizeWeighted": 0.9685,
+    "impliedGrossEdgeOnPairsUsd": 1030612,
+    "pairCostQuantiles_perMarket": {
+     "n": 16707,
+     "min": 0.073,
+     "p10": 0.7366,
+     "p25": 0.8788,
+     "p50": 0.9839,
+     "p75": 1.066,
+     "p90": 1.1838,
+     "max": 1.8489
+    }
+   },
+   "footballEurope": {
+    "markets": 13149,
+    "marketsBothOutcomesBought": 4953,
+    "sharesBought": 36760192,
+    "usdBought": 16182715,
+    "pairedSets": 8478056,
+    "pctOfSharesBoughtThatArePaired": 46.13,
+    "avgCostPerPairedSetUsd_sizeWeighted": 0.9369,
+    "impliedGrossEdgeOnPairsUsd": 534805,
+    "pairCostQuantiles_perMarket": {
+     "n": 4953,
+     "min": 0.16,
+     "p10": 0.7034,
+     "p25": 0.8633,
+     "p50": 0.98,
+     "p75": 1.0519,
+     "p90": 1.1778,
+     "max": 1.8489
+    }
+   },
+   "tennis": {
+    "markets": 1868,
+    "marketsBothOutcomesBought": 1239,
+    "sharesBought": 22377401,
+    "usdBought": 11586460,
+    "pairedSets": 7553936,
+    "pctOfSharesBoughtThatArePaired": 67.51,
+    "avgCostPerPairedSetUsd_sizeWeighted": 1.013,
+    "impliedGrossEdgeOnPairsUsd": -98342,
+    "pairCostQuantiles_perMarket": {
+     "n": 1239,
+     "min": 0.2698,
+     "p10": 0.7572,
+     "p25": 0.8832,
+     "p50": 0.9905,
+     "p75": 1.0911,
+     "p90": 1.211,
+     "max": 1.6481
+    }
+   }
+  }
+ }
+}

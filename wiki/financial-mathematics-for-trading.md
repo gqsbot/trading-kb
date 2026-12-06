@@ -2,7 +2,8 @@
 title: "Financial Mathematics Applied to Prediction Markets"
 type: wiki
 tags: [financial-math, linear-algebra, stochastic-processes, GARCH, portfolio-theory, VaR, prediction-markets, polymarket]
-sources: [raw/RohOnChain-2028489070394171427.md]
+sources: [raw/RohOnChain-2028489070394171427.md, raw/Mikocrypto11-2127276086677700915.md]
+source_count: 2
 last_compiled: 2026-04-12
 ---
 
@@ -66,6 +67,8 @@ VaR answers: what is the maximum loss expected over a given time period at a giv
 
 **Key practitioner insight (Morgan Stanley lecturer):** "The most dangerous risk is not the risk your model measures. It is the risk your model does not know to look for." Building multiple VaR methods and watching for divergence between them serves as an early warning signal that distributional assumptions may be breaking down.
 
+**Applied example (paired legs):** a tennis wallet's analysis splits match PnL into a locked term, q_pair * (1 - C), and an unhedged remainder, (qA - qB) * (1{A wins} - pA). The remainder is a binary exposure, so a normal-distribution VaR on the pair would misstate it. [Source: Mikocrypto11-2127276086677700915.md; image 2127276086677700915_1.png] See [Tennis In-Play Two-Sided Trading](tennis-in-play-two-sided-trading.md).
+
 ## Phase 6: GARCH and Volatility Clustering
 
 Volatility (magnitude of price moves) is substantially more predictable than returns themselves. The pattern: after high-volatility periods, more high volatility follows; after low-volatility periods, more low volatility follows. This appears directly in prediction market price data.
@@ -100,9 +103,12 @@ Instead of estimating the full covariance matrix of 100 Polymarket contracts (5,
 
 ## Sources
 - [raw/RohOnChain-2028489070394171427.md](../raw/RohOnChain-2028489070394171427.md) -- Complete breakdown of MIT's Financial Mathematics curriculum applied to Polymarket trading, covering all eight phases from linear algebra through factor models. Published March 2, 2026. Engagement: 1,858 likes, 4,685 bookmarks, 689,736 views. Based on MIT's free Financial Mathematics course and inspired by GoshawkTrades' "40 Hours of Lectures Worth a Degree in Quant Trading."
+- [raw/Mikocrypto11-2127276086677700915.md](../raw/Mikocrypto11-2127276086677700915.md) -- PnL decomposition for paired binary legs (equation 2 of the attached image)
 
 ## Related
 - [Arbitrage Detection & Mathematical Foundations](arbitrage-detection-mathematical-foundations.md) -- The optimization and arbitrage frameworks (integer programming, Bregman projections, Frank-Wolfe) that build on the mathematical foundations covered here
+- [Tennis In-Play Two-Sided Trading](tennis-in-play-two-sided-trading.md) -- Locked-plus-remainder PnL decomposition of a two-leg binary position
+- [Order Caps Choose the Price Band](order-caps-choose-the-price-band.md) -- Per-order caps on binary payoffs: the reachable price band [Source: generated exploration 2026-12-04]
 
 ## Open Questions
 - How well does GARCH(1,1) calibrated on Polymarket data predict post-event volatility decay compared to traditional financial assets?

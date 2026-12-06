@@ -64,6 +64,12 @@ Every skill prints a one-line summary on completion:
 - /kb-compile: "Compiled N new sources into M wiki articles. X contradictions. Y coverage gaps."
 - /kb-query: "Answer saved to outputs/file.md (N words, M sources cited)."
 
+### Known Limitations
+- **"Lost in the middle" effect**: Even 128K context windows (~96K words) have blind spots. LLMs deprioritize information in the middle of long inputs. The _index.md-first approach mitigates this by letting the LLM selectively read relevant articles, but query results may still miss things. For high-stakes decisions, cross-check critical claims manually.
+- **Error compounding**: When outputs are filed back into the wiki, mistakes can reinforce. Monthly health checks and the `origin: generated` tag help catch this.
+- **Single-model interpretation**: The entire wiki is one model's interpretation of sources. For critical decisions, consider running queries through multiple models and comparing.
+- **Scale ceiling**: The index-file approach works without RAG up to ~100 articles. Beyond that, consider adding tag-index.md or hybrid search.
+
 ### Technical Notes
 - Scripts are Node.js (not Bash) for Windows compatibility.
 - API keys in .env (never committed). Protected via icacls on Windows.

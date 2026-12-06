@@ -2,7 +2,8 @@
 title: "Weather Trading & Data-Driven Bots"
 type: wiki
 tags: [weather-trading, polymarket, noaa, lstm, neural-networks, openclaw, simmer-markets, automation, monte-carlo-dropout]
-sources: [raw/Mikocrypto11-2030499843819368666.md, raw/noisyb0y1-2031661714987454664.md]
+sources: [raw/Mikocrypto11-2030499843819368666.md, raw/noisyb0y1-2031661714987454664.md, raw/Mikocrypto11-2127276086677700915.md]
+source_count: 3
 last_compiled: 2026-04-12
 ---
 
@@ -95,14 +96,22 @@ The model supports multiple prediction horizons (1-day, 7-day, 30-day) but the d
 
 The fundamental edge in weather trading is the asymmetry between NOAA's forecast quality and the market's pricing sophistication. NOAA's models are based on satellite data and supercomputer simulations, providing high-precision 24-48 hour forecasts that are freely available. Most Polymarket participants price weather contracts using intuition, consumer weather apps, or casual guesses, creating persistent mispricings that automated bots can systematically capture.
 
+## Contrast: A Single-Niche Bot Without a Data Edge
+
+The author of the no-code weather guide also profiled a tennis-only wallet that nets a reported +$444,580 without a forecast. It buys both players as live prices swing, rather than using better data as the NOAA bots do. [Source: Mikocrypto11-2127276086677700915.md; image 2127276086677700915_1.png] Both posts promote specific winning accounts, so both share the same selection caveat, and the tennis post's account link carries a referral code. See [Tennis In-Play Two-Sided Trading](tennis-in-play-two-sided-trading.md).
+
 ## Sources
 
 - [raw/Mikocrypto11-2030499843819368666.md](../raw/Mikocrypto11-2030499843819368666.md) — Step-by-step tutorial for building a no-code weather trading bot using OpenClaw + Simmer Markets + Telegram. Includes specific profitable bot accounts ($72.5k, $39.3k/month, $42.4k), NOAA data edge explanation, and recommended configuration parameters. 643 likes, 1,620 bookmarks, 1.3M views.
 - [raw/noisyb0y1-2031661714987454664.md](../raw/noisyb0y1-2031661714987454664.md) — LSTM neural network architecture for prediction market directional signals using 38 indicators across 30 contracts. Covers Conv1D + LSTM + MC Dropout pipeline, 59-78% win rate, and Monte Carlo Dropout as a consensus filter. 1,514 likes, 5,364 bookmarks, 1.1M views.
+- [raw/Mikocrypto11-2127276086677700915.md](../raw/Mikocrypto11-2127276086677700915.md) -- Profile of a tennis-only wallet by the same author, used for contrast
 
 ## Related
 
 - [simulation-and-probability-modeling.md](simulation-and-probability-modeling.md) — Monte Carlo Dropout used in the LSTM approach is a simplified application of the broader Monte Carlo and variance estimation techniques; the production stack described there provides the execution layer these bots would connect to
+- [Tennis In-Play Two-Sided Trading](tennis-in-play-two-sided-trading.md) -- Same author, different edge: in-play price path instead of forecast data
+- [Order Caps Choose the Price Band](order-caps-choose-the-price-band.md) -- A $2 position maximum is also a price ceiling of $0.40 [Source: generated exploration 2026-12-04]
+- [Choosing a Niche by Learning Rate and Reachable Size](niche-selection-by-learning-rate.md) -- Weather compared with sports families by events per day and cheap-token share [Source: generated exploration 2026-12-04]
 
 ## Open Questions
 

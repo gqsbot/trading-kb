@@ -2,7 +2,8 @@
 title: "Data Infrastructure & Production Trading Systems"
 type: wiki
 tags: [data-pipeline, websocket, production-architecture, optimization-engine, infrastructure]
-sources: [raw/RohOnChain-2017314080395296995.md, raw/gemchange_ltd-2027744530124951831.md]
+sources: [raw/RohOnChain-2017314080395296995.md, raw/gemchange_ltd-2027744530124951831.md, raw/Mikocrypto11-2127276086677700915.md, raw/runes_leo-2026824251165258235.md]
+source_count: 4
 last_compiled: 2026-04-12
 ---
 
@@ -99,6 +100,12 @@ Alert thresholds: drawdown exceeds 15%, execution rate drops below 30%, IP solve
 
 For context on volume: the top arbitrageur made 4,049 transactions over one year, approximately 11 trades per day. This is not high-frequency in the traditional sense, but systematic and consistent.
 
+## Reverse-Engineering Other Wallets: Data Pitfalls
+
+Two case studies in this knowledge base rebuild a wallet's strategy from public data, and each exposes a trap. In the RN1 study, Polymarket's Activity API did not distinguish maker from taker, which led the author to a "directional betting plus hedging" conclusion that on-chain trade data later overturned. [Source: runes_leo-2026824251165258235.md] The tennis study uses the Data API and reports three different gross PnL figures ($623,009, $623,621, and $628,160 as the sum of its own tables), and calls its two-sided reading a reconstruction. [Source: Mikocrypto11-2127276086677700915.md; image 2127276086677700915_1.png] The profile itself, shown in a video attached to that post, reports +$627,503 lifetime PnL and 10,913 markets traded. That matches the analysis's before-fees figures, not its net. A reader who checked the profile in the replies misread the 10,913 as a trade count and reported a conflict with the post's 309,918 trades. [Source: Mikocrypto11-2127276086677700915.md; image 2127276086677700915_0.jpg]
+
+Practical checks before trusting such an analysis: reconcile table totals with the profile total, and check whether the profile figure is before or after fees. Read the profile's own labels (markets traded is not trades), establish the maker/taker split per leg, and confirm whether win rates mean held-to-settlement or closed-in-profit. See [Tennis In-Play Two-Sided Trading](tennis-in-play-two-sided-trading.md).
+
 ## Position Sizing
 
 The arbitrage system uses a modified Kelly criterion accounting for execution risk:
@@ -126,9 +133,14 @@ Execution success rates:
 ## Sources
 - [raw/RohOnChain-2017314080395296995.md](../raw/RohOnChain-2017314080395296995.md) -- Data pipeline architecture, dependency detection via LLM, three-layer optimization engine, execution results, monitoring dashboard, and position sizing logic
 - [raw/gemchange_ltd-2027744530124951831.md](../raw/gemchange_ltd-2027744530124951831.md) -- Five-layer production stack architecture (data ingestion through monitoring), probability engine components, vine copula dependency modeling, and risk management framework
+- [raw/runes_leo-2026824251165258235.md](../raw/runes_leo-2026824251165258235.md) -- RN1 study, for the maker/taker limitation of the Activity API
+- [raw/Mikocrypto11-2127276086677700915.md](../raw/Mikocrypto11-2127276086677700915.md) -- Example of a Data API wallet reconstruction and its reconciliation gaps
 
 ## Related
 - [competitive-landscape-market-evolution.md](competitive-landscape-market-evolution.md) -- How institutional competition shapes what infrastructure is required to remain profitable
+- [Tennis In-Play Two-Sided Trading](tennis-in-play-two-sided-trading.md) -- A wallet reverse-engineered from the Data API, with reconciliation gaps worth checking for
+- [Maker Edge Map from the Public Tape](maker-edge-map-from-the-public-tape.md) -- Reading the v2 trade feed to the end, with the controls that must print first [Source: generated exploration 2026-12-04]
+- [Order Caps Choose the Price Band](order-caps-choose-the-price-band.md) -- Position caps and the minimum order size together set a price ceiling [Source: generated exploration 2026-12-04]
 
 ## Open Questions
 - What is the optimal infrastructure cost budget for a production system targeting combinatorial arbitrage, given the 45% execution success rate?

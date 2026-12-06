@@ -1,0 +1,1010 @@
+{
+ "generatedAt": "2026-12-04T07:02:21.567Z",
+ "window": "closedTime in [2026-11-27T00:00Z, 2026-12-04T00:00Z)",
+ "families": [
+  {
+   "family": "(i) football 3-way, seven leagues",
+   "eventsInWindow": 61,
+   "perDayByClosedTime": {
+    "2026-11-27": 6,
+    "2026-11-28": 20,
+    "2026-11-29": 20,
+    "2026-11-30": 3,
+    "2026-12-01": 1,
+    "2026-12-02": 10,
+    "2026-12-03": 1
+   },
+   "perDayByStartTime": {
+    "2026-11-27": 5,
+    "2026-11-28": 20,
+    "2026-11-29": 20,
+    "2026-11-30": 3,
+    "2026-12-01": 1,
+    "2026-12-02": 10,
+    "2026-12-03": 1
+   },
+   "perDayMean": 8.7,
+   "perDayMin": 1,
+   "perDayMax": 20,
+   "eventsWithZeroVolume": 0,
+   "volumePerEvent_shares": {
+    "median": 619245,
+    "q1": 383749,
+    "q3": 967722,
+    "total": 50088626
+   },
+   "wholeEventVolume_shares": {
+    "median": 619245,
+    "total": 50088626
+   },
+   "enumeration": {
+    "source": "/markets/keyset?tag_id=100350&sports_market_types=moneyline&closed=true&order=closedTime desc",
+    "pages": 31,
+    "stop": "window(+1 control page)",
+    "orderViolations": 0,
+    "rowsRead": 3100,
+    "rowsInWindowOnControlPage": 0,
+    "oldestRowRead": "2026-11-25T00:22:27.132Z",
+    "how": "subset of the soccer-tag moneyline read: event slug prefix in {epl,lal,bun,fl1,sea,ucl,uel}, 3 legs"
+   },
+   "positiveControl": {
+    "what": "every league-tag fixture of the Task A discovery whose legs closed inside the window must also be in the soccer-tag read",
+    "expected": 60,
+    "missing": []
+   },
+   "byLeague": {
+    "epl": 20,
+    "lal": 12,
+    "bun": 9,
+    "fl1": 9,
+    "sea": 10,
+    "ucl": 0,
+    "uel": 1
+   },
+   "liquidity": {
+    "how": "subset of soccer by event-slug prefix",
+    "preMatchEventsNext24h": 4,
+    "liquidityPerEvent": {
+     "median": 496613.77533,
+     "q1": 490680.88060000003,
+     "q3": 579158.2805
+    },
+    "events": [
+     "bun-bay-scp-2026-12-04:496614",
+     "lal-ala-esp-2026-12-04:676859",
+     "fl1-tou-psg-2026-12-04:490681",
+     "sea-bol-rom-2026-12-04:579158"
+    ]
+   },
+   "le020": [
+    {
+     "label": "football7",
+     "poolEvents": 61,
+     "sampledEvents": 40,
+     "tokens": 120,
+     "tokensWithPrice": 120,
+     "tokensLe020": 24,
+     "shareLe020Pct": 20,
+     "eventsWithAnyTokenLe020": 16,
+     "medianPriceAgeSec": 44
+    }
+   ]
+  },
+  {
+   "family": "(ii) all soccer match-result (moneyline) events",
+   "eventsInWindow": 906,
+   "perDayByClosedTime": {
+    "2026-11-27": 74,
+    "2026-11-28": 330,
+    "2026-11-29": 251,
+    "2026-11-30": 44,
+    "2026-12-01": 70,
+    "2026-12-02": 70,
+    "2026-12-03": 67
+   },
+   "perDayByStartTime": {
+    "2026-11-27": 81,
+    "2026-11-28": 344,
+    "2026-11-29": 245,
+    "2026-11-30": 30,
+    "2026-12-01": 71,
+    "2026-12-02": 67,
+    "2026-12-03": 58
+   },
+   "perDayMean": 129.4,
+   "perDayMin": 44,
+   "perDayMax": 330,
+   "eventsWithZeroVolume": 5,
+   "volumePerEvent_shares": {
+    "median": 16393,
+    "q1": 3080,
+    "q3": 76185,
+    "total": 92330323
+   },
+   "wholeEventVolume_shares": null,
+   "enumeration": {
+    "source": "/markets/keyset?tag_id=100350&sports_market_types=moneyline&closed=true&order=closedTime desc",
+    "pages": 31,
+    "stop": "window(+1 control page)",
+    "orderViolations": 0,
+    "rowsRead": 3100,
+    "rowsInWindowOnControlPage": 0,
+    "oldestRowRead": "2026-11-25T00:22:27.132Z"
+   },
+   "legsDistribution": {
+    "3-way": 905,
+    "2-leg": 1
+   },
+   "competitions": 104,
+   "liquidity": {
+    "how": "/markets closed=false, endDate (= scheduled start) in the next 24 h, offset-paged to an empty page",
+    "stop": "ok",
+    "openMoneylineMarketsRead": 255,
+    "preMatchEventsNext24h": 85,
+    "liquidityPerEvent": {
+     "median": 29556.68,
+     "q1": 19584.7015,
+     "q3": 47279.032400000004
+    },
+    "eventsWithZeroLiquidity": 0
+   },
+   "le020": [
+    {
+     "label": "soccer",
+     "poolEvents": 901,
+     "sampledEvents": 40,
+     "tokens": 120,
+     "tokensWithPrice": 120,
+     "tokensLe020": 28,
+     "shareLe020Pct": 23.3,
+     "eventsWithAnyTokenLe020": 18,
+     "medianPriceAgeSec": 42
+    }
+   ]
+  },
+  {
+   "family": "(iii) tennis match winner",
+   "eventsInWindow": 2259,
+   "perDayByClosedTime": {
+    "2026-11-27": 130,
+    "2026-11-28": 66,
+    "2026-11-29": 346,
+    "2026-11-30": 464,
+    "2026-12-01": 365,
+    "2026-12-02": 505,
+    "2026-12-03": 383
+   },
+   "perDayByStartTime": {
+    "2026-11-27": 126,
+    "2026-11-28": 61,
+    "2026-11-29": 477,
+    "2026-11-30": 401,
+    "2026-12-01": 438,
+    "2026-12-02": 442,
+    "2026-12-03": 336
+   },
+   "perDayMean": 322.7,
+   "perDayMin": 66,
+   "perDayMax": 505,
+   "eventsWithZeroVolume": 653,
+   "volumePerEvent_shares": {
+    "median": 745,
+    "q1": 0,
+    "q3": 9399,
+    "total": 65039030
+   },
+   "wholeEventVolume_shares": null,
+   "enumeration": {
+    "source": "/markets/keyset?tag_id=864&sports_market_types=moneyline&closed=true&order=closedTime desc",
+    "pages": 27,
+    "stop": "window(+1 control page)",
+    "orderViolations": 0,
+    "rowsRead": 2700,
+    "rowsInWindowOnControlPage": 0,
+    "oldestRowRead": "2026-11-25T12:37:27.535Z"
+   },
+   "bySeries": {
+    "itf": 1534,
+    "utr-games": 280,
+    "wta-doubles": 10,
+    "atp": 286,
+    "atp-doubles": 89,
+    "wta": 55,
+    "daviscup-games": 5
+   },
+   "resolvedEqualSplit": 73,
+   "tradedOnly": {
+    "events": 1606,
+    "perDayMean": 229.4,
+    "medianVolume": 2999,
+    "q1": 459,
+    "q3": 20805
+   },
+   "liquidity": {
+    "how": "/markets/keyset closed=false (whole cursor)",
+    "stop": "ok",
+    "openMoneylineMarketsRead": 348,
+    "preMatchEventsNext24h": 222,
+    "liquidityPerEvent": {
+     "median": 797.2845,
+     "q1": 64.9989,
+     "q3": 2311.311
+    },
+    "eventsWithZeroLiquidity": 0
+   },
+   "le020": [
+    {
+     "label": "tennis",
+     "poolEvents": 1606,
+     "sampledEvents": 40,
+     "tokens": 80,
+     "tokensWithPrice": 80,
+     "tokensLe020": 17,
+     "shareLe020Pct": 21.3,
+     "eventsWithAnyTokenLe020": 17,
+     "medianPriceAgeSec": 41
+    }
+   ]
+  },
+  {
+   "family": "(iv) weather daily temperature",
+   "eventsInWindow": 549,
+   "perDayByClosedTime": {
+    "2026-11-27": 79,
+    "2026-11-28": 78,
+    "2026-11-29": 77,
+    "2026-11-30": 82,
+    "2026-12-01": 79,
+    "2026-12-02": 80,
+    "2026-12-03": 74
+   },
+   "perDayByStartTime": {
+    "2026-11-27": 79,
+    "2026-11-28": 79,
+    "2026-11-29": 79,
+    "2026-11-30": 79,
+    "2026-12-01": 79,
+    "2026-12-02": 79,
+    "2026-12-03": 12
+   },
+   "perDayMean": 78.4,
+   "perDayMin": 74,
+   "perDayMax": 82,
+   "eventsWithZeroVolume": 0,
+   "volumePerEvent_shares": {
+    "median": 14718,
+    "q1": 1792,
+    "q3": 25554,
+    "total": 10370840
+   },
+   "wholeEventVolume_shares": {
+    "median": 14718,
+    "total": 10370840
+   },
+   "enumeration": {
+    "source": "/events/keyset?tag_slug=daily-temperature&closed=true&order=closedTime desc",
+    "pages": 9,
+    "stop": "window(+1 control page)",
+    "orderViolations": 0,
+    "rowsRead": 900,
+    "rowsInWindowOnControlPage": 0,
+    "oldestRowRead": "2026-11-22T22:38:56.000Z"
+   },
+   "byKind": {
+    "highest": 342,
+    "lowest": 207
+   },
+   "bucketsPerEvent": 11,
+   "liquidity": {
+    "how": "/events/keyset tag_slug=daily-temperature closed=false (whole cursor); liquidity = Σ liquidityNum over the buckets",
+    "stop": "ok",
+    "openEventsRead": 231,
+    "dayNotStarted": {
+     "events": 138,
+     "median": 3934.8642800000002,
+     "q1": 1212.6296000000002,
+     "q3": 11295.387069999999
+    },
+    "dayInProgress": {
+     "events": 89,
+     "median": 40050.41084,
+     "q1": 21574.64174,
+     "q3": 75019.33703000001
+    }
+   },
+   "le020": [
+    {
+     "label": "weather",
+     "poolEvents": 549,
+     "sampledEvents": 20,
+     "tokens": 220,
+     "tokensWithPrice": 220,
+     "tokensLe020": 135,
+     "shareLe020Pct": 61.4,
+     "eventsWithAnyTokenLe020": 19,
+     "medianPriceAgeSec": 45
+    }
+   ]
+  },
+  {
+   "family": "(v) crypto up/down 5m",
+   "eventsInWindow": 16128,
+   "perDayByClosedTime": {
+    "2026-11-27": 2304,
+    "2026-11-28": 2304,
+    "2026-11-29": 2304,
+    "2026-11-30": 2304,
+    "2026-12-01": 2304,
+    "2026-12-02": 2304,
+    "2026-12-03": 2304
+   },
+   "perDayByStartTime": {
+    "2026-11-27": 2304,
+    "2026-11-28": 2304,
+    "2026-11-29": 2304,
+    "2026-11-30": 2304,
+    "2026-12-01": 2304,
+    "2026-12-02": 2304,
+    "2026-12-03": 2304
+   },
+   "perDayMean": 2304,
+   "perDayMin": 2304,
+   "perDayMax": 2304,
+   "eventsWithZeroVolume": 7825,
+   "volumePerEvent_shares": {
+    "median": 53,
+    "q1": 0,
+    "q3": 1262,
+    "total": 87814887
+   },
+   "wholeEventVolume_shares": {
+    "median": 53,
+    "total": 87814887
+   },
+   "enumeration": {
+    "source": "/events/keyset?tag_slug=up-or-down&closed=true&order=closedTime desc",
+    "pages": 287,
+    "stop": "window(+1 control page)",
+    "orderViolations": 0,
+    "rowsRead": 28700,
+    "rowsInWindowOnControlPage": 0,
+    "oldestRowRead": "2026-11-26T10:31:45.029Z"
+   },
+   "assets": 8,
+   "liquidity": {
+    "live": {
+     "events": 8,
+     "median": 2440.826,
+     "q1": 898.69,
+     "q3": 4238.9063
+    },
+    "next": {
+     "events": 16,
+     "median": 2963.128,
+     "q1": 1377.16,
+     "q3": 5177.9356
+    },
+    "later": {
+     "events": 1158,
+     "median": 2660.878,
+     "q1": 1138.0628,
+     "q3": 5720.5927
+    }
+   },
+   "le020": [
+    {
+     "label": "crypto 5m",
+     "poolEvents": 8303,
+     "sampledEvents": 12,
+     "tokens": 24,
+     "tokensWithPrice": 24,
+     "tokensLe020": 0,
+     "shareLe020Pct": 0,
+     "eventsWithAnyTokenLe020": 0,
+     "medianPriceAgeSec": 46,
+     "at50_tokensWithPrice": 24,
+     "at50_shareLe020Pct": 29.2,
+     "at80_tokensWithPrice": 24,
+     "at80_shareLe020Pct": 45.8
+    }
+   ]
+  },
+  {
+   "family": "(v) crypto up/down 15m",
+   "eventsInWindow": 5376,
+   "perDayByClosedTime": {
+    "2026-11-27": 768,
+    "2026-11-28": 768,
+    "2026-11-29": 768,
+    "2026-11-30": 768,
+    "2026-12-01": 768,
+    "2026-12-02": 768,
+    "2026-12-03": 768
+   },
+   "perDayByStartTime": {
+    "2026-11-27": 768,
+    "2026-11-28": 768,
+    "2026-11-29": 768,
+    "2026-11-30": 768,
+    "2026-12-01": 768,
+    "2026-12-02": 768,
+    "2026-12-03": 768
+   },
+   "perDayMean": 768,
+   "perDayMin": 768,
+   "perDayMax": 768,
+   "eventsWithZeroVolume": 614,
+   "volumePerEvent_shares": {
+    "median": 764,
+    "q1": 209,
+    "q3": 3000,
+    "total": 24677994
+   },
+   "wholeEventVolume_shares": {
+    "median": 764,
+    "total": 24677994
+   },
+   "enumeration": "same read as 5m",
+   "assets": 8,
+   "liquidity": {
+    "live": {
+     "events": 8,
+     "median": 1866.31,
+     "q1": 564.12,
+     "q3": 2580.435
+    },
+    "next": {
+     "events": 16,
+     "median": 2462.1038,
+     "q1": 1637.0972,
+     "q3": 4131.3558
+    },
+    "later": {
+     "events": 368,
+     "median": 2138.7038,
+     "q1": 1333.6972,
+     "q3": 3742.7386
+    }
+   },
+   "le020": [
+    {
+     "label": "crypto 15m",
+     "poolEvents": 4762,
+     "sampledEvents": 12,
+     "tokens": 24,
+     "tokensWithPrice": 24,
+     "tokensLe020": 0,
+     "shareLe020Pct": 0,
+     "eventsWithAnyTokenLe020": 0,
+     "medianPriceAgeSec": 45,
+     "at50_tokensWithPrice": 24,
+     "at50_shareLe020Pct": 20.8,
+     "at80_tokensWithPrice": 24,
+     "at80_shareLe020Pct": 25
+    }
+   ]
+  },
+  {
+   "family": "(v) crypto up/down 1h",
+   "eventsInWindow": 1176,
+   "perDayByClosedTime": {
+    "2026-11-27": 168,
+    "2026-11-28": 168,
+    "2026-11-29": 168,
+    "2026-11-30": 168,
+    "2026-12-01": 168,
+    "2026-12-02": 168,
+    "2026-12-03": 168
+   },
+   "perDayByStartTime": {
+    "2026-11-27": 168,
+    "2026-11-28": 168,
+    "2026-11-29": 168,
+    "2026-11-30": 168,
+    "2026-12-01": 168,
+    "2026-12-02": 168,
+    "2026-12-03": 168
+   },
+   "perDayMean": 168,
+   "perDayMin": 168,
+   "perDayMax": 168,
+   "eventsWithZeroVolume": 47,
+   "volumePerEvent_shares": {
+    "median": 631,
+    "q1": 222,
+    "q3": 2756,
+    "total": 4522849
+   },
+   "wholeEventVolume_shares": {
+    "median": 631,
+    "total": 4522849
+   },
+   "enumeration": "same read as 5m",
+   "assets": 7,
+   "liquidity": {
+    "live": {
+     "events": 7,
+     "median": 1654.3272,
+     "q1": 431.5045,
+     "q3": 1655.0272
+    },
+    "next": {
+     "events": 14,
+     "median": 1584.9,
+     "q1": 901.999,
+     "q3": 2252.96
+    },
+    "later": {
+     "events": 63,
+     "median": 1525.62,
+     "q1": 883.66,
+     "q3": 2481.66
+    }
+   },
+   "le020": [
+    {
+     "label": "crypto 1h",
+     "poolEvents": 1129,
+     "sampledEvents": 12,
+     "tokens": 24,
+     "tokensWithPrice": 24,
+     "tokensLe020": 0,
+     "shareLe020Pct": 0,
+     "eventsWithAnyTokenLe020": 0,
+     "medianPriceAgeSec": 46,
+     "at50_tokensWithPrice": 24,
+     "at50_shareLe020Pct": 12.5,
+     "at80_tokensWithPrice": 24,
+     "at80_shareLe020Pct": 29.2
+    }
+   ]
+  },
+  {
+   "family": "(v) crypto up/down 4h",
+   "eventsInWindow": 336,
+   "perDayByClosedTime": {
+    "2026-11-27": 48,
+    "2026-11-28": 48,
+    "2026-11-29": 48,
+    "2026-11-30": 48,
+    "2026-12-01": 48,
+    "2026-12-02": 48,
+    "2026-12-03": 48
+   },
+   "perDayByStartTime": {
+    "2026-11-27": 48,
+    "2026-11-28": 48,
+    "2026-11-29": 48,
+    "2026-11-30": 48,
+    "2026-12-01": 48,
+    "2026-12-02": 48,
+    "2026-12-03": 48
+   },
+   "perDayMean": 48,
+   "perDayMin": 48,
+   "perDayMax": 48,
+   "eventsWithZeroVolume": 55,
+   "volumePerEvent_shares": {
+    "median": 756,
+    "q1": 133,
+    "q3": 2252,
+    "total": 1012379
+   },
+   "wholeEventVolume_shares": {
+    "median": 756,
+    "total": 1012379
+   },
+   "enumeration": "same read as 5m",
+   "assets": 8,
+   "liquidity": {
+    "live": {
+     "events": 8,
+     "median": 273.922,
+     "q1": 21.0944,
+     "q3": 2794.06
+    },
+    "next": {
+     "events": 8,
+     "median": 915.3434,
+     "q1": 311.8035,
+     "q3": 1763.354
+    },
+    "later": {
+     "events": 8,
+     "median": 998,
+     "q1": 398,
+     "q3": 1849.3
+    }
+   },
+   "le020": [
+    {
+     "label": "crypto 4h",
+     "poolEvents": 281,
+     "sampledEvents": 12,
+     "tokens": 24,
+     "tokensWithPrice": 24,
+     "tokensLe020": 0,
+     "shareLe020Pct": 0,
+     "eventsWithAnyTokenLe020": 0,
+     "medianPriceAgeSec": 45,
+     "at50_tokensWithPrice": 24,
+     "at50_shareLe020Pct": 33.3,
+     "at80_tokensWithPrice": 24,
+     "at80_shareLe020Pct": 33.3
+    }
+   ]
+  },
+  {
+   "family": "(v) crypto up/down daily",
+   "eventsInWindow": 49,
+   "perDayByClosedTime": {
+    "2026-11-27": 7,
+    "2026-11-28": 7,
+    "2026-11-29": 7,
+    "2026-11-30": 7,
+    "2026-12-01": 7,
+    "2026-12-02": 7,
+    "2026-12-03": 7
+   },
+   "perDayByStartTime": {
+    "2026-11-27": 7,
+    "2026-11-28": 7,
+    "2026-11-29": 7,
+    "2026-11-30": 7,
+    "2026-12-01": 7,
+    "2026-12-02": 7,
+    "2026-12-03": 0
+   },
+   "perDayMean": 7,
+   "perDayMin": 7,
+   "perDayMax": 7,
+   "eventsWithZeroVolume": 0,
+   "volumePerEvent_shares": {
+    "median": 1062,
+    "q1": 135,
+    "q3": 8802,
+    "total": 626176
+   },
+   "wholeEventVolume_shares": {
+    "median": 1062,
+    "total": 626176
+   },
+   "enumeration": "same read as 5m",
+   "assets": 7,
+   "liquidity": {
+    "live": {
+     "events": 7,
+     "median": 9673.7498,
+     "q1": 192.48,
+     "q3": 31757.6998
+    }
+   },
+   "le020": [
+    {
+     "label": "crypto daily",
+     "poolEvents": 49,
+     "sampledEvents": 12,
+     "tokens": 24,
+     "tokensWithPrice": 24,
+     "tokensLe020": 0,
+     "shareLe020Pct": 0,
+     "eventsWithAnyTokenLe020": 0,
+     "medianPriceAgeSec": 45,
+     "at50_tokensWithPrice": 24,
+     "at50_shareLe020Pct": 8.3,
+     "at80_tokensWithPrice": 24,
+     "at80_shareLe020Pct": 29.2
+    }
+   ]
+  },
+  {
+   "family": "(vi) esports match winner",
+   "eventsInWindow": 410,
+   "perDayByClosedTime": {
+    "2026-11-27": 62,
+    "2026-11-28": 55,
+    "2026-11-29": 57,
+    "2026-11-30": 50,
+    "2026-12-01": 34,
+    "2026-12-02": 62,
+    "2026-12-03": 90
+   },
+   "perDayByStartTime": {
+    "2026-11-27": 51,
+    "2026-11-28": 53,
+    "2026-11-29": 60,
+    "2026-11-30": 47,
+    "2026-12-01": 32,
+    "2026-12-02": 69,
+    "2026-12-03": 102
+   },
+   "perDayMean": 58.6,
+   "perDayMin": 34,
+   "perDayMax": 90,
+   "eventsWithZeroVolume": 4,
+   "volumePerEvent_shares": {
+    "median": 21985,
+    "q1": 3676,
+    "q3": 79799,
+    "total": 139120012
+   },
+   "wholeEventVolume_shares": null,
+   "enumeration": {
+    "source": "/markets/keyset?tag_id=64&sports_market_types=moneyline&closed=true&order=closedTime desc",
+    "pages": 7,
+    "stop": "window(+1 control page)",
+    "orderViolations": 0,
+    "rowsRead": 700,
+    "rowsInWindowOnControlPage": 0,
+    "oldestRowRead": "2026-11-22T21:59:36.631Z"
+   },
+   "bySeries": {
+    "valorant": 112,
+    "counter-strike": 226,
+    "dota-2": 51,
+    "honor-of-kings": 6,
+    "overwatch": 8,
+    "starcraft-2": 6,
+    "rainbow-six-siege": 1
+   },
+   "resolvedEqualSplit": 22,
+   "liquidity": {
+    "how": "/markets/keyset closed=false (whole cursor)",
+    "stop": "ok",
+    "openMoneylineMarketsRead": 149,
+    "preMatchEventsNext24h": 99,
+    "liquidityPerEvent": {
+     "median": 3028.8655,
+     "q1": 856.8605,
+     "q3": 7165.4339
+    },
+    "eventsWithZeroLiquidity": 0
+   },
+   "le020": [
+    {
+     "label": "esports",
+     "poolEvents": 406,
+     "sampledEvents": 40,
+     "tokens": 80,
+     "tokensWithPrice": 78,
+     "tokensLe020": 4,
+     "shareLe020Pct": 5.1,
+     "eventsWithAnyTokenLe020": 4,
+     "medianPriceAgeSec": 46
+    }
+   ]
+  },
+  {
+   "family": "(vii) NBA game winner",
+   "eventsInWindow": 52,
+   "perDayByClosedTime": {
+    "2026-11-27": 0,
+    "2026-11-28": 11,
+    "2026-11-29": 8,
+    "2026-11-30": 7,
+    "2026-12-01": 7,
+    "2026-12-02": 8,
+    "2026-12-03": 11
+   },
+   "perDayByStartTime": {
+    "2026-11-27": 0,
+    "2026-11-28": 13,
+    "2026-11-29": 11,
+    "2026-11-30": 2,
+    "2026-12-01": 7,
+    "2026-12-02": 8,
+    "2026-12-03": 11
+   },
+   "perDayMean": 7.4,
+   "perDayMin": 0,
+   "perDayMax": 11,
+   "eventsWithZeroVolume": 0,
+   "volumePerEvent_shares": {
+    "median": 1531557,
+    "q1": 997584,
+    "q3": 1872063,
+    "total": 83882923
+   },
+   "wholeEventVolume_shares": {
+    "median": 2286700,
+    "total": 131158948
+   },
+   "enumeration": {
+    "source": "/markets?tag_id=745&sports_market_types=moneyline&closed=true&end_date_min=2026-11-25&end_date_max=2026-12-05 (offset-paged to an empty page)",
+    "pages": 2,
+    "stop": "empty page (all rows of the endDate window read)",
+    "orderViolations": null,
+    "rowsRead": 67,
+    "rowsInWindowOnControlPage": null,
+    "oldestRowRead": null
+   },
+   "liquidity": {
+    "how": "/markets closed=false, endDate (= scheduled start) in the next 24 h, offset-paged to an empty page",
+    "stop": "ok",
+    "openMoneylineMarketsRead": 2,
+    "preMatchEventsNext24h": 1,
+    "liquidityPerEvent": {
+     "median": 74516.0514,
+     "q1": 74516.0514,
+     "q3": 74516.0514
+    },
+    "eventsWithZeroLiquidity": 0
+   },
+   "le020": [
+    {
+     "label": "nba",
+     "poolEvents": 52,
+     "sampledEvents": 16,
+     "tokens": 32,
+     "tokensWithPrice": 32,
+     "tokensLe020": 3,
+     "shareLe020Pct": 9.4,
+     "eventsWithAnyTokenLe020": 3,
+     "medianPriceAgeSec": 38
+    }
+   ]
+  },
+  {
+   "family": "(vii) NFL game winner",
+   "eventsInWindow": 14,
+   "perDayByClosedTime": {
+    "2026-11-27": 3,
+    "2026-11-28": 0,
+    "2026-11-29": 6,
+    "2026-11-30": 4,
+    "2026-12-01": 1,
+    "2026-12-02": 0,
+    "2026-12-03": 0
+   },
+   "perDayByStartTime": {
+    "2026-11-27": 2,
+    "2026-11-28": 0,
+    "2026-11-29": 9,
+    "2026-11-30": 1,
+    "2026-12-01": 1,
+    "2026-12-02": 0,
+    "2026-12-03": 0
+   },
+   "perDayMean": 2,
+   "perDayMin": 0,
+   "perDayMax": 6,
+   "eventsWithZeroVolume": 0,
+   "volumePerEvent_shares": {
+    "median": 2005638,
+    "q1": 765002,
+    "q3": 3662618,
+    "total": 32175230
+   },
+   "wholeEventVolume_shares": {
+    "median": 3039871,
+    "total": 57985586
+   },
+   "enumeration": {
+    "source": "/markets?tag_id=450&sports_market_types=moneyline&closed=true&end_date_min=2026-11-25&end_date_max=2026-12-05 (offset-paged to an empty page)",
+    "pages": 2,
+    "stop": "empty page (all rows of the endDate window read)",
+    "orderViolations": null,
+    "rowsRead": 17,
+    "rowsInWindowOnControlPage": null,
+    "oldestRowRead": null
+   },
+   "liquidity": {
+    "how": "/markets closed=false, endDate (= scheduled start) in the next 24 h, offset-paged to an empty page",
+    "stop": "ok",
+    "openMoneylineMarketsRead": 0,
+    "preMatchEventsNext24h": 0,
+    "liquidityPerEvent": {
+     "median": null,
+     "q1": null,
+     "q3": null
+    },
+    "eventsWithZeroLiquidity": 0
+   },
+   "le020": [
+    {
+     "label": "nfl",
+     "poolEvents": 14,
+     "sampledEvents": 14,
+     "tokens": 28,
+     "tokensWithPrice": 28,
+     "tokensLe020": 2,
+     "shareLe020Pct": 7.1,
+     "eventsWithAnyTokenLe020": 2,
+     "medianPriceAgeSec": 39
+    }
+   ]
+  },
+  {
+   "family": "(vii) NHL game winner",
+   "eventsInWindow": 48,
+   "perDayByClosedTime": {
+    "2026-11-27": 9,
+    "2026-11-28": 6,
+    "2026-11-29": 14,
+    "2026-11-30": 2,
+    "2026-12-01": 5,
+    "2026-12-02": 9,
+    "2026-12-03": 3
+   },
+   "perDayByStartTime": {
+    "2026-11-27": 12,
+    "2026-11-28": 5,
+    "2026-11-29": 13,
+    "2026-11-30": 1,
+    "2026-12-01": 5,
+    "2026-12-02": 9,
+    "2026-12-03": 3
+   },
+   "perDayMean": 6.9,
+   "perDayMin": 2,
+   "perDayMax": 14,
+   "eventsWithZeroVolume": 0,
+   "volumePerEvent_shares": {
+    "median": 162489,
+    "q1": 88078,
+    "q3": 273699,
+    "total": 9143310
+   },
+   "wholeEventVolume_shares": {
+    "median": 225037,
+    "total": 13227580
+   },
+   "enumeration": {
+    "source": "/markets/keyset?tag_id=899&sports_market_types=moneyline&closed=true&order=closedTime desc",
+    "pages": 3,
+    "stop": "window(+1 control page)",
+    "orderViolations": 0,
+    "rowsRead": 300,
+    "rowsInWindowOnControlPage": 0,
+    "oldestRowRead": "2026-10-23T02:54:00.036Z"
+   },
+   "liquidity": {
+    "how": "/markets closed=false, endDate (= scheduled start) in the next 24 h, offset-paged to an empty page",
+    "stop": "ok",
+    "openMoneylineMarketsRead": 4,
+    "preMatchEventsNext24h": 4,
+    "liquidityPerEvent": {
+     "median": 66778.7547,
+     "q1": 63794.4163,
+     "q3": 74990.3605
+    },
+    "eventsWithZeroLiquidity": 0
+   },
+   "le020": [
+    {
+     "label": "nhl",
+     "poolEvents": 48,
+     "sampledEvents": 16,
+     "tokens": 32,
+     "tokensWithPrice": 32,
+     "tokensLe020": 0,
+     "shareLe020Pct": 0,
+     "eventsWithAnyTokenLe020": 0,
+     "medianPriceAgeSec": 44
+    }
+   ]
+  }
+ ],
+ "upDownNonCrypto": {
+  "events": 2536,
+  "byClass": {
+   "15m": 1878,
+   "other(23400s)": 138,
+   "other(115141s)": 3,
+   "1h": 452,
+   "other(30600s)": 4,
+   "other(27000s)": 8,
+   "daily": 25,
+   "other(345600s)": 3,
+   "other(259200s)": 12,
+   "other(287941s)": 1,
+   "other(172800s)": 11,
+   "other(201541s)": 1
+  }
+ },
+ "nhlRouteCrossCheck": {
+  "keysetRoute": 48,
+  "endDateWindowRoute": 48,
+  "sameSet": true
+ }
+}

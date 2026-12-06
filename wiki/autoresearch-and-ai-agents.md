@@ -2,8 +2,8 @@
 title: "Autoresearch & AI Agent Optimization for Trading"
 type: wiki
 tags: [autoresearch, ai-agents, market-making, parallel-search, karpathy, paradigm, mimir, orchestration]
-sources: [raw/karpathy-2030371219518931079.md, raw/real_dr_pump-2042880400737931401.md, raw/ryanli-2042694073639932219.md, raw/zhimao_liu-2042704972022976527.md]
-last_compiled: 2026-04-12
+sources: [raw/karpathy-2030371219518931079.md, raw/real_dr_pump-2042880400737931401.md, raw/ryanli-2042694073639932219.md, raw/zhimao_liu-2042704972022976527.md, raw/Chris_Worsey-2031821234795659717.md, raw/chrisworsey55-atlas-gic.md]
+last_compiled: 2026-04-13
 ---
 
 # Autoresearch & AI Agent Optimization for Trading
@@ -129,16 +129,74 @@ Several conditions emerged as necessary for autoresearch to succeed in trading-a
 
 The gap between "expert with one attempt" and "agent swarm with 2,400 attempts" is narrowing, especially when the eval is deterministic and fast. As Liu noted: "Auto-research isn't about replacing researchers. It's about infrastructure that lets agents explore 2,400 hypotheses in the time it takes to manually test one."
 
+## ATLAS: Autoresearch Applied to Live Financial Markets
+
+Chris Worsey (@Chris_Worsey) of General Intelligence Capital built ATLAS, a direct application of Karpathy's autoresearch loop to real financial markets. The system runs 25+ AI agents (Claude Sonnet) that debate macro, rates, commodities, sectors, and single stocks daily. The agent prompts are the weights. Sharpe ratio is the loss function. No GPU needed — runs on a $20/month Azure VM.
+
+### 4-Layer Architecture
+
+- **Layer 1 — Macro (10 agents):** Central bank, geopolitical, China, dollar, yield curve, commodities, volatility, emerging markets, news sentiment, institutional flow. Sets the regime (risk-on vs risk-off).
+- **Layer 2 — Sector Desks (7 agents):** Semiconductor, energy, biotech, consumer, industrials, financials, plus a relationship mapper (supply chains, ownership, analyst coverage).
+- **Layer 3 — Superinvestors (4 agents):** Druckenmiller (macro/momentum), Aschenbrenner (AI/compute capex), Baker (deep tech/biotech IP moats), Ackman (quality compounder, pricing power + FCF).
+- **Layer 4 — Decision (4 agents):** CRO (adversarial risk officer), Alpha Discovery (finds names nobody else mentioned), Autonomous Execution (converts signals to sized trades), CIO (synthesizes all layers with Darwinian weights, makes final call).
+
+### Darwinian Prompt Evolution
+
+Same loop as Karpathy's autoresearch, different domain:
+1. System identifies worst agent by rolling Sharpe ratio
+2. Generates one targeted prompt modification
+3. Runs for 5 trading days
+4. Checks if agent's Sharpe improved
+5. Keep (git commit) or revert (git reset)
+
+**Darwinian weights:** Each agent has a weight between 0.3 (minimum) and 2.5 (maximum). Top quartile agents get weight × 1.05 daily. Bottom quartile get × 0.95. The CIO proportionally weights input by these scores.
+
+### Results
+
+**18-month backtest** (Sep 2024 — Mar 2026, 378 trading days):
+- 54 prompt modifications attempted, 16 survived (30%), 37 reverted (70%)
+- Deployment phase return: **+22% in 173 days**
+- Best pick: AVGO at $152, held for +128%
+- The system independently discovered its own CIO (portfolio manager) was its weakest component
+
+### Agent Spawning
+
+The system detects recurring knowledge gaps. When the same blind spot appears 3+ times in 5 days, it autonomously creates a new specialist agent. In a 6-month spawning test: 9 agents spawned, 3 went extinct, 6 survived Darwinian selection. Zero human involvement.
+
+### Regime-Specific Training (PRISM)
+
+Separate agent cohorts trained on distinct market regimes:
+
+| Cohort | Period | Return | Mods Kept | Key Learning |
+|---|---|---|---|---|
+| Bull/Low Vol | 2016-2018 | +7.7% | 180/509 (35%) | Exit vol longs when events resolve peacefully |
+| Crisis (COVID) | 2020 Q1-Q2 | -13.1% | 0/3 (0%) | Crashes too fast for autoresearch |
+| Rate Tightening | 2022-2023 | -30.2% | 38/89 (43%) | Don't flip-flop during Fed weeks |
+| Euphoria | 2021 | +14.3% | 119/243 (49%) | Momentum confirmation before shorts |
+
+**Convergent evolution:** All five cohorts independently discovered the same meta-rules — cap conviction, use VIX as regime filter, enforce hard position limits, never override risk management. Nobody programmed caution. Every cohort learned it from losing money.
+
+### Soros Reflexivity Engine
+
+Five feedback loops modeled: price→fundamentals, P&L→behavior, narrative→flows, market→policy, and reflexive reversal detection. First detection: gold bullish consensus flagged as crowded trade with 32% reversal probability.
+
+### Cost
+
+~$50-80 for full 18-month backtest, ~$30 for all five PRISM cohorts. Tech stack: Claude Sonnet, FMP/Finnhub/Polygon/FRED data feeds, Azure VM.
+
 ## Sources
 
 - [raw/karpathy-2030371219518931079.md](../raw/karpathy-2030371219518931079.md) -- Autoresearch framework definition, single-GPU repo (~630 lines), autonomous loop concept
 - [raw/real_dr_pump-2042880400737931401.md](../raw/real_dr_pump-2042880400737931401.md) -- Paradigm hackathon overview, challenge structure, commentary on parallel agent learning and Mimir
 - [raw/ryanli-2042694073639932219.md](../raw/ryanli-2042694073639932219.md) -- 1st place winning strategy details, parallel Claude Code agent methodology, five-phase evolution, multi-seed robustness, dead-end confirmation
 - [raw/zhimao_liu-2042704972022976527.md](../raw/zhimao_liu-2042704972022976527.md) -- Mimir K8s orchestration system, 2,400+ agent loops, 5% hit rate, eval design principles, four-layer infrastructure pattern
+- [raw/Chris_Worsey-2031821234795659717.md](../raw/Chris_Worsey-2031821234795659717.md) -- ATLAS overview tweet: 25 agents, Darwinian prompt evolution, +22% in 173 days, AVGO +128%
+- [raw/chrisworsey55-atlas-gic.md](../raw/chrisworsey55-atlas-gic.md) -- ATLAS GitHub README: 4-layer architecture, PRISM regime training, agent spawning, Soros reflexivity engine, MiroFish swarm integration, 18-month backtest results
 
 ## Related
 
 - [Polymarket Trading Strategies](polymarket-trading-strategies.md) -- Market making on live prediction markets vs. the simulated environment used in the Paradigm hackathon
+- [Maker Edge Map from the Public Tape](maker-edge-map-from-the-public-tape.md) -- A deterministic evaluator built from public trades, scored at settlement [Source: generated exploration 2026-12-04]
 
 ## Open Questions
 
