@@ -14,6 +14,13 @@ This repo is a knowledge base about prediction-market and agentic trading. Sourc
 
 - Fetch it with `node scripts/ingest.js <url>`. The script reads API keys (`X_BEARER_TOKEN`, `SCRAPECREATORS_API_KEY`, `XAI_API_KEY`) from a local `.env`, which is gitignored.
 - If you can't run the script, add the URL to the end of `raw_source_list.txt` and say so in the PR. The maintainer then runs `node scripts/ingest.js raw_source_list.txt`, which fetches only the new URLs.
+- If you have your own X API access, you can fetch X posts yourself:
+  1. Save one JSON file per post, in the format described above `ingestFromJson` in `scripts/ingest.js`. It must hold X's responses exactly as returned, requested with the fields in `X_POST_FIELDS` and `X_SEARCH_FIELDS`.
+  2. Check the files with `node scripts/ingest.js --from-json --dry-run <folder>`.
+  3. Build them with `node scripts/ingest.js --from-json <folder>`.
+  4. Commit the new `raw/` files, their images, the copies in `raw/json/`, `ingest_manifest.json` and `log.md`.
+
+  The maintainer rebuilds each file from `raw/json/` to check it, so the files must come from the script, not be edited afterwards.
 - Never write a source from memory. If a model rewrites or recalls a post, that copy is not a source. This repo has already had to replace several such copies.
 - Never edit an existing file in `raw/`. The only exception is the compile fields in its frontmatter: `status`, `compiled_to` and `compiled_date`.
 
