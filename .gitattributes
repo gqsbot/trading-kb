@@ -1,0 +1,2 @@
+# Check text files out with LF on every OS: compile.js parses frontmatter with /^---\n/ and misses it in CRLF files.
+* text=auto eol=lf
