@@ -4,10 +4,10 @@ type: wiki
 origin: generated
 date: 2026-12-04
 tags: [polymarket, position-sizing, risk-management, favorite-longshot-bias, market-making, sports, weather-trading]
-sources: [outputs/explore-2026-12-04.md, raw/runes_leo-2026824251165258235.md, raw/Mikocrypto11-2127276086677700915.md]
-source_count: 3
+sources: [outputs/explore-2026-12-04.md, raw/runes_leo-2026824251165258235.md, raw/Mikocrypto11-2127276086677700915.md, raw/WildTraderB-2130217005102006629.md, raw/youngidiotfomo-2130033899128475686.md, raw/Mikocrypto11-2130535044922081485.md, raw/gaserdgg-2131346400856178778.md]
+source_count: 7
 status: draft
-last_compiled: 2026-12-05
+last_compiled: 2026-12-12
 ---
 
 # Order Caps Choose the Price Band
@@ -49,7 +49,7 @@ Return to the holder, by the price paid:
 
 [Source: outputs/explore-2026-12-04.md § 2.3, § 2.4, § 2.7]
 
-The sources differ in venue, period, role and method, and the sizes of the effect are far apart. The sign is the same in all of them.
+The sources differ in venue, period, role and method, and the sizes of the effect are far apart. The sign is the same in all of them. (Later sources disagree; see the section added on 2026-12-12 below.)
 
 ## Why Cheap Tokens Lose for the Holder
 
@@ -79,11 +79,36 @@ The trading project's always-on lane uses a cap of 0.25% of a $418 account, a 5-
 - "Return to the holder" mixes makers and takers across rows; the rows are not directly comparable.
 - The weather figure is from a small sample.
 
+## Added 2026-12-12: Cheap Tokens, Evidence on Both Sides
+
+Four newer sources bear on the claim that cheap tokens lose. They do not agree, and the disagreement is not resolved here.
+
+| Source | What was bought | Result | Direction |
+|---|---|---|---|
+| WildTraderB-2130217005102006629.md | the cheap side of 5-minute Bitcoin markets, 207 filled windows | −20.26% | cheap loses |
+| youngidiotfomo-2130033899128475686.md | NO whenever YES cost 3–10¢ | won more than 9 times in 10, still lost | cheap is **not** overpriced |
+| Mikocrypto11-2130535044922081485.md | one weather wallet: entries under 10¢, and NO at 70–99¢ | +$31,300 under 10¢, about −$28,000 at 70–99¢ | cheap **wins** |
+| gaserdgg-2131346400856178778.md | two- and three-leg combos by price | +58.8% at 5–10¢, −13% to −17% above 20¢ | noise, by the author's own test |
+
+**How much weight each one carries.**
+
+- The long-shot test covers one venue, and the author concludes that long shots "are priced about right". It disagrees with the Kalshi row above, where contracts under 10¢ lose over 60%.
+- The weather wallet was picked because it won. Two trades made $13,001, about two thirds of its $19,511 total profit. [Source: Mikocrypto11-2130535044922081485.md; image 2130535044922081485_0.jpg] Without them the cheap entries would still be up about $18,300, so they are not the whole story. The wallet also shows that the expensive band can lose.
+- In the combos test one upset appears in 7 of the 42 winning tickets. [Source: gaserdgg-2131346400856178778.md]
+
+**Compiler analysis.** The geometry on this page stands: a small cap limits which prices can be bought. The second half of the argument, that the reachable band loses, is now supported for in-play sports and short crypto, and disputed for weather and for long shots in general. It should be checked per market family.
+
+**A second minimum.** @WildTraderB reports that the exchange rejected a $0.40 order because of a $1 minimum amount, besides the 5-share minimum. [Source: WildTraderB-2130217005102006629.md] The worked case above placed 5-share orders at or below $0.19, which is under $1, so the rule cannot cover every order. One explanation is that it applies only to orders that trade at once. That is not confirmed.
+
 ## Sources
 
 - [outputs/explore-2026-12-04.md](../outputs/explore-2026-12-04.md) -- Exploration of 2026-12-04: the lane's record (§ 1), RN1 by price band (§ 2.3), thin-market cells (§ 2.4), census (§ 2.6), literature (§ 2.7)
 - [raw/runes_leo-2026824251165258235.md](../raw/runes_leo-2026824251165258235.md) -- RN1 entry-price bands, as compiled in the strategies article
 - [raw/Mikocrypto11-2127276086677700915.md](../raw/Mikocrypto11-2127276086677700915.md) -- thestingsnake entry-price table, as compiled in the tennis article
+- [raw/WildTraderB-2130217005102006629.md](../raw/WildTraderB-2130217005102006629.md) -- Cheap-side test and the $1 minimum amount
+- [raw/youngidiotfomo-2130033899128475686.md](../raw/youngidiotfomo-2130033899128475686.md) -- Selling 3–10¢ long shots
+- [raw/Mikocrypto11-2130535044922081485.md](../raw/Mikocrypto11-2130535044922081485.md) -- A weather wallet that profits under 10¢ and loses at 70–99¢
+- [raw/gaserdgg-2131346400856178778.md](../raw/gaserdgg-2131346400856178778.md) -- Combos by price bucket
 
 ## Related
 
@@ -97,6 +122,9 @@ The trading project's always-on lane uses a cap of 0.25% of a $418 account, a 5-
 - [Fees, Rebates and Who Keeps the Spread](fees-rebates-and-who-keeps-the-spread.md) -- Fee by price
 - [Maker Edge Map from the Public Tape](maker-edge-map-from-the-public-tape.md) -- The method behind the thin-market cells
 - [Choosing a Niche by Learning Rate and Reachable Size](niche-selection-by-learning-rate.md) -- Share of cheap tokens by market family
+- [Short-Cycle Crypto Markets](short-cycle-crypto-markets.md) -- The cheap-side test in 5-minute markets
+- [Testing a Strategy Without Fooling Yourself](testing-a-strategy-without-fooling-yourself.md) -- Why one price bucket in a small sample proves little
+- [Quoting Mechanics for a Polymarket Maker](quoting-mechanics-for-makers.md) -- What a maker quotes inside the reachable band
 
 ## Open Questions
 
@@ -104,3 +132,4 @@ The trading project's always-on lane uses a cap of 0.25% of a $418 account, a 5-
 - How much of it is in-play adverse selection and how much is pre-match longshot bias? A test would split by timing with a larger sample.
 - Do weather tokens at or below $0.20 show the same sign when scored against settlement?
 - Is there a market family where the minimum order is smaller than 5 shares, or where cheap tokens are fairly priced?
+- Does the $1 minimum amount apply to resting orders, or only to orders that trade at once?

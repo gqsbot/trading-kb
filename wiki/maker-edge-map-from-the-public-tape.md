@@ -4,10 +4,10 @@ type: wiki
 origin: generated
 date: 2026-12-04
 tags: [polymarket, market-making, backtesting, autoresearch, data-infrastructure, evaluation, sports, quantitative-trading]
-sources: [outputs/explore-2026-12-04.md]
-source_count: 1
+sources: [outputs/explore-2026-12-04.md, raw/pingyujc-2131176003246731623.md, raw/WildTraderB-2128757612770710011.md, raw/0xvacola-2130795768868925524.md]
+source_count: 4
 status: draft
-last_compiled: 2026-12-05
+last_compiled: 2026-12-12
 ---
 
 # Maker Edge Map from the Public Tape
@@ -108,10 +108,21 @@ These are the questions on which real orders, or a virtual book filled conservat
 - The data API's default trade view is taker-only. The data-infrastructure article describes the related trap in the activity feed, where maker and taker rows are easy to confuse. [Source: data-infrastructure-production-systems.md]
 - Reading the tennis long tail (1,376 markets) was stopped by the host's memory guard after 58 markets. The fetch script is resumable by market.
 
+## Added 2026-12-12: The Same Question Elsewhere
+
+**Another exchange, the same method.** @pingyujc scored two months of Novig's public trade files at settlement, for all makers combined. Pregame makers made money in every major league (MLB main lines +2.6%, NFL main lines +7.9%, NFL props +5.2%), and live MLB makers lost 1.1%. [Source: pingyujc-2131176003246731623.md] The football map above could not resolve its pre-match cells in thirteen days, so this is the first outside reading for them. It comes from US sports on a different venue, and without intervals.
+
+**Why scoring fills beats simulating them.** @WildTraderB simulated resting bids on the cheap side of 5-minute Bitcoin markets. The windows that filled won 6.28% of the time, and the windows that qualified but did not fill won 97.0%. [Source: WildTraderB-2128757612770710011.md] A backtest that assumes every quote fills would mix the two and look far better than the result. The public tape holds only trades that happened, so the bad fills are already in it.
+
+**What speed is worth inside a cell.** In one replay, fills caught during a 400 ms cancel lost 7.16¢ a share, and the rest made 13.47¢. [Source: 0xvacola-2130795768868925524.md] The tape averages fast and slow makers together, so a cell near zero can hide both. This adds to "Who the makers were" in the section above.
+
 ## Sources
 
 - [outputs/explore-2026-12-04.md](../outputs/explore-2026-12-04.md) -- Exploration of 2026-12-04: the edge maps (§ 2.4), RN1's realized margin (§ 2.3), the sample-size table (§ 4), limitations (§ 6)
 - `outputs/explore-2026-12-04-data/maker_edge_map.mjs`, `longtail_fetch.mjs`, `longtail_analyze.mjs`, `rn1_realized.mjs` -- the scripts, with their result files beside them
+- [raw/pingyujc-2131176003246731623.md](../raw/pingyujc-2131176003246731623.md) -- Maker returns on Novig, before and during games
+- [raw/WildTraderB-2128757612770710011.md](../raw/WildTraderB-2128757612770710011.md) -- Win rate of filled against unfilled windows
+- [raw/0xvacola-2130795768868925524.md](../raw/0xvacola-2130795768868925524.md) -- Fills during a slow cancel
 
 ## Related
 
@@ -124,6 +135,9 @@ These are the questions on which real orders, or a virtual book filled conservat
 - [Order Caps Choose the Price Band](order-caps-choose-the-price-band.md) -- The price-band asymmetry the map found
 - [Fees, Rebates and Who Keeps the Spread](fees-rebates-and-who-keeps-the-spread.md) -- What makers receive on top of this term
 - [Choosing a Niche by Learning Rate and Reachable Size](niche-selection-by-learning-rate.md) -- Where the map should be pointed next
+- [Quoting Mechanics for a Polymarket Maker](quoting-mechanics-for-makers.md) -- The quoting decisions whose combined result this map measures
+- [Testing a Strategy Without Fooling Yourself](testing-a-strategy-without-fooling-yourself.md) -- Selection and dependence errors the map must also avoid
+- [Short-Cycle Crypto Markets](short-cycle-crypto-markets.md) -- A market family the map has not been pointed at
 
 ## Open Questions
 
@@ -132,3 +146,4 @@ These are the questions on which real orders, or a virtual book filled conservat
 - Which queue-position model turns the all-makers map into an estimate for one small order? Candidates are the queue-reactive models of the limit-order-book literature and the queue models in open-source backtesters.
 - How much of each profitable cell belongs to the largest maker in it?
 - What does the full tennis sample show?
+- Do Polymarket's pre-match cells turn positive with more weeks of data, as the Novig files suggest?

@@ -84,3 +84,4 @@ Append-only log of all ingest, compile, and query operations.
 - **2026-12-12T15:25:30.962Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/warrengg_/status/2131439629257642025 → raw/warrengg_-2131439629257642025.md (11 replies)
 - **2026-12-12T15:25:31.673Z** — Ingested tweet via x_api_v2_text: https://x.com/dylancookquant/status/2131116426891321363 → raw/dylancookquant-2131116426891321363.md (1 replies)
 - **2026-12-12T15:25:31.675Z** — Batch ingest complete: 5 fetched, 0 skipped, 0 failed from 5 URLs
+- **2026-12-13T02:01:04Z** — Compiled 22 sources into 19 articles. 4 new articles, 15 updated. 71 health issues (0 errors). Address count from WildTraderB part 1 recorded as 668, per the author's own correction in part 3.

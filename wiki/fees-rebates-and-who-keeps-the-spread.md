@@ -4,10 +4,10 @@ type: wiki
 origin: generated
 date: 2026-12-04
 tags: [polymarket, fees-and-rebates, market-making, liquidity-rewards, competition, sports, wallet-analysis]
-sources: [outputs/explore-2026-12-04.md, raw/runes_leo-2026824251165258235.md, raw/Mikocrypto11-2127276086677700915.md, raw/gemchange_ltd-2025313265551651240.md]
-source_count: 4
+sources: [outputs/explore-2026-12-04.md, raw/runes_leo-2026824251165258235.md, raw/Mikocrypto11-2127276086677700915.md, raw/gemchange_ltd-2025313265551651240.md, raw/0xSurferX-2129593585817243716.md, raw/WildTraderB-2128757612770710011.md, raw/WildTraderB-2130564493252215112.md, raw/herman_m8-2130380787350466893.md, raw/RohOnChain-2115480282577117588.md, raw/0xvacola-2130795768868925524.md]
+source_count: 10
 status: draft
-last_compiled: 2026-12-05
+last_compiled: 2026-12-12
 ---
 
 # Fees, Rebates and Who Keeps the Spread
@@ -95,6 +95,48 @@ As gathered in the exploration; not ingested as raw sources. [Source: outputs/ex
 - The base on which the rebate tier percentages apply was not verified beyond the venue's page.
 - Rule values were read on one day; the venue changes them without notice.
 
+## Added 2026-12-12: The 20 November Change in Full
+
+From a later ingested post, which cites the venue's fee page and changelog. Its crypto, weather and sports rates match the table above. [Source: 0xSurferX-2129593585817243716.md; image 2129593585817243716_0.jpg]
+
+| Item | Before | After |
+|---|---|---|
+| Crypto except BTC 5- and 15-minute, taker rate | 0.07 | 0.01 |
+| BTC 5- and 15-minute, taker rate | 0.07 | 0.05 |
+| Economics, culture, weather | 0.05 | 0.01 |
+| Politics other than elections, mentions | 0.04 | 0.01 |
+| Elections, finance, tech | 0.04 | 0.05 |
+| Maker rebates | daily pools of 15–25% | tiers of 3, 7, 10 and 15%; nothing under $200K |
+| Taker rebates, Bronze and Silver | 3–8% | none |
+| Taker rebates, Gold / Platinum / Diamond | 18 / 32 / 44% | 10 / 25 / 40% |
+| Taker rebates, new Onyx tier ($75M in 30 days) | none | 60% |
+| Volume multipliers | up to 2.3× | none |
+
+Unchanged: sports at 0.05, geopolitics at zero, no maker fee, and liquidity rewards. The table covers polymarket.com and not Polymarket US, where another author gives a crypto taker rate of 0.11. [Source: image 2129593585817243716_0.jpg; 0xvacola-2130795768868925524.md]
+
+**What "$200,000 of volume" means.** A reader says the tiers count shares × p × (1 − p), so $200K of weighted volume is at least $400K of real trading. [Source: 0xSurferX-2129593585817243716.md, reply by @0xstackdev] **Compiler analysis:** under that formula the dollars needed are $200,000 ÷ (1 − p): about $222,000 at 10¢, $400,000 at 50¢ and $2,000,000 at 90¢. The reader's "at least $400K" holds at 50¢ and above. Trading favorites makes the first tier much harder to reach.
+
+## Added 2026-12-12: How Much of a Winner's Profit Is Rebate
+
+| Wallet | Profit in the sample | Share from rebates | Source |
+|---|---|---|---|
+| Bonereaper, BTC 5-minute only | $72,992 | 94% | WildTraderB-2130564493252215112.md |
+| dangerously | $189,052 | 69% | same |
+| blue.birds | $27,294 | 68% | same |
+| GoodFallen | $116,570 | 62% | same |
+| RN1, 31 days, all sports | $214,864 | 61% | computed from the RN1 table above |
+| stepahead | $81,168 | about 50% | WildTraderB-2130564493252215112.md |
+| almach, lifetime | $582,569 | 12% | computed from herman_m8-2130380787350466893.md, image 2130380787350466893_1.png |
+| bosona, lifetime | $581,034 | 12% | same |
+
+Across all its markets, Bonereaper's trading lost $20,346 while rebates paid $91,196. [Source: WildTraderB-2130564493252215112.md] The first post in that series set the $91,196 beside the $72,992 total. They cover different sets of markets, and the last post separates them. [Source: WildTraderB-2128757612770710011.md]
+
+In a reply to another post, a reader describes a similar case on the taker side: a bot whose $700K chart was drawn before $704K of fees, with its profit coming from taker rebates. Not checked. [Source: RohOnChain-2115480282577117588.md, reply by @null_bias]
+
+**Compiler analysis.** Six of the eight wallets get half or more of their profit from rebates. Most of these samples fall before the 20 November change, so the shares describe the old rules. Copying such a wallet's trades at small size copies the part that earns little or loses.
+
+**Rewards for small makers, disputed.** An account that tracks liquidity rewards says the change did not touch them: the ten best reward markets pay a median of $44–47 a day per $100 quoted, up from $39–41. [Source: 0xSurferX-2129593585817243716.md, reply by @LPRadarTeam] @WildTraderB estimated about $2 a day for liquidity provision under the old rules and no rebate under the new ones. [Source: WildTraderB-2130564493252215112.md] The first is a best case from an interested party and the second is one small account's estimate.
+
 ## Sources
 
 - [outputs/explore-2026-12-04.md](../outputs/explore-2026-12-04.md) -- Exploration of 2026-12-04: wallet tear-downs (§ 2.2), RN1's realized margin (§ 2.3), venue rules (§ 2.5), literature (§ 2.7)
@@ -102,6 +144,12 @@ As gathered in the exploration; not ingested as raw sources. [Source: outputs/ex
 - [raw/runes_leo-2026824251165258235.md](../raw/runes_leo-2026824251165258235.md) -- RN1 study, as compiled in the strategies article
 - [raw/Mikocrypto11-2127276086677700915.md](../raw/Mikocrypto11-2127276086677700915.md) -- thestingsnake post: fee and rebate totals
 - [raw/gemchange_ltd-2025313265551651240.md](../raw/gemchange_ltd-2025313265551651240.md) -- Source of the competitive-landscape article's moat argument
+- [raw/0xSurferX-2129593585817243716.md](../raw/0xSurferX-2129593585817243716.md) -- Full list of the 20 November changes; replies on weighted volume and rewards
+- [raw/WildTraderB-2128757612770710011.md](../raw/WildTraderB-2128757612770710011.md) -- First version of the Bonereaper accounts
+- [raw/WildTraderB-2130564493252215112.md](../raw/WildTraderB-2130564493252215112.md) -- Rebate share of five wallets
+- [raw/herman_m8-2130380787350466893.md](../raw/herman_m8-2130380787350466893.md) -- Accounts of almach and bosona
+- [raw/RohOnChain-2115480282577117588.md](../raw/RohOnChain-2115480282577117588.md) -- Reply on a bot paid by taker rebates
+- [raw/0xvacola-2130795768868925524.md](../raw/0xvacola-2130795768868925524.md) -- Taker rate on Polymarket US
 
 ## Related
 
@@ -112,6 +160,10 @@ As gathered in the exploration; not ingested as raw sources. [Source: outputs/ex
 - [Maker Edge Map from the Public Tape](maker-edge-map-from-the-public-tape.md) -- Measures the spread-minus-adverse-selection term
 - [Order Caps Choose the Price Band](order-caps-choose-the-price-band.md) -- The fee is heaviest on the cheap tokens a small cap admits
 - [Choosing a Niche by Learning Rate and Reachable Size](niche-selection-by-learning-rate.md) -- Weather carries a fee one-fifth of the sports rate
+- [Short-Cycle Crypto Markets](short-cycle-crypto-markets.md) -- The markets most of these wallets trade
+- [Quoting Mechanics for a Polymarket Maker](quoting-mechanics-for-makers.md) -- How a maker earns the spread part
+- [Cross-Venue Gaps and Settlement Rules](cross-venue-gaps-and-settlement-rules.md) -- Both venues' fees come out of a cross-venue gap
+- [Arbitrage Detection & Mathematical Foundations](arbitrage-detection-mathematical-foundations.md) -- Where the fee sets the smallest gap worth taking
 
 ## Open Questions
 
@@ -119,3 +171,4 @@ As gathered in the exploration; not ingested as raw sources. [Source: outputs/ex
 - How did RN1's fills-only return look before the 2026-07-10 fee change, which raised what its counterparties pay?
 - Which markets are reward-funded on a typical day, and do any of them accept a 20-share quote from a small account at a sensible price?
 - Does the fee wedge open a band where a maker's quote is better for a taker than crossing the spread, and can a small maker sit there?
+- What do the rebate-driven wallets earn under the new tiers? Their samples mostly end before 20 November.

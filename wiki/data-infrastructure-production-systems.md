@@ -2,9 +2,9 @@
 title: "Data Infrastructure & Production Trading Systems"
 type: wiki
 tags: [data-pipeline, websocket, production-architecture, optimization-engine, infrastructure]
-sources: [raw/RohOnChain-2017314080395296995.md, raw/gemchange_ltd-2027744530124951831.md, raw/Mikocrypto11-2127276086677700915.md, raw/runes_leo-2026824251165258235.md]
-source_count: 4
-last_compiled: 2026-04-12
+sources: [raw/RohOnChain-2017314080395296995.md, raw/gemchange_ltd-2027744530124951831.md, raw/Mikocrypto11-2127276086677700915.md, raw/runes_leo-2026824251165258235.md, raw/imanelose-2129578932076712101.md, raw/herman_m8-2130380787350466893.md, raw/0xvacola-2131284225462566914.md, raw/0xSurferX-2129593585817243716.md, raw/Mikocrypto11-2129091265736458549.md]
+source_count: 9
+last_compiled: 2026-12-12
 ---
 
 # Data Infrastructure & Production Trading Systems
@@ -130,20 +130,56 @@ Execution success rates:
 - Single condition arbitrage: 87% success rate. Failures attributed to liquidity (48%), price movement (31%), competition (21%).
 - Combinatorial arbitrage: 45% success rate. Failures attributed to insufficient simultaneous liquidity (71%), speed competition (18%).
 
+## Telling Bots Apart from Their Trades
+
+@imanelose's field guide sorts wallets by side, price, size and timing, and says about 300 fills are enough. [Source: imanelose-2129578932076712101.md; image 2129578932076712101_3.jpg]
+
+| Type | Mark in the trade history |
+|---|---|
+| Latency sniper | bursts of taker buys between a Binance move and the Polymarket reprice |
+| Pair arber | YES and NO bought in the same second at the same size, then merged |
+| Market maker | sells as often as it buys; large volume, small net position |
+| Endgame sweeper | buys at 97–99¢ shortly before resolution |
+| Copy bot | one wallet's trades repeated after a near-constant delay |
+| Reward farmer | large size near the midpoint, very few fills |
+
+A reader adds a test for 5-minute Bitcoin markets: plot buys by seconds since the open. Snipers fire after sharp moves at any time, sweepers bunch in the last minute, and pair arbers hit both sides together. [Source: imanelose-2129578932076712101.md, reply by @Probcall]
+
+**Compiler analysis.** Two wallets in this knowledge base would be misread by the "sells as often as it buys" mark. RN1 and the almach twins make markets but only buy: they quote both outcomes and hold or merge. Check both outcomes before ruling out a maker. [Source: in-play-sports-flow-and-maker-fills.md; image 2130380787350466893_1.png]
+
+**Profile volume is not dollars.** almach's profile shows 37.1M of volume, while the analysis attached to the same post counts $18.85M traded, about half. Returns on volume differ by the same factor. [Source: herman_m8-2130380787350466893.md; image 2130380787350466893_0.jpg; image 2130380787350466893_1.png]
+
+## Feeds, Settlement Lag and Stale Books
+
+**Matching and settlement are separate clocks.** In tests before its launch, Polymarket's new engine matched in about 8 to 15 ms, while on-chain settlement took about a second when quiet and 15 to 260 seconds under load. The balance endpoint shows settled shares only, so a bot that reads it after a fill can be wrong for minutes. [Source: 0xvacola-2131284225462566914.md] This updates the latency figures above, which treat a 2,000 ms block as the floor for the whole trade.
+
+**After a reconnect, rebuild the book first.** Several readers of the fee post warn about the websocket: it closes after 24 hours, and it can also freeze without closing. Their advice is to take a fresh snapshot and compare it with the local book before quoting, and to run a watchdog on the data itself rather than on the connection. [Source: 0xSurferX-2129593585817243716.md, replies by @PinnFeed, @Probcall and @0xstackdev]
+
+**Open data.** `prediction-market-analysis` is described as one of the largest public data sets for Polymarket and Kalshi, with Parquet files and research scripts. It was not reviewed here. [Source: Mikocrypto11-2129091265736458549.md]
+
 ## Sources
 - [raw/RohOnChain-2017314080395296995.md](../raw/RohOnChain-2017314080395296995.md) -- Data pipeline architecture, dependency detection via LLM, three-layer optimization engine, execution results, monitoring dashboard, and position sizing logic
 - [raw/gemchange_ltd-2027744530124951831.md](../raw/gemchange_ltd-2027744530124951831.md) -- Five-layer production stack architecture (data ingestion through monitoring), probability engine components, vine copula dependency modeling, and risk management framework
 - [raw/runes_leo-2026824251165258235.md](../raw/runes_leo-2026824251165258235.md) -- RN1 study, for the maker/taker limitation of the Activity API
 - [raw/Mikocrypto11-2127276086677700915.md](../raw/Mikocrypto11-2127276086677700915.md) -- Example of a Data API wallet reconstruction and its reconciliation gaps
+- [raw/imanelose-2129578932076712101.md](../raw/imanelose-2129578932076712101.md) -- Six bot types and their marks
+- [raw/herman_m8-2130380787350466893.md](../raw/herman_m8-2130380787350466893.md) -- Profile volume against dollars traded
+- [raw/0xvacola-2131284225462566914.md](../raw/0xvacola-2131284225462566914.md) -- Matching and settlement times
+- [raw/0xSurferX-2129593585817243716.md](../raw/0xSurferX-2129593585817243716.md) -- Replies on websocket failures
+- [raw/Mikocrypto11-2129091265736458549.md](../raw/Mikocrypto11-2129091265736458549.md) -- Open data set
 
 ## Related
 - [competitive-landscape-market-evolution.md](competitive-landscape-market-evolution.md) -- How institutional competition shapes what infrastructure is required to remain profitable
 - [Tennis In-Play Two-Sided Trading](tennis-in-play-two-sided-trading.md) -- A wallet reverse-engineered from the Data API, with reconciliation gaps worth checking for
 - [Maker Edge Map from the Public Tape](maker-edge-map-from-the-public-tape.md) -- Reading the v2 trade feed to the end, with the controls that must print first [Source: generated exploration 2026-12-04]
 - [Order Caps Choose the Price Band](order-caps-choose-the-price-band.md) -- Position caps and the minimum order size together set a price ceiling [Source: generated exploration 2026-12-04]
+- [Quoting Mechanics for a Polymarket Maker](quoting-mechanics-for-makers.md) -- The quoting loop this infrastructure serves
+- [Short-Cycle Crypto Markets](short-cycle-crypto-markets.md) -- Feed timing measured for the new matching engine
+- [Latency Arbitrage Bots on Polymarket](latency-arbitrage-bots.md) -- The speed strategies this infrastructure serves
 
 ## Open Questions
 - What is the optimal infrastructure cost budget for a production system targeting combinatorial arbitrage, given the 45% execution success rate?
 - How does the LLM-based dependency detection (81.45% accuracy) compare to purely rule-based approaches in terms of false positive rates and capital risk?
 - What is the minimum capital threshold at which the modified Kelly criterion produces viable position sizes after slippage and gas costs?
 - How frequently does the particle filter probability engine disagree with raw market prices, and what is the P&L attribution to the filtering layer specifically?
+- How long is settlement lag on the new engine in production, and which endpoint shows unsettled fills?

@@ -2,9 +2,9 @@
 title: "Simulation & Probability Modeling for Prediction Markets"
 type: wiki
 tags: [monte-carlo, importance-sampling, particle-filters, copulas, agent-based-modeling, prediction-markets, variance-reduction]
-sources: [raw/gemchange_ltd-2027744530124951831.md, raw/Mikocrypto11-2127276086677700915.md]
-source_count: 2
-last_compiled: 2026-04-12
+sources: [raw/gemchange_ltd-2027744530124951831.md, raw/Mikocrypto11-2127276086677700915.md, raw/KenilShahh-2130355867245859006.md, raw/youngidiotfomo-2130033899128475686.md, raw/gaserdgg-2131346400856178778.md]
+source_count: 5
+last_compiled: 2026-12-12
 ---
 
 # Simulation & Probability Modeling for Prediction Markets
@@ -120,16 +120,33 @@ A complete production system layers five components:
 - Merton (1976). "Option Pricing When Underlying Stock Returns Are Discontinuous." JFE
 - Aas, Czado, Frigessi & Bakken (2009). "Pair-Copula Constructions of Multiple Dependence." Insurance: Mathematics and Economics
 
+## Two Models Checked Against Real Markets
+
+**A digital option on Bitcoin.** @KenilShahh's model for 5-minute Bitcoin markets was scored second by second on 13,575 markets. The market price was more accurate in the first four minutes (by 0.6% to 2.6%), and the model was more accurate in the last 30 seconds. It was off by 0.9 points on average in calibration, against 0.5 for the market. The author says every gain in the last minute came from getting the variance right. [Source: KenilShahh-2130355867245859006.md] Details are in [Short-Cycle Crypto Markets](short-cycle-crypto-markets.md).
+
+@youngidiotfomo found the same for longer horizons: on 5,727 settled "will Bitcoin touch X" markets, an options-based model was only as accurate as Polymarket. [Source: youngidiotfomo-2130033899128475686.md]
+
+**Compiler analysis.** Both results suggest using the market price as the baseline a simulation must beat, not a coin flip.
+
+**When legs are independent, multiply them.** In 3,519 combos built from different games, the correlation between legs was −0.013 (interval −0.043 to +0.018), so the product of the leg prices was a fair benchmark. [Source: gaserdgg-2131346400856178778.md] The copulas above matter where that fails. The author names tickets built from one game as the untested case.
+
 ## Sources
 
 - [raw/gemchange_ltd-2027744530124951831.md](../raw/gemchange_ltd-2027744530124951831.md) — Complete simulation stack from Monte Carlo foundations through importance sampling, particle filters, copulas, agent-based modeling, and production architecture. Includes runnable Python code for each layer. Post had 6,600 likes, 26,337 bookmarks, and 3.8M views.
 - [raw/Mikocrypto11-2127276086677700915.md](../raw/Mikocrypto11-2127276086677700915.md) -- PnL by pair cost for a two-leg in-play strategy, used here as a path-dependence example
+- [raw/KenilShahh-2130355867245859006.md](../raw/KenilShahh-2130355867245859006.md) -- Pricing model scored against the order book
+- [raw/youngidiotfomo-2130033899128475686.md](../raw/youngidiotfomo-2130033899128475686.md) -- Options model against settled markets
+- [raw/gaserdgg-2131346400856178778.md](../raw/gaserdgg-2131346400856178778.md) -- Independence of legs across games
 
 ## Related
 
 - [weather-trading-bots.md](weather-trading-bots.md) — Weather bots use simpler probability models but share the same Polymarket execution layer; Monte Carlo Dropout in LSTM models echoes the variance estimation techniques covered here
 - [Tennis In-Play Two-Sided Trading](tennis-in-play-two-sided-trading.md) -- A path-dependent two-leg strategy where conditioning on the final pair cost would be look-ahead bias
 - [Maker Edge Map from the Public Tape](maker-edge-map-from-the-public-tape.md) -- What the tape cannot show (own queue position, own fills) and so must be modeled [Source: generated exploration 2026-12-04]
+- [Short-Cycle Crypto Markets](short-cycle-crypto-markets.md) -- The pricing model in its market context
+- [Testing a Strategy Without Fooling Yourself](testing-a-strategy-without-fooling-yourself.md) -- An accurate model is not yet a profitable one
+- [Financial Mathematics Applied to Prediction Markets](financial-mathematics-for-trading.md) -- The volatility models behind the variance term
+- [Polymarket Making & Trading Strategies](polymarket-trading-strategies.md) -- Combos, where related outcomes matter
 
 ## Open Questions
 
@@ -137,3 +154,4 @@ A complete production system layers five components:
 - What is the optimal particle count for real-time filtering on Polymarket given WebSocket update frequency?
 - How should the production stack handle regime changes (e.g., sudden correlation spikes during crisis events) beyond static t-copula parameterization?
 - The agent-based simulator code is skeletal -- what calibration data is needed to make it actionable for Polymarket-specific microstructure?
+- Can a copula model price same-game combos better than the makers who quote them?

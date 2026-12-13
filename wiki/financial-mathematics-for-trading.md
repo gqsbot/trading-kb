@@ -2,9 +2,9 @@
 title: "Financial Mathematics Applied to Prediction Markets"
 type: wiki
 tags: [financial-math, linear-algebra, stochastic-processes, GARCH, portfolio-theory, VaR, prediction-markets, polymarket]
-sources: [raw/RohOnChain-2028489070394171427.md, raw/Mikocrypto11-2127276086677700915.md]
-source_count: 2
-last_compiled: 2026-04-12
+sources: [raw/RohOnChain-2028489070394171427.md, raw/Mikocrypto11-2127276086677700915.md, raw/0xyanni-2130629574853829062.md, raw/KenilShahh-2130355867245859006.md]
+source_count: 4
+last_compiled: 2026-12-12
 ---
 
 # Financial Mathematics Applied to Prediction Markets
@@ -101,14 +101,26 @@ Instead of estimating the full covariance matrix of 100 Polymarket contracts (5,
 
 **Practical implication:** If PCA shows 3 factors explain 80% of total variance, the portfolio is not 100 independent positions but 3 concentrated factor exposures wrapped in 100 contracts. Hedging those 3 factors directly is how institutional desks operate -- more capital efficient, more risk-aware, and more honest about where real exposures sit. Two contracts that look unrelated on the surface may load heavily on the same political factor, and both will move together when that factor is shocked.
 
+## Two Applications from Late-2026 Sources
+
+**Inventory-aware quoting (Avellaneda–Stoikov, 2008).** The maker's center price is mid − q × γ × σ² × τ, so quotes move away from the side already held. For a binary contract held to settlement, the risk is |q| × √(p × (1 − p)): for 1,000 shares, $500 at 50¢ and $218 at 95¢. [Source: 0xyanni-2130629574853829062.md] This is the bimodal outcome described under Value at Risk in its simplest form. The standard deviation is smaller at 95¢, yet the single possible loss is 95¢ against a gain of 5¢, so it understates the tail. The worked example is in [Quoting Mechanics for a Polymarket Maker](quoting-mechanics-for-makers.md).
+
+**Variance that collapses near settlement.** A model for 5-minute Bitcoin markets prices P(Up) as F(m ÷ s): `m` is the distance of the expected settlement price from the strike, `s` its uncertainty, and F a fat-tailed Student-t distribution. Volatility is a blend of a fast and a slow weighted average of one-minute returns. Most of the work is in `s`, which shrinks slowly for four minutes and collapses in the last one as the 60-second settlement average fills in. [Source: KenilShahh-2130355867245859006.md] This is the changing variance that Phase 4 says breaks ordinary regression, handled by modeling it directly.
+
 ## Sources
 - [raw/RohOnChain-2028489070394171427.md](../raw/RohOnChain-2028489070394171427.md) -- Complete breakdown of MIT's Financial Mathematics curriculum applied to Polymarket trading, covering all eight phases from linear algebra through factor models. Published March 2, 2026. Engagement: 1,858 likes, 4,685 bookmarks, 689,736 views. Based on MIT's free Financial Mathematics course and inspired by GoshawkTrades' "40 Hours of Lectures Worth a Degree in Quant Trading."
 - [raw/Mikocrypto11-2127276086677700915.md](../raw/Mikocrypto11-2127276086677700915.md) -- PnL decomposition for paired binary legs (equation 2 of the attached image)
+- [raw/0xyanni-2130629574853829062.md](../raw/0xyanni-2130629574853829062.md) -- Avellaneda–Stoikov formula and settlement risk for binaries
+- [raw/KenilShahh-2130355867245859006.md](../raw/KenilShahh-2130355867245859006.md) -- Digital-option model with collapsing variance
 
 ## Related
 - [Arbitrage Detection & Mathematical Foundations](arbitrage-detection-mathematical-foundations.md) -- The optimization and arbitrage frameworks (integer programming, Bregman projections, Frank-Wolfe) that build on the mathematical foundations covered here
 - [Tennis In-Play Two-Sided Trading](tennis-in-play-two-sided-trading.md) -- Locked-plus-remainder PnL decomposition of a two-leg binary position
 - [Order Caps Choose the Price Band](order-caps-choose-the-price-band.md) -- Per-order caps on binary payoffs: the reachable price band [Source: generated exploration 2026-12-04]
+- [Quoting Mechanics for a Polymarket Maker](quoting-mechanics-for-makers.md) -- The inventory formula with a worked example
+- [Short-Cycle Crypto Markets](short-cycle-crypto-markets.md) -- How the variance model scored against the order book
+- [Simulation & Probability Modeling for Prediction Markets](simulation-and-probability-modeling.md) -- Simulating the prices these formulas describe
+- [Polymarket Making & Trading Strategies](polymarket-trading-strategies.md) -- Where the sizing and inventory theory is applied
 
 ## Open Questions
 - How well does GARCH(1,1) calibrated on Polymarket data predict post-event volatility decay compared to traditional financial assets?
@@ -117,3 +129,4 @@ Instead of estimating the full covariance matrix of 100 Polymarket contracts (5,
 - What specific non-Markovian features in Polymarket order flow (Phase 3) have been empirically validated as predictive?
 - How should factor model construction adapt during regime changes (e.g., transition from election cycle to non-election period) when the dominant factors shift?
 - One commenter noted these quant concepts are essential for market makers but "overkill" for directional bettors -- where is the practical boundary between the two use cases?
+- How should γ and k in the inventory formula be fitted for a contract whose volatility falls to zero at a known time?

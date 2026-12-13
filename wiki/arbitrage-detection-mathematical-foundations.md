@@ -2,9 +2,9 @@
 title: "Arbitrage Detection & Mathematical Foundations"
 type: wiki
 tags: [arbitrage, integer-programming, frank-wolfe, bregman-projection, polymarket, marginal-polytope, optimization]
-sources: [raw/RohOnChain-2017314080395296995.md, raw/RohOnChain-2019131428378931408.md, raw/Mikocrypto11-2127276086677700915.md]
-source_count: 3
-last_compiled: 2026-04-12
+sources: [raw/RohOnChain-2017314080395296995.md, raw/RohOnChain-2019131428378931408.md, raw/Mikocrypto11-2127276086677700915.md, raw/youngidiotfomo-2130033899128475686.md, raw/WildTraderB-2128757612770710011.md, raw/WildTraderB-2130217005102006629.md, raw/0xSurferX-2129593585817243716.md, raw/imanelose-2129578932076712101.md, raw/herman_m8-2130380787350466893.md]
+source_count: 9
+last_compiled: 2026-12-12
 ---
 
 # Arbitrage Detection & Mathematical Foundations
@@ -117,16 +117,43 @@ Market makers face a fundamental impossibility: fast price updates create arbitr
 
 42% of multi-condition NegRisk markets had probability sums not equal to 1. The median deviation was $0.08 per dollar.
 
+## What Small Accounts Found in Late 2026
+
+The profits above were taken between April 2024 and April 2025. Two authors who looked for the same trades in late 2026 with small accounts found almost nothing left.
+
+| Trade | Result | Source |
+|---|---|---|
+| Buy every outcome of an event for under $1 | Events that looked 30¢ cheap were missing an outcome. The only complete set paid 0.56¢, in December 2027 | youngidiotfomo-2130033899128475686.md |
+| Contradictions between nested markets ("reaches $54,000" above "reaches $52,000") | 73 markets checked; the largest after fees was 0.1¢ | youngidiotfomo-2130033899128475686.md |
+| Buy the known winner before it settles | 498 markets waiting; 432 already at 99.9¢, the rest dead or unpaid for a month | youngidiotfomo-2130033899128475686.md |
+| Conversion between NO and YES sets, copying wallet e46m3 | Median discount 0.86¢ against a 2¢ target. A $100 live trial got no fills in 240 minutes. At most $0.50 to $2 a day. The post gives two lifetimes: a median of 6 hours, and "gone in 20 to 40 seconds" | WildTraderB-2130217005102006629.md |
+| Buy both sides of a short crypto market | No paired fills in the live trial | WildTraderB-2128757612770710011.md |
+
+**Check that the set is complete.** @youngidiotfomo's false positives came from placeholder candidates and an "Other" outcome that does not trade. An incomplete set is a directional bet. [Source: youngidiotfomo-2130033899128475686.md]
+
+**Fees decide the threshold.** Since 20 November 2026 a 3¢ gap bought as a taker at 50¢ leaves 0.50¢ on BTC 5- and 15-minute markets and 2.50¢ on other crypto, where it lost 0.50¢ before. [Source: 0xSurferX-2129593585817243716.md]
+
+**The $40M figure is not a forecast.** In a reply to another post, @0xvacola says most of that total is out of reach because the two legs do not settle together: one fills, the other does not, and the trader is exposed in between. [Source: imanelose-2129578932076712101.md, reply by @0xvacola] This matches the execution section above, and the twin wallets in [Short-Cycle Crypto Markets](short-cycle-crypto-markets.md), where 399 of 1,048 windows ended as a pair under $1. [Source: herman_m8-2130380787350466893.md; image 2130380787350466893_1.png]
+
 ## Sources
 - [raw/RohOnChain-2017314080395296995.md](../raw/RohOnChain-2017314080395296995.md) -- Provides the complete mathematical framework: marginal polytopes, Bregman projections, Frank-Wolfe algorithm, execution constraints, and the $40M empirical results. Based on arXiv:2508.03474v1 and arXiv:1606.02825v2.
 - [raw/RohOnChain-2019131428378931408.md](../raw/RohOnChain-2019131428378931408.md) -- Covers implementation details: InitFW initialization (Algorithm 3), Barrier Frank-Wolfe with adaptive contraction, profit guarantee formula (Proposition 4.1), stopping conditions, and market maker economics explaining why mispricing persists.
 - [raw/Mikocrypto11-2127276086677700915.md](../raw/Mikocrypto11-2127276086677700915.md) -- Empirical leg-risk data from a wallet that buys the two sides of a match sequentially
+- [raw/youngidiotfomo-2130033899128475686.md](../raw/youngidiotfomo-2130033899128475686.md) -- Complete-set, nested-market and late-winner checks
+- [raw/WildTraderB-2128757612770710011.md](../raw/WildTraderB-2128757612770710011.md) -- Pair arbitrage trial
+- [raw/WildTraderB-2130217005102006629.md](../raw/WildTraderB-2130217005102006629.md) -- Conversion arbitrage trial and its thresholds
+- [raw/0xSurferX-2129593585817243716.md](../raw/0xSurferX-2129593585817243716.md) -- Pair arithmetic before and after the fee change
+- [raw/imanelose-2129578932076712101.md](../raw/imanelose-2129578932076712101.md) -- Reply on legs that do not settle together
+- [raw/herman_m8-2130380787350466893.md](../raw/herman_m8-2130380787350466893.md) -- Share of two-sided windows that ended under $1
 
 ## Related
 - [Financial Mathematics for Trading](financial-mathematics-for-trading.md) -- The mathematical foundations (linear algebra, stochastic processes, GARCH, portfolio theory) that underpin the models used in arbitrage systems
 - [Tennis In-Play Two-Sided Trading](tennis-in-play-two-sided-trading.md) -- Sequential version of the buy-both-under-$1 trade, where leg risk replaces the guarantee
 - [Polymarket Making & Trading Strategies](polymarket-trading-strategies.md) -- Two-sided strategies that resemble arbitrage but carry inventory or leg risk
 - [Latency Arbitrage Bots on Polymarket](latency-arbitrage-bots.md) -- Single-leg speed arbitrage, in contrast to the multi-leg optimization here
+- [Short-Cycle Crypto Markets](short-cycle-crypto-markets.md) -- Two-sided buying in 5-minute markets, with the share of pairs that ended under $1
+- [Cross-Venue Gaps and Settlement Rules](cross-venue-gaps-and-settlement-rules.md) -- Pairs across venues, where the two legs may settle on different sources
+- [Fees, Rebates and Who Keeps the Spread](fees-rebates-and-who-keeps-the-spread.md) -- The fee that sets the smallest gap worth taking
 
 ## Open Questions
 - How does the Frank-Wolfe approach scale to markets beyond political events and sports tournaments (e.g., crypto or financial markets with continuous outcomes)?
@@ -134,3 +161,4 @@ Market makers face a fundamental impossibility: fast price updates create arbitr
 - How do competing arbitrage systems interact when multiple sophisticated actors target the same opportunities simultaneously?
 - What are the practical limits of using DeepSeek-R1-Distill-Qwen-32B for dependency detection (81.45% accuracy reported -- what edge cases does it miss)?
 - Part 3 (production system architecture with code examples, AWS setup, database schema) was teased but not yet published as of the source dates
+- Is the 2024-2025 profit table still representative of any part of the market, given the late-2026 null results?

@@ -2,11 +2,11 @@
 title: "Tennis In-Play Two-Sided Trading (thestingsnake Case Study)"
 type: wiki
 tags: [polymarket, sports, tennis, in-play, arbitrage, trading-strategies, favorite-longshot-bias, fees-and-rebates]
-sources: [raw/Mikocrypto11-2127276086677700915.md, raw/runes_leo-2026824251165258235.md]
+sources: [raw/Mikocrypto11-2127276086677700915.md, raw/runes_leo-2026824251165258235.md, raw/herman_m8-2130380787350466893.md, raw/WildTraderB-2128757612770710011.md, raw/gaserdgg-2130949959415480371.md, raw/gaserdgg-2131346400856178778.md, raw/Mikocrypto11-2130965445398446268.md]
 evidence_images: [raw/images/2127276086677700915_1.png, raw/images/2127276086677700915_0.jpg]
-source_count: 2
+source_count: 7
 status: draft
-last_compiled: 2026-12-02
+last_compiled: 2026-12-12
 ---
 
 # Tennis In-Play Two-Sided Trading (thestingsnake Case Study)
@@ -166,12 +166,25 @@ Recomputed from the image. None changes the overall picture, but they limit how 
 - **Start date:** the header says "since May 2026", but the monthly table starts in June and already accounts for the full $628,160. The profile screenshot dates the account to May 2026, which fits the header.
 - **Consistent:** match counts (10,453), positions by entry price (18,873), and capital ($14.68M in both tables, within $1 of rounding).
 
+## Added 2026-12-12: Related Evidence From Other Markets
+
+**Pairs elsewhere look the same.** The crypto wallet almach also buys both sides at different moments. Of 1,048 windows, 650 were two-sided, and 399 of those cost under $1 a pair. [Source: herman_m8-2130380787350466893.md; image 2130380787350466893_1.png] That is 61% of its two-sided windows, where 61% of this wallet's two-sided matches cost $1 **or more**. [Source: latency-arbitrage-bots.md] @WildTraderB's live attempt at pairs never filled both sides. [Source: WildTraderB-2128757612770710011.md]
+
+**Trading the price swing failed in the NFL.** @gaserdgg tested 21 in-game rules on 476 NFL games. Prices gave back about 1.1¢ after a jump of 8 points or more, less than the roughly 2¢ it costs to enter as a taker. [Source: gaserdgg-2130949959415480371.md] This wallet's approach depends on the same kind of swing. Tennis may differ, because the score changes the price more often, but nobody has tested it here.
+
+**A tennis market can settle 50-50.** In a test of combos, 8 tickets paid half because a tennis leg settled 50-50. Six of them contained the same match, Jones against Uchiyama in Nonthaburi. The author did not look into why, and notes that the rules cover cancellations, ties and retirements. [Source: gaserdgg-2131346400856178778.md] Another source shows the same on two total-games markets of one match, Zarate against Marcondes, where bids at 2¢ and 3¢ were paid 50¢. [Source: Mikocrypto11-2130965445398446268.md; image 2130965445398446268_1.jpg] **Compiler analysis:** a complete pair still pays $1 in that case. A single leg pays 50¢, which hurts the holder of a favorite and helps the holder of an underdog. A bot that buys the apparent winner at 98¢ loses about half its money.
+
 ## Sources
 
 - [raw/Mikocrypto11-2127276086677700915.md](../raw/Mikocrypto11-2127276086677700915.md) -- Post by @Mikocrypto11 (30 Nov 2026): strategy steps, headline PnL, fee and rebate totals, Cincinnati example. Also 20 replies: the author's profile link and answers on speed and copy-trading, and readers' claims about the trade count, the rebates and the edge. Fetched from X API v2 on 2 Dec 2026, replacing an earlier Grok copy whose post text was the same
 - [raw/images/2127276086677700915_1.png](../raw/images/2127276086677700915_1.png) -- One-page analysis attached to the post: PnL equation, pair-cost, entry-price and monthly tables, second worked example, risk note. Stated data source: Polymarket Data API, 28 Nov 2026
 - [raw/images/2127276086677700915_0.jpg](../raw/images/2127276086677700915_0.jpg) -- First frame of a video attached to the post: the wallet's Polymarket profile (joined May 2026, PnL +$627,503.27, largest win $3,021.19, 10,913 markets traded, $40.3M volume) and its closed positions sorted by PnL
 - [raw/runes_leo-2026824251165258235.md](../raw/runes_leo-2026824251165258235.md) -- RN1 study, used for the favorite-longshot comparison and the maker/taker data caveat
+- [raw/herman_m8-2130380787350466893.md](../raw/herman_m8-2130380787350466893.md) -- Share of a crypto wallet's pairs under $1
+- [raw/WildTraderB-2128757612770710011.md](../raw/WildTraderB-2128757612770710011.md) -- A live pair test without paired fills
+- [raw/gaserdgg-2130949959415480371.md](../raw/gaserdgg-2130949959415480371.md) -- In-game price swings in NFL markets
+- [raw/gaserdgg-2131346400856178778.md](../raw/gaserdgg-2131346400856178778.md) -- Tennis legs that settled 50-50
+- [raw/Mikocrypto11-2130965445398446268.md](../raw/Mikocrypto11-2130965445398446268.md) -- Two more tennis markets that settled 50-50
 
 ## Related
 
@@ -188,6 +201,9 @@ Recomputed from the image. None changes the overall picture, but they limit how 
 - [Order Caps Choose the Price Band](order-caps-choose-the-price-band.md) -- The entry-price table set beside other return-by-price evidence [Source: generated exploration 2026-12-04]
 - [Maker Edge Map from the Public Tape](maker-edge-map-from-the-public-tape.md) -- A way to score every print, not only completed pairs [Source: generated exploration 2026-12-04]
 - [Choosing a Niche by Learning Rate and Reachable Size](niche-selection-by-learning-rate.md) -- Tennis as a niche: 323 events a day, many of them untraded [Source: generated exploration 2026-12-04]
+- [Short-Cycle Crypto Markets](short-cycle-crypto-markets.md) -- Two-sided buying in 5-minute crypto markets
+- [Testing a Strategy Without Fooling Yourself](testing-a-strategy-without-fooling-yourself.md) -- Why results must not be filtered by final pair cost
+- [Cross-Venue Gaps and Settlement Rules](cross-venue-gaps-and-settlement-rules.md) -- Reading the settlement rule before holding a position
 
 ## Open Questions
 
@@ -199,3 +215,4 @@ Recomputed from the image. None changes the overall picture, but they limit how 
 - Were the $134K maker (liquidity) rebates, as the post and one reply say, or taker rebates, as another reply says? The answer decides whether the wallet is close to a pure taker.
 - Is 309,918 the wallet's trade count? The profile screenshot shows markets traded, not trades.
 - Did the wallet trade anything besides tennis? One reply says it was also strong in esports.
+- How often do tennis markets settle 50-50, and does the wallet hold single legs when it happens?

@@ -4,10 +4,10 @@ type: wiki
 origin: generated
 date: 2026-12-04
 tags: [polymarket, trading-strategies, market-selection, sports, tennis, weather-trading, competition, quantitative-trading]
-sources: [outputs/explore-2026-12-04.md, raw/runes_leo-2040805394021589090.md, raw/gemchange_ltd-2025313265551651240.md]
-source_count: 3
+sources: [outputs/explore-2026-12-04.md, raw/runes_leo-2040805394021589090.md, raw/gemchange_ltd-2025313265551651240.md, raw/WildTraderB-2128757612770710011.md, raw/WildTraderB-2130564493252215112.md, raw/pingyujc-2131176003246731623.md, raw/Mikocrypto11-2130965445398446268.md]
+source_count: 7
 status: draft
-last_compiled: 2026-12-05
+last_compiled: 2026-12-12
 ---
 
 # Choosing a Niche by Learning Rate and Reachable Size
@@ -82,12 +82,26 @@ A summary of the census against the two criteria. It ranks nothing; the edge col
 - About 60 cells were examined without a correction for multiple comparisons.
 - "Reachable" is inferred from volume. Queue lengths in small markets were not measured.
 
+## Added 2026-12-12: New Evidence on Three Families
+
+**Short-cycle crypto: the fastest learning and the hardest opponents.** One asset's 5-minute market resolves 288 times a day (D). That speed let @WildTraderB settle the question on a momentum rule in 8 days and 2,231 windows. The answer was no. Of the ten lastingly profitable wallets the author found, most were in BTC 5-minute markets, and the five examined got about half or more of their profit from rebates. [Source: WildTraderB-2128757612770710011.md; WildTraderB-2130564493252215112.md] A high learning rate makes a mistake cheap to discover. It does not make an edge likely.
+
+**Thin books: one supporting case.** @pingyujc's resting orders on Novig player props returned +28.4% (about ±15) on 178 positions. The median market had only about $5,472 of pregame volume. The author credits books that were thin or had no price yet. [Source: pingyujc-2131176003246731623.md] This fits the argument of this page. It needed a working projection model, and the cautions are listed in [Quoting Mechanics for a Polymarket Maker](quoting-mechanics-for-makers.md).
+
+**Thin side markets: the profit came from broken bots.** The wallet goofyseal8299 left bids at 1¢ to 3¢ on side markets that hardly anyone trades, such as single-map winners and total kills. Bots that thought the result was decided bought the other side at 97–99¢ and filled those bids. Seven such trades on 4 and 5 December, five in esports and two in tennis, turned $303 into $18,131. Five paid out. [Source: Mikocrypto11-2130965445398446268.md; image 2130965445398446268_1.jpg] **Compiler analysis:** that is about 27% of the $66.9K total profit the post reports. Seven trades are far too few to call a rate, and the income ends when the bots are fixed.
+
+**Reading the concentration figure.** The "0.04% of addresses" above is 668 addresses in a December 2025 study. See the correction in [Competitive Landscape & Market Evolution](competitive-landscape-market-evolution.md). [Source: WildTraderB-2130564493252215112.md; image 2128757612770710011_0.jpg]
+
 ## Sources
 
 - [outputs/explore-2026-12-04.md](../outputs/explore-2026-12-04.md) -- Exploration of 2026-12-04: wallet tear-downs (§ 2.2), edge by event size (§ 2.4), venue rules (§ 2.5), census (§ 2.6)
 - [outputs/explore-2026-12-04-data/web-research-brief.md](../outputs/explore-2026-12-04-data/web-research-brief.md) -- The exploration's web research brief: fee rates by family, reward funding, and the short-cycle crypto figures with their links
 - [raw/runes_leo-2040805394021589090.md](../raw/runes_leo-2040805394021589090.md) -- Leo's category framework, as compiled in the strategies article
 - [raw/gemchange_ltd-2025313265551651240.md](../raw/gemchange_ltd-2025313265551651240.md) -- Concentration figures, as compiled in the competitive-landscape article
+- [raw/WildTraderB-2128757612770710011.md](../raw/WildTraderB-2128757612770710011.md) -- Forward test speed and persistence in BTC 5-minute markets
+- [raw/WildTraderB-2130564493252215112.md](../raw/WildTraderB-2130564493252215112.md) -- Rebate shares; the 668-address correction
+- [raw/pingyujc-2131176003246731623.md](../raw/pingyujc-2131176003246731623.md) -- Resting orders in thin player-prop markets
+- [raw/Mikocrypto11-2130965445398446268.md](../raw/Mikocrypto11-2130965445398446268.md) -- Bids at 1¢ to 3¢ in thin esports and tennis side markets
 
 ## Related
 
@@ -100,6 +114,9 @@ A summary of the census against the two criteria. It ranks nothing; the edge col
 - [Order Caps Choose the Price Band](order-caps-choose-the-price-band.md) -- Why the share of cheap tokens matters
 - [In-Play Is Where Sports Flow and Maker Fills Are](in-play-sports-flow-and-maker-fills.md) -- Timing of sports flow
 - [Fees, Rebates and Who Keeps the Spread](fees-rebates-and-who-keeps-the-spread.md) -- Fee rates by family
+- [Short-Cycle Crypto Markets](short-cycle-crypto-markets.md) -- The family with the highest learning rate, and who trades it
+- [Testing a Strategy Without Fooling Yourself](testing-a-strategy-without-fooling-yourself.md) -- Turning a high event count into a fair test
+- [Quoting Mechanics for a Polymarket Maker](quoting-mechanics-for-makers.md) -- How a small maker would quote the chosen niche
 
 ## Open Questions
 
@@ -108,3 +125,4 @@ A summary of the census against the two criteria. It ranks nothing; the edge col
 - Do daily-temperature markets misprice against public forecasts by more than the 0.01 fee rate, when scored on the tape?
 - Can the trading system place orders on `version` v2 markets at all?
 - How many of the 323 daily tennis events have a sportsbook price to compare against?
+- How often do bots still buy a losing side at 97–99¢ in small side markets, and how long is the queue at 1¢?

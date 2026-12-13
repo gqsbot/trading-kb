@@ -2,9 +2,9 @@
 title: "Weather Trading & Data-Driven Bots"
 type: wiki
 tags: [weather-trading, polymarket, noaa, lstm, neural-networks, openclaw, simmer-markets, automation, monte-carlo-dropout]
-sources: [raw/Mikocrypto11-2030499843819368666.md, raw/noisyb0y1-2031661714987454664.md, raw/Mikocrypto11-2127276086677700915.md]
-source_count: 3
-last_compiled: 2026-04-12
+sources: [raw/Mikocrypto11-2030499843819368666.md, raw/noisyb0y1-2031661714987454664.md, raw/Mikocrypto11-2127276086677700915.md, raw/WildTraderB-2130217005102006629.md, raw/Mikocrypto11-2130535044922081485.md, raw/dylancookquant-2131116426891321363.md, raw/0xSurferX-2129593585817243716.md, raw/WildTraderB-2130564493252215112.md]
+source_count: 8
+last_compiled: 2026-12-12
 ---
 
 # Weather Trading & Data-Driven Bots
@@ -94,17 +94,42 @@ The model supports multiple prediction horizons (1-day, 7-day, 30-day) but the d
 
 ## NOAA as the Core Data Edge
 
-The fundamental edge in weather trading is the asymmetry between NOAA's forecast quality and the market's pricing sophistication. NOAA's models are based on satellite data and supercomputer simulations, providing high-precision 24-48 hour forecasts that are freely available. Most Polymarket participants price weather contracts using intuition, consumer weather apps, or casual guesses, creating persistent mispricings that automated bots can systematically capture.
+The fundamental edge in weather trading is the asymmetry between NOAA's forecast quality and the market's pricing sophistication. NOAA's models are based on satellite data and supercomputer simulations, providing high-precision 24-48 hour forecasts that are freely available. Most Polymarket participants price weather contracts using intuition, consumer weather apps, or casual guesses, creating persistent mispricings that automated bots can systematically capture. Later tests dispute this; see the next section.
 
 ## Contrast: A Single-Niche Bot Without a Data Edge
 
 The author of the no-code weather guide also profiled a tennis-only wallet that nets a reported +$444,580 without a forecast. It buys both players as live prices swing, rather than using better data as the NOAA bots do. [Source: Mikocrypto11-2127276086677700915.md; image 2127276086677700915_1.png] Both posts promote specific winning accounts, so both share the same selection caveat, and the tennis post's account link carries a referral code. See [Tennis In-Play Two-Sided Trading](tennis-in-play-two-sided-trading.md).
+
+## Added 2026-12-12: Evidence Against the Forecast Edge
+
+**Contradiction, unresolved: is the market worse than the forecast?**
+
+> The bot guide (raw/Mikocrypto11-2030499843819368666.md, early 2026) says most participants ignore NOAA data, so prices are often wrong and bots profit.
+> @WildTraderB (raw/WildTraderB-2130217005102006629.md, October to November 2026) found the market 28% more accurate than the US National Weather Service. A weather strategy lost $141.58 in a backtest of 5,207 trades. (raw/WildTraderB-2130564493252215112.md, last image)
+
+The post does not say how the 28% was measured or which cities were included. The two can both be true if the gap existed early in 2026 and has since closed, which is the decay described in [Competitive Landscape & Market Evolution](competitive-landscape-market-evolution.md). The author's own lesson is that a good forecast is not the same as a good trade. [Source: WildTraderB-2130217005102006629.md]
+
+**A wallet that wins on rare temperatures.** The trader newbie147 made $19,556 in 14,538 mostly weather markets. Positions bought under 10¢ made $31,300, and positions mostly in NO at 70–99¢ lost about $28,000. [Source: Mikocrypto11-2130535044922081485.md] **Compiler analysis:**
+
+- Two trades, $9,439.51 and $3,561.54, are about two thirds of the total profit. [Source: image 2130535044922081485_0.jpg]
+- The result comes from buying many unlikely ranges, not from a stated forecast.
+- It is the opposite of the usual advice that the expensive, "safe" side is the steady earner.
+- The post's link to the account carries a referral code.
+
+**The forecast must match the reading that settles the market.** Kalshi settles daily temperatures on The Weather Company's reading, and Polymarket US on the National Weather Service daily climate report. With ranges 2° wide, a 1° difference can change the winner. [Source: dylancookquant-2131116426891321363.md] See [Cross-Venue Gaps and Settlement Rules](cross-venue-gaps-and-settlement-rules.md).
+
+**Costs fell.** The taker rate on weather markets went from 0.05 to 0.01 on 20 November 2026. [Source: 0xSurferX-2129593585817243716.md] @WildTraderB's data covers October and November 2026, so most of it falls under the higher rate.
 
 ## Sources
 
 - [raw/Mikocrypto11-2030499843819368666.md](../raw/Mikocrypto11-2030499843819368666.md) — Step-by-step tutorial for building a no-code weather trading bot using OpenClaw + Simmer Markets + Telegram. Includes specific profitable bot accounts ($72.5k, $39.3k/month, $42.4k), NOAA data edge explanation, and recommended configuration parameters. 643 likes, 1,620 bookmarks, 1.3M views.
 - [raw/noisyb0y1-2031661714987454664.md](../raw/noisyb0y1-2031661714987454664.md) — LSTM neural network architecture for prediction market directional signals using 38 indicators across 30 contracts. Covers Conv1D + LSTM + MC Dropout pipeline, 59-78% win rate, and Monte Carlo Dropout as a consensus filter. 1,514 likes, 5,364 bookmarks, 1.1M views.
 - [raw/Mikocrypto11-2127276086677700915.md](../raw/Mikocrypto11-2127276086677700915.md) -- Profile of a tennis-only wallet by the same author, used for contrast
+- [raw/WildTraderB-2130217005102006629.md](../raw/WildTraderB-2130217005102006629.md) -- Market accuracy against the National Weather Service; 5,207-trade result
+- [raw/Mikocrypto11-2130535044922081485.md](../raw/Mikocrypto11-2130535044922081485.md) -- Weather wallet newbie147 by price band
+- [raw/dylancookquant-2131116426891321363.md](../raw/dylancookquant-2131116426891321363.md) -- Temperature settlement sources on two venues
+- [raw/0xSurferX-2129593585817243716.md](../raw/0xSurferX-2129593585817243716.md) -- Weather fee cut
+- [raw/WildTraderB-2130564493252215112.md](../raw/WildTraderB-2130564493252215112.md) -- The weather result listed as a backtest
 
 ## Related
 
@@ -112,6 +137,10 @@ The author of the no-code weather guide also profiled a tennis-only wallet that 
 - [Tennis In-Play Two-Sided Trading](tennis-in-play-two-sided-trading.md) -- Same author, different edge: in-play price path instead of forecast data
 - [Order Caps Choose the Price Band](order-caps-choose-the-price-band.md) -- A $2 position maximum is also a price ceiling of $0.40 [Source: generated exploration 2026-12-04]
 - [Choosing a Niche by Learning Rate and Reachable Size](niche-selection-by-learning-rate.md) -- Weather compared with sports families by events per day and cheap-token share [Source: generated exploration 2026-12-04]
+- [Cross-Venue Gaps and Settlement Rules](cross-venue-gaps-and-settlement-rules.md) -- Which temperature reading each venue uses
+- [Testing a Strategy Without Fooling Yourself](testing-a-strategy-without-fooling-yourself.md) -- How the weather strategy was rejected
+- [Polymarket Making & Trading Strategies](polymarket-trading-strategies.md) -- Weather set beside the other categories
+- [Competitive Landscape & Market Evolution](competitive-landscape-market-evolution.md) -- The decay that may have closed the forecast gap
 
 ## Open Questions
 
@@ -121,3 +150,4 @@ The author of the no-code weather guide also profiled a tennis-only wallet that 
 - What is the latency between NOAA forecast updates and Polymarket price corrections, and how does this constrain the 2-minute scan interval?
 - How do the no-code Simmer Markets skills compare in performance to custom-coded bots with direct NOAA API integration?
 - Position sizing at $2 maximum per trade seems extremely conservative -- what is the optimal Kelly criterion sizing given the reported win rates?
+- Is the market really more accurate than public forecasts, city by city, and since when?

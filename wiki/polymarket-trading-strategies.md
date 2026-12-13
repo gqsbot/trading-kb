@@ -2,9 +2,9 @@
 title: "Polymarket Making & Trading Strategies"
 type: wiki
 tags: [polymarket, market-making, prediction-markets, trading-strategies, pnl-analysis, quantitative-trading]
-sources: [raw/runes_leo-2043319977244008509.md, raw/runes_leo-2040805394021589090.md, raw/gemchange_ltd-1981372754315161615.md, raw/qwerty_ytrevvq-2002825218453356843.md, raw/runes_leo-2026824251165258235.md, raw/Mikocrypto11-2127276086677700915.md]
-source_count: 6
-last_compiled: 2026-04-12
+sources: [raw/runes_leo-2043319977244008509.md, raw/runes_leo-2040805394021589090.md, raw/gemchange_ltd-1981372754315161615.md, raw/qwerty_ytrevvq-2002825218453356843.md, raw/runes_leo-2026824251165258235.md, raw/Mikocrypto11-2127276086677700915.md, raw/WildTraderB-2128757612770710011.md, raw/WildTraderB-2130564493252215112.md, raw/gaserdgg-2130949959415480371.md, raw/gaserdgg-2131346400856178778.md, raw/youngidiotfomo-2130033899128475686.md, raw/pingyujc-2131176003246731623.md, raw/0xSurferX-2129593585817243716.md, raw/Mikocrypto11-2129091265736458549.md, raw/jasperbellx-2125289953483698663.md]
+source_count: 15
+last_compiled: 2026-12-12
 ---
 
 # Polymarket Making & Trading Strategies
@@ -209,6 +209,37 @@ Qwerty (@qwerty_ytrevvq) argues that copying bots on Polymarket is a "fast way t
 
 This represents a third viable path alongside Leo's HF bilateral and directional maker strategies: using human trader signals as alpha, with automated execution and independent risk management. The advantage is lower infrastructure requirements than HF market-making and potentially higher win rates than pure directional strategies.
 
+## Update: What Late-2026 Tests Say About These Strategies
+
+| Strategy | Result | Source |
+|---|---|---|
+| Copy a top wallet's trades | −$4,936 in a 62-day simulation, even with zero delay | WildTraderB-2128757612770710011.md |
+| Buy at 99¢ when the result looks certain | 1.67% flipped against a 1% limit; −$123.47 over 62,970 trades | WildTraderB-2128757612770710011.md |
+| Follow Binance momentum in 5-minute markets | +1.80%, with an interval that includes zero; a stricter retest lost 3.86% | WildTraderB-2130564493252215112.md |
+| Rebalance NFL positions during the game | none of 21 rules beat holding | gaserdgg-2130949959415480371.md |
+| Sell 3–10¢ long shots | won more than 9 in 10, still lost | youngidiotfomo-2130033899128475686.md |
+| Rest orders before the game, with a model | +28.4% on 178 positions, on another exchange | pingyujc-2131176003246731623.md |
+
+The copy-trading result bears on the third path above. @WildTraderB copied trades mechanically, while @qwerty_ytrevvq argues for copying human traders with one's own entry and exit rules. The test does not settle that version.
+
+**Combos (parlays).** Polymarket quotes tickets of two or more outcomes on request. In 3,511 quotes the median price was 5.0% above fair value after the fee, and 1.1% before it. Two-leg tickets cost 4.2% over fair and three-leg tickets 6.5%. Buying every ticket returned −0.5%, with an interval from −11.3% to +10.5%. Tickets built from one game were not tested. [Source: gaserdgg-2131346400856178778.md]
+
+**Rebates after the fee change.** The open question below about the rebate schedule is answered in [Fees, Rebates and Who Keeps the Spread](fees-rebates-and-who-keeps-the-spread.md): no maker rebate under $200,000 of weighted volume in 30 days, then 3% to 15%. [Source: 0xSurferX-2129593585817243716.md]
+
+## More Open-Source Projects
+
+Listed by @Mikocrypto11, who warns that many free bots stopped working after Polymarket's API update. The author also advises never running someone else's code with your wallet key in it. None was reviewed here. [Source: Mikocrypto11-2129091265736458549.md]
+
+| Project | Described as |
+|---|---|
+| `caiovicentino/polymarket-mcp-server` | 45 tools that let an AI agent read markets and place orders |
+| `chainstacklabs/polymarket-alpha-bot` | finds opportunities and manages positions |
+| `JLowo/gengar_polymarket_bot` | a bot for ETH 5-minute markets, with Kelly sizing and loss limits |
+| `jaybit-exe/polymarket-bot-research` | paper tests of short-cycle bots, including the failures |
+| `Jon-Becker/prediction-market-analysis` | a large public data set for Polymarket and Kalshi |
+
+The maker bot `warproxxx/poly-maker` is covered in [Quoting Mechanics for a Polymarket Maker](quoting-mechanics-for-makers.md). [Source: jasperbellx-2125289953483698663.md]
+
 ## Sources
 
 - [raw/runes_leo-2043319977244008509.md](../raw/runes_leo-2043319977244008509.md) -- Two viable market-making paths, fill rate bottleneck, fee curve impact, HF vs directional maker analysis
@@ -217,6 +248,15 @@ This represents a third viable path alongside Leo's HF bilateral and directional
 - [raw/qwerty_ytrevvq-2002825218453356843.md](../raw/qwerty_ytrevvq-2002825218453356843.md) -- Copy-trading approach: follow real human traders with automated entry/exit logic, not blind bot copying
 - [raw/runes_leo-2026824251165258235.md](../raw/runes_leo-2026824251165258235.md) -- RN1 case study: $5.1M PnL from favorite-longshot bias exploitation, 91.4% maker, European football focus, structural pricing reasons the bias persists. Replies: Leo on two-sided quoting, the unverified Pinnacle link, and a reader's report that the gap had closed
 - [raw/Mikocrypto11-2127276086677700915.md](../raw/Mikocrypto11-2127276086677700915.md) -- Tennis wallet case study: two-sided in-play buying, taker fees against rebates, PnL by pair cost and by entry price (tables in the attached image). Replies dispute the rebate type
+- [raw/WildTraderB-2128757612770710011.md](../raw/WildTraderB-2128757612770710011.md) -- Copy-trading and 99¢ tests
+- [raw/WildTraderB-2130564493252215112.md](../raw/WildTraderB-2130564493252215112.md) -- Momentum strategy: final figures
+- [raw/gaserdgg-2130949959415480371.md](../raw/gaserdgg-2130949959415480371.md) -- In-game rebalancing on NFL markets
+- [raw/gaserdgg-2131346400856178778.md](../raw/gaserdgg-2131346400856178778.md) -- Price of Combos over fair value
+- [raw/youngidiotfomo-2130033899128475686.md](../raw/youngidiotfomo-2130033899128475686.md) -- Selling long shots
+- [raw/pingyujc-2131176003246731623.md](../raw/pingyujc-2131176003246731623.md) -- Resting against taking with one model
+- [raw/0xSurferX-2129593585817243716.md](../raw/0xSurferX-2129593585817243716.md) -- Rebate tiers of 20 November 2026
+- [raw/Mikocrypto11-2129091265736458549.md](../raw/Mikocrypto11-2129091265736458549.md) -- Five open-source projects
+- [raw/jasperbellx-2125289953483698663.md](../raw/jasperbellx-2125289953483698663.md) -- The poly-maker repository
 
 ## Related
 
@@ -230,6 +270,12 @@ This represents a third viable path alongside Leo's HF bilateral and directional
 - [Order Caps Choose the Price Band](order-caps-choose-the-price-band.md) -- Return by entry price across RN1, the tennis wallet, thin markets and Kalshi [Source: generated exploration 2026-12-04]
 - [Maker Edge Map from the Public Tape](maker-edge-map-from-the-public-tape.md) -- RN1 and all makers scored at settlement from the public tape [Source: generated exploration 2026-12-04]
 - [Choosing a Niche by Learning Rate and Reachable Size](niche-selection-by-learning-rate.md) -- Extends the category selection framework with learning rate and reachable size [Source: generated exploration 2026-12-04]
+- [Testing a Strategy Without Fooling Yourself](testing-a-strategy-without-fooling-yourself.md) -- How the strategies in the table above were tested
+- [Quoting Mechanics for a Polymarket Maker](quoting-mechanics-for-makers.md) -- Where to center, how wide, and when to pull
+- [Short-Cycle Crypto Markets](short-cycle-crypto-markets.md) -- The markets most bots target
+- [Weather Trading & Data-Driven Bots](weather-trading-bots.md) -- The category where a forecast was expected to give an edge
+- [Simulation & Probability Modeling for Prediction Markets](simulation-and-probability-modeling.md) -- Pricing tickets whose outcomes are related
+- [Financial Mathematics Applied to Prediction Markets](financial-mathematics-for-trading.md) -- The theory behind sizing and inventory
 
 ## Open Questions
 
@@ -239,3 +285,4 @@ This represents a third viable path alongside Leo's HF bilateral and directional
 - Box Office and Spotify markets have clean data but low liquidity -- is there a chicken-and-egg problem where quant strategies need liquidity that only arrives with more quant strategies?
 - How does Leo's weather maker strategy (transitioning from taker to maker) perform after the fee curve change?
 - Which of the 30,757 "invisible" markets (API total minus navigation visible) contain untapped opportunities, and why are they not surfaced in navigation?
+- Are same-game combos mispriced, given that makers must estimate how the outcomes are related?

@@ -2,9 +2,9 @@
 title: "Latency Arbitrage Bots on Polymarket"
 type: wiki
 tags: [arbitrage, bots, polymarket, latency, claude, risk-management, kelly-criterion]
-sources: [raw/0x_Discover-2039266206377488463.md, raw/Mikocrypto11-2127276086677700915.md]
-source_count: 2
-last_compiled: 2026-04-13
+sources: [raw/0x_Discover-2039266206377488463.md, raw/Mikocrypto11-2127276086677700915.md, raw/0xvacola-2131284225462566914.md, raw/0xSurferX-2129593585817243716.md, raw/WildTraderB-2128757612770710011.md, raw/WildTraderB-2130564493252215112.md, raw/RohOnChain-2115480282577117588.md, raw/imanelose-2129578932076712101.md]
+source_count: 8
+last_compiled: 2026-12-12
 ---
 
 # Latency Arbitrage Bots on Polymarket
@@ -108,10 +108,35 @@ The 0x8dxd-style configuration (from reverse-engineered analysis):
 
 **Cost:** The strategy requires continuous WebSocket connections to both Binance and Polymarket, plus API calls. Not free infrastructure.
 
+## What Has Changed Since (December 2026)
+
+The 0x8dxd record above ends in April 2026. Sources from October to December 2026 describe a different market.
+
+| Then | Now | Source |
+|---|---|---|
+| One closing price decides the market | 5- and 15-minute crypto markets settle on a 60-second average | 0xvacola-2131284225462566914.md |
+| Taker fees not discussed | Taker rate 0.05 on BTC 5- and 15-minute markets, after 0.07 until 20 November | 0xSurferX-2129593585817243716.md |
+| 2 to 3 seconds before the odds correct | Price moves 1.48¢ in the first second after a signal, more than the 1.02¢ edge | WildTraderB-2130564493252215112.md |
+| Takers race each other | Takers are held 150 ms on the new engine, with a plan to shorten it; makers can cancel in about 15 ms | 0xvacola-2131284225462566914.md |
+
+**Independent attempts failed at small size.** @WildTraderB rented servers in Amsterdam, Singapore and Tokyo and rebuilt the momentum-after-Binance strategy. It made +$228 in 8 days of simulated forward trading, with an interval that includes zero. A stricter retest lost $282.96 over 1,262 trades. [Source: WildTraderB-2128757612770710011.md; WildTraderB-2130564493252215112.md]
+
+**A high win rate is not an edge.** Buying at 99¢ breaks even only if fewer than 1% of outcomes flip. The wallet BoneOhio sees 0.64% on its own trades. A replay of its 62,970 trades from public data saw 1.67% and lost $123.47. [Source: WildTraderB-2128757612770710011.md; image 2128757612770710011_3.jpg] The 85–98% win rates quoted above need the same test: win rate against price paid.
+
+**The newer promotional version** of this strategy, a one-prompt bot for 5-minute markets, is compared with the measurements in [Short-Cycle Crypto Markets](short-cycle-crypto-markets.md). Several of its 55 replies make the same objections: the side that fills is the losing one, and the settlement average removes much of the lag trade. [Source: RohOnChain-2115480282577117588.md]
+
+A longer list of bot types, with the marks each leaves in its trade history, is in [Data Infrastructure & Production Trading Systems](data-infrastructure-production-systems.md). [Source: imanelose-2129578932076712101.md]
+
 ## Sources
 
 - [raw/0x_Discover-2039266206377488463.md](../raw/0x_Discover-2039266206377488463.md) — Complete guide to the 0x8dxd arbitrage bot: mechanism, 4 strategy types, timeline, Claude vs OpenClaw comparison, human vs bot data, build guide, and risk assessment
 - [raw/Mikocrypto11-2127276086677700915.md](../raw/Mikocrypto11-2127276086677700915.md) -- In-play tennis bot, compared by its author with BTC short-cycle two-sided arbitrage
+- [raw/0xvacola-2131284225462566914.md](../raw/0xvacola-2131284225462566914.md) -- New engine, taker hold, settlement average
+- [raw/0xSurferX-2129593585817243716.md](../raw/0xSurferX-2129593585817243716.md) -- Fee change
+- [raw/WildTraderB-2128757612770710011.md](../raw/WildTraderB-2128757612770710011.md) -- Failed replications and the 99¢ replay
+- [raw/WildTraderB-2130564493252215112.md](../raw/WildTraderB-2130564493252215112.md) -- Momentum strategy: final figures
+- [raw/RohOnChain-2115480282577117588.md](../raw/RohOnChain-2115480282577117588.md) -- Promotional playbook for 5-minute markets, with skeptical replies
+- [raw/imanelose-2129578932076712101.md](../raw/imanelose-2129578932076712101.md) -- Six bot types
 
 ## Related
 
@@ -122,6 +147,9 @@ The 0x8dxd-style configuration (from reverse-engineered analysis):
 - [In-Play Is Where Sports Flow and Maker Fills Are](in-play-sports-flow-and-maker-fills.md) -- A taker that leads the tape in live tennis markets [Source: generated exploration 2026-12-04]
 - [Order Caps Choose the Price Band](order-caps-choose-the-price-band.md) -- Side effect of small position caps: they select the price band [Source: generated exploration 2026-12-04]
 - [Choosing a Niche by Learning Rate and Reachable Size](niche-selection-by-learning-rate.md) -- Short-cycle crypto against other fast-resolving families [Source: generated exploration 2026-12-04]
+- [Short-Cycle Crypto Markets](short-cycle-crypto-markets.md) -- These markets as of December 2026: settlement, fees, cancel speed
+- [Cross-Venue Gaps and Settlement Rules](cross-venue-gaps-and-settlement-rules.md) -- Gaps caused by rules rather than speed
+- [Data Infrastructure & Production Trading Systems](data-infrastructure-production-systems.md) -- How to recognize each bot type from its trades
 
 ## Open Questions
 
@@ -129,3 +157,4 @@ The 0x8dxd-style configuration (from reverse-engineered analysis):
 - Can oracle arbitrage sustain returns after Chainlink migrates to more frequent update cycles?
 - How reproducible is the 0x8dxd result? The article notes it required "the right market conditions (high BTC volatility), right sizing, uninterrupted runtime, and no technical failures" — a combination unlikely to replicate exactly
 - Is the Claude vs OpenClaw gap structural (Claude generates better risk management code) or was it a one-off prompting difference?
+- Did 0x8dxd keep earning after the fees, the settlement average and the taker hold arrived?

@@ -4,10 +4,10 @@ type: wiki
 origin: generated
 date: 2026-12-04
 tags: [polymarket, sports, in-play, football, tennis, market-making, flow-timing, wallet-analysis, favorite-longshot-bias]
-sources: [outputs/explore-2026-12-04.md, raw/runes_leo-2026824251165258235.md, raw/Mikocrypto11-2127276086677700915.md]
-source_count: 3
+sources: [outputs/explore-2026-12-04.md, raw/runes_leo-2026824251165258235.md, raw/Mikocrypto11-2127276086677700915.md, raw/pingyujc-2131176003246731623.md, raw/gaserdgg-2130949959415480371.md]
+source_count: 5
 status: draft
-last_compiled: 2026-12-05
+last_compiled: 2026-12-12
 ---
 
 # In-Play Is Where Sports Flow and Maker Fills Are
@@ -94,11 +94,27 @@ A maker who wants in-play fills must therefore re-quote after the start; nothing
 - Kickoff is the scheduled time, and the in-play window is a fixed length.
 - Rule values were read on one day; the venue changes them without notice.
 
+## Added 2026-12-12: Two Outside Data Points
+
+**Makers on another venue earned before the game, not during it.** @pingyujc scored two months of public trade files from Novig, a US sports exchange. Pregame makers were positive in every major league shown: +7.9% on NFL main lines, +5.2% on NFL player props and +2.6% on MLB main lines. Live MLB makers lost 1.1%. [Source: pingyujc-2131176003246731623.md]
+
+Set beside this page:
+
+- The Novig figures are for all makers at the exchange. The in-play figures here are for one large wallet and for all makers in soccer and tennis on Polymarket.
+- Both agree that live making is close to zero on average. RN1 made +0.15% on its fills. [Source: outputs/explore-2026-12-04.md § 2.3]
+- They differ before the start. The 13 days of football measured here could not resolve pre-match returns, and the Novig figures come without intervals. The open question below, whether any pre-match edge exists, has a hint from another venue and no answer yet.
+
+**Trading the in-game price path did not pay in the NFL.** @gaserdgg tested 21 rebalancing rules on minute prices of 476 games, and none beat buying and holding after costs. One pattern appeared: after a jump of 8 points or more within 10 minutes, the price gave back about 1.1¢ over the next 10 (95% interval 0.5 to 1.7¢, 1,881 jumps). Entering as a taker costs about 2¢. A rule that fades smaller jumps, of 6 points, made 6.0% before costs and lost 28.6% after them. Limit orders did not help, because the ones that filled were those where the price kept moving against the order. [Source: gaserdgg-2130949959415480371.md]
+
+The author warns that the history may hold last trades rather than mid prices, which would create part of the give-back. [Source: gaserdgg-2130949959415480371.md]
+
 ## Sources
 
 - [outputs/explore-2026-12-04.md](../outputs/explore-2026-12-04.md) -- Exploration of 2026-12-04: flow timing (§ 2.1), wallet tear-downs (§ 2.2), RN1's realized margin (§ 2.3), venue rules (§ 2.5). Data and scripts in `outputs/explore-2026-12-04-data/`
 - [raw/runes_leo-2026824251165258235.md](../raw/runes_leo-2026824251165258235.md) -- RN1 study, as compiled in the strategies article
 - [raw/Mikocrypto11-2127276086677700915.md](../raw/Mikocrypto11-2127276086677700915.md) -- thestingsnake post, as compiled in the tennis article
+- [raw/pingyujc-2131176003246731623.md](../raw/pingyujc-2131176003246731623.md) -- Maker returns before and during games on Novig
+- [raw/gaserdgg-2130949959415480371.md](../raw/gaserdgg-2130949959415480371.md) -- 21 in-game rules and the jump give-back on 476 NFL games
 
 ## Related
 
@@ -109,6 +125,8 @@ A maker who wants in-play fills must therefore re-quote after the start; nothing
 - [Maker Edge Map from the Public Tape](maker-edge-map-from-the-public-tape.md) -- The method that scores in-play maker fills
 - [Order Caps Choose the Price Band](order-caps-choose-the-price-band.md) -- Why the price band matters as much as the timing
 - [Choosing a Niche by Learning Rate and Reachable Size](niche-selection-by-learning-rate.md) -- Which sports families resolve often enough to learn from
+- [Quoting Mechanics for a Polymarket Maker](quoting-mechanics-for-makers.md) -- Quoting before the game against quoting during it
+- [Testing a Strategy Without Fooling Yourself](testing-a-strategy-without-fooling-yourself.md) -- How the NFL rules were tested
 
 ## Open Questions
 
@@ -116,3 +134,4 @@ A maker who wants in-play fills must therefore re-quote after the start; nothing
 - How much of RN1's in-play maker profit comes in the minutes after a goal, when prices lag?
 - What do in-play books look like after the kickoff clear: how wide is the spread, and how long is the queue at the best price?
 - Is there any pre-match edge left once the in-play share of each wallet's fills is removed?
+- Does Polymarket show the Novig pattern, with makers paid before the game and not during it?

@@ -2,8 +2,9 @@
 title: "Autoresearch & AI Agent Optimization for Trading"
 type: wiki
 tags: [autoresearch, ai-agents, market-making, parallel-search, karpathy, paradigm, mimir, orchestration]
-sources: [raw/karpathy-2030371219518931079.md, raw/real_dr_pump-2042880400737931401.md, raw/ryanli-2042694073639932219.md, raw/zhimao_liu-2042704972022976527.md, raw/Chris_Worsey-2031821234795659717.md, raw/chrisworsey55-atlas-gic.md]
-last_compiled: 2026-04-13
+sources: [raw/karpathy-2030371219518931079.md, raw/real_dr_pump-2042880400737931401.md, raw/ryanli-2042694073639932219.md, raw/zhimao_liu-2042704972022976527.md, raw/Chris_Worsey-2031821234795659717.md, raw/chrisworsey55-atlas-gic.md, raw/PinacleTerminal-2130254912248263129.md, raw/WildTraderB-2130217005102006629.md, raw/WildTraderB-2130564493252215112.md, raw/Mikocrypto11-2129091265736458549.md]
+source_count: 10
+last_compiled: 2026-12-12
 ---
 
 # Autoresearch & AI Agent Optimization for Trading
@@ -184,6 +185,22 @@ Five feedback loops modeled: price→fundamentals, P&L→behavior, narrative→f
 
 ~$50-80 for full 18-month backtest, ~$30 for all five PRISM cohorts. Tech stack: Claude Sonnet, FMP/Finnhub/Polygon/FRED data feeds, Azure VM.
 
+## When the Search Itself Is the Risk
+
+An agent swarm tests far more ideas than a person does, and that makes one error worse: the best of many results is partly luck. A betting study measured it without any agents. It ranked 128 simple rules on half a season, and the ten best went from +26.64% to −5.55% on the other half. First-half and second-half profit were uncorrelated (−0.06). [Source: PinacleTerminal-2130254912248263129.md]
+
+The practices that worked in the hackathon have direct equivalents on real data:
+
+| Hackathon practice | Equivalent on market data | Source |
+|---|---|---|
+| Validate on fresh seeds | Freeze the rules, then use only data created afterwards | WildTraderB-2130217005102006629.md |
+| Rank by a stable score | Rank by closing line value, which carried over between halves (0.85) while profit did not | PinacleTerminal-2130254912248263129.md |
+| Log dead ends | Publish the rejected strategies with the rule that rejected them | WildTraderB-2130564493252215112.md |
+
+**Compiler analysis.** Fresh seeds are free in a simulator. Fresh market data arrives one day at a time, so on real markets the number of ideas should be limited by how much new data is available to test them, not by compute.
+
+A public project collects failed short-cycle bots in this spirit (`polymarket-bot-research`), and another gives agents 45 tools for reading Polymarket and placing orders (`polymarket-mcp-server`). Neither was reviewed here. [Source: Mikocrypto11-2129091265736458549.md]
+
 ## Sources
 
 - [raw/karpathy-2030371219518931079.md](../raw/karpathy-2030371219518931079.md) -- Autoresearch framework definition, single-GPU repo (~630 lines), autonomous loop concept
@@ -192,11 +209,16 @@ Five feedback loops modeled: price→fundamentals, P&L→behavior, narrative→f
 - [raw/zhimao_liu-2042704972022976527.md](../raw/zhimao_liu-2042704972022976527.md) -- Mimir K8s orchestration system, 2,400+ agent loops, 5% hit rate, eval design principles, four-layer infrastructure pattern
 - [raw/Chris_Worsey-2031821234795659717.md](../raw/Chris_Worsey-2031821234795659717.md) -- ATLAS overview tweet: 25 agents, Darwinian prompt evolution, +22% in 173 days, AVGO +128%
 - [raw/chrisworsey55-atlas-gic.md](../raw/chrisworsey55-atlas-gic.md) -- ATLAS GitHub README: 4-layer architecture, PRISM regime training, agent spawning, Soros reflexivity engine, MiroFish swarm integration, 18-month backtest results
+- [raw/PinacleTerminal-2130254912248263129.md](../raw/PinacleTerminal-2130254912248263129.md) -- 128 rules ranked on one half-season and checked on the next
+- [raw/WildTraderB-2130217005102006629.md](../raw/WildTraderB-2130217005102006629.md) -- Frozen rules and forward testing
+- [raw/WildTraderB-2130564493252215112.md](../raw/WildTraderB-2130564493252215112.md) -- The full list of rejected strategies
+- [raw/Mikocrypto11-2129091265736458549.md](../raw/Mikocrypto11-2129091265736458549.md) -- Two open-source projects for agents and bot research
 
 ## Related
 
 - [Polymarket Trading Strategies](polymarket-trading-strategies.md) -- Market making on live prediction markets vs. the simulated environment used in the Paradigm hackathon
 - [Maker Edge Map from the Public Tape](maker-edge-map-from-the-public-tape.md) -- A deterministic evaluator built from public trades, scored at settlement [Source: generated exploration 2026-12-04]
+- [Testing a Strategy Without Fooling Yourself](testing-a-strategy-without-fooling-yourself.md) -- The testing errors an automated search multiplies, with their measured size
 
 ## Open Questions
 
@@ -205,3 +227,4 @@ Five feedback loops modeled: price→fundamentals, P&L→behavior, narrative→f
 - Can the Mimir orchestration system scale beyond 1,000 parallel agents as claimed, and what are the practical bottlenecks (API rate limits, cluster cost, coordination overhead)?
 - How do you build a deterministic evaluator for live market strategies where the environment is non-stationary?
 - After the hackathon, someone reportedly "cracked" the challenge directly -- what exploit was found and what does it imply about eval design?
+- How many strategy variants can be tested against one month of real market data before the best result is mostly luck?
