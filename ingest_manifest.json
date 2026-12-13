@@ -430,5 +430,59 @@
     "links_found": [],
     "fetched_at": "2026-12-12T15:25:31.673Z",
     "replies_fetched": 1
+  },
+  "https://x.com/herman_m8/status/2131858427744027080": {
+    "status": "fetched",
+    "file": "raw/herman_m8-2131858427744027080.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://polymarket.com/profile/0xb595d09ce5bbc4d39e3b3d04e80c402d2c8d5922?via=henrikh"
+    ],
+    "fetched_at": "2026-12-13T15:25:57.897Z",
+    "replies_fetched": 0
+  },
+  "https://x.com/0xyanni/status/2132011540010463696": {
+    "status": "fetched",
+    "file": "raw/0xyanni-2132011540010463696.md",
+    "type": "x_article",
+    "source_method": "x_api_v2_article_plain_text",
+    "links_found": [
+      "https://x.com/i/article/2131944775641423873"
+    ],
+    "fetched_at": "2026-12-13T15:25:58.755Z",
+    "replies_fetched": 3
+  },
+  "https://x.com/PinacleTerminal/status/2131868035690475523": {
+    "status": "fetched",
+    "file": "raw/PinacleTerminal-2131868035690475523.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [],
+    "fetched_at": "2026-12-13T15:25:59.558Z",
+    "replies_fetched": 0
+  },
+  "https://x.com/dylancookquant/status/2131874254220136900": {
+    "status": "fetched",
+    "file": "raw/dylancookquant-2131874254220136900.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_text",
+    "links_found": [],
+    "fetched_at": "2026-12-13T15:26:00.337Z",
+    "replies_fetched": 0
+  },
+  "https://x.com/0xvacola/status/2131990268597489679": {
+    "status": "fetched",
+    "file": "raw/0xvacola-2131990268597489679.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "http://Polymarket.com",
+      "http://aviationweather.gov",
+      "http://resolve.arbterminal.net",
+      "https://twitter.com/0xvacola/status/2131812813819527402"
+    ],
+    "fetched_at": "2026-12-13T15:26:01.085Z",
+    "replies_fetched": 2
   }
 }
