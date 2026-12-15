@@ -98,3 +98,8 @@ Append-only log of all ingest, compile, and query operations.
 - **2026-12-14T15:25:26.450Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/notoddsguy/status/2132332253531279830 → raw/notoddsguy-2132332253531279830.md (0 replies)
 - **2026-12-14T15:25:27.176Z** — Ingested tweet via x_api_v2_text: https://x.com/ailabsitx/status/2132160038865182880 → raw/ailabsitx-2132160038865182880.md (5 replies)
 - **2026-12-14T15:25:27.177Z** — Batch ingest complete: 5 fetched, 0 skipped, 0 failed from 5 URLs
+- **2026-12-15T15:25:32.250Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/0xvacola/status/2132791282778898661 → raw/0xvacola-2132791282778898661.md (15 replies)
+- **2026-12-15T15:25:33.758Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/herman_m8/status/2132541132852576530 → raw/herman_m8-2132541132852576530.md (6 replies)
+- **2026-12-15T15:25:34.944Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/0xyanni/status/2132789140152541618 → raw/0xyanni-2132789140152541618.md (4 replies)
+- **2026-12-15T15:25:35.890Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/0xhorizen/status/2132801001207783885 → raw/0xhorizen-2132801001207783885.md (2 replies)
+- **2026-12-15T15:25:35.892Z** — Batch ingest complete: 4 fetched, 0 skipped, 0 failed from 4 URLs

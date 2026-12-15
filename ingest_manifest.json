@@ -536,5 +536,48 @@
     "links_found": [],
     "fetched_at": "2026-12-14T15:25:27.176Z",
     "replies_fetched": 5
+  },
+  "https://x.com/0xvacola/status/2132791282778898661": {
+    "status": "fetched",
+    "file": "raw/0xvacola-2132791282778898661.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://twitter.com/0xvacola/status/2132442883705688528"
+    ],
+    "fetched_at": "2026-12-15T15:25:32.250Z",
+    "replies_fetched": 15
+  },
+  "https://x.com/herman_m8/status/2132541132852576530": {
+    "status": "fetched",
+    "file": "raw/herman_m8-2132541132852576530.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://polymarket.com/@LonnieHawkinss?via=henrikh"
+    ],
+    "fetched_at": "2026-12-15T15:25:33.758Z",
+    "replies_fetched": 6
+  },
+  "https://x.com/0xyanni/status/2132789140152541618": {
+    "status": "fetched",
+    "file": "raw/0xyanni-2132789140152541618.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://polymarket.com/@ply-pm0?via=bnAzQhn",
+      "https://twitter.com/i/status/2132011540010463696"
+    ],
+    "fetched_at": "2026-12-15T15:25:34.944Z",
+    "replies_fetched": 4
+  },
+  "https://x.com/0xhorizen/status/2132801001207783885": {
+    "status": "fetched",
+    "file": "raw/0xhorizen-2132801001207783885.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [],
+    "fetched_at": "2026-12-15T15:25:35.890Z",
+    "replies_fetched": 2
   }
 }
