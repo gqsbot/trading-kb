@@ -4,7 +4,7 @@ type: wiki
 tags: [arbitrage, bots, polymarket, latency, claude, risk-management, kelly-criterion]
 sources: [raw/0x_Discover-2039266206377488463.md, raw/Mikocrypto11-2127276086677700915.md, raw/0xvacola-2131284225462566914.md, raw/0xSurferX-2129593585817243716.md, raw/WildTraderB-2128757612770710011.md, raw/WildTraderB-2130564493252215112.md, raw/RohOnChain-2115480282577117588.md, raw/imanelose-2129578932076712101.md]
 source_count: 8
-last_compiled: 2026-12-12
+last_compiled: 2026-12-13
 ---
 
 # Latency Arbitrage Bots on Polymarket
@@ -121,7 +121,7 @@ The 0x8dxd record above ends in April 2026. Sources from October to December 202
 
 **Independent attempts failed at small size.** @WildTraderB rented servers in Amsterdam, Singapore and Tokyo and rebuilt the momentum-after-Binance strategy. It made +$228 in 8 days of simulated forward trading, with an interval that includes zero. A stricter retest lost $282.96 over 1,262 trades. [Source: WildTraderB-2128757612770710011.md; WildTraderB-2130564493252215112.md]
 
-**A high win rate is not an edge.** Buying at 99¢ breaks even only if fewer than 1% of outcomes flip. The wallet BoneOhio sees 0.64% on its own trades. A replay of its 62,970 trades from public data saw 1.67% and lost $123.47. [Source: WildTraderB-2128757612770710011.md; image 2128757612770710011_3.jpg] The 85–98% win rates quoted above need the same test: win rate against price paid.
+**A high win rate is not an edge.** Buying at 99¢ pays only if fewer than 1% of outcomes flip. One wallet stayed under that line on its own trades, and a replay of them from public data did not. [Source: WildTraderB-2128757612770710011.md; image 2128757612770710011_3.jpg] The figures, with two more wallets, are in [Buying Nearly Decided Outcomes](buying-nearly-decided-outcomes.md). The 85–98% win rates quoted above need the same test: win rate against price paid.
 
 **The newer promotional version** of this strategy, a one-prompt bot for 5-minute markets, is compared with the measurements in [Short-Cycle Crypto Markets](short-cycle-crypto-markets.md). Several of its 55 replies make the same objections: the side that fills is the losing one, and the settlement average removes much of the lag trade. [Source: RohOnChain-2115480282577117588.md]
 
@@ -150,6 +150,7 @@ A longer list of bot types, with the marks each leaves in its trade history, is 
 - [Short-Cycle Crypto Markets](short-cycle-crypto-markets.md) -- These markets as of December 2026: settlement, fees, cancel speed
 - [Cross-Venue Gaps and Settlement Rules](cross-venue-gaps-and-settlement-rules.md) -- Gaps caused by rules rather than speed
 - [Data Infrastructure & Production Trading Systems](data-infrastructure-production-systems.md) -- How to recognize each bot type from its trades
+- [Buying Nearly Decided Outcomes](buying-nearly-decided-outcomes.md) -- Win rate against price paid, worked through for the 99¢ strategy
 
 ## Open Questions
 

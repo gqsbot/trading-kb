@@ -7,7 +7,7 @@ tags: [polymarket, market-making, backtesting, autoresearch, data-infrastructure
 sources: [outputs/explore-2026-12-04.md, raw/pingyujc-2131176003246731623.md, raw/WildTraderB-2128757612770710011.md, raw/0xvacola-2130795768868925524.md]
 source_count: 4
 status: draft
-last_compiled: 2026-12-12
+last_compiled: 2026-12-13
 ---
 
 # Maker Edge Map from the Public Tape
@@ -20,7 +20,7 @@ This page is **generated**. It was written from the exploration of 2026-12-04 an
 
 ## Why an Evaluator First
 
-- The autoresearch article's central lesson is that building a deterministic evaluator is harder engineering than the agent that uses it. [Source: autoresearch-and-ai-agents.md]
+- The autoresearch article quotes Zhimao Liu, writing about a web-coding evaluator, that building a deterministic evaluator is harder engineering than the agent itself. [Source: autoresearch-and-ai-agents.md]
 - The Paradigm challenge it describes scored `qty × (true_prob − price)`. At settlement the true probability is 0 or 1, so the score is payout minus price, which is the quantity computed here. [Source: autoresearch-and-ai-agents.md]
 - The tennis article's risk lesson is to score every started pair, not only the completed ones. [Source: tennis-in-play-two-sided-trading.md] The tape contains every print, so nothing is selected.
 

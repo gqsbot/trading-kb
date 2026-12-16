@@ -4,10 +4,10 @@ type: wiki
 origin: generated
 date: 2026-12-04
 tags: [polymarket, fees-and-rebates, market-making, liquidity-rewards, competition, sports, wallet-analysis]
-sources: [outputs/explore-2026-12-04.md, raw/runes_leo-2026824251165258235.md, raw/Mikocrypto11-2127276086677700915.md, raw/gemchange_ltd-2025313265551651240.md, raw/0xSurferX-2129593585817243716.md, raw/WildTraderB-2128757612770710011.md, raw/WildTraderB-2130564493252215112.md, raw/herman_m8-2130380787350466893.md, raw/RohOnChain-2115480282577117588.md, raw/0xvacola-2130795768868925524.md]
-source_count: 10
+sources: [outputs/explore-2026-12-04.md, raw/runes_leo-2026824251165258235.md, raw/Mikocrypto11-2127276086677700915.md, raw/gemchange_ltd-2025313265551651240.md, raw/0xSurferX-2129593585817243716.md, raw/WildTraderB-2128757612770710011.md, raw/WildTraderB-2130564493252215112.md, raw/herman_m8-2130380787350466893.md, raw/RohOnChain-2115480282577117588.md, raw/0xvacola-2130795768868925524.md, raw/PinacleTerminal-2131868035690475523.md, raw/dylancookquant-2131874254220136900.md, raw/herman_m8-2131858427744027080.md]
+source_count: 13
 status: draft
-last_compiled: 2026-12-12
+last_compiled: 2026-12-13
 ---
 
 # Fees, Rebates and Who Keeps the Spread
@@ -46,6 +46,23 @@ What a taker pays, by price, at the sports rate (D, from the formula):
 
 The fee per share peaks at 50¢. As a share of the money spent it is heaviest on cheap tokens.
 
+## What Kalshi Charges a Taker
+
+Two posts give the same formula for Kalshi's standard taker fee: `0.07 × contracts × p × (1 − p)`. [Source: PinacleTerminal-2131868035690475523.md; dylancookquant-2131874254220136900.md; image 2131874254220136900_0.jpg] @dylancookquant adds that each order's fee is rounded up to the next cent, and that some markets charge a different fee. [Source: dylancookquant-2131874254220136900.md; image 2131874254220136900_0.jpg] Neither post was checked against Kalshi's own fee schedule.
+
+**Compiler analysis.** Fee as a share of the money spent, computed from the two formulas. The Kalshi columns include the rounding.
+
+| Price | Kalshi, order of 100 | Kalshi, order of 1 | Polymarket sports, rate 0.05 |
+|---|---|---|---|
+| 5¢ | 6.8% | 20% | 4.75% |
+| 20¢ | 5.6% | 10% | 4.0% |
+| 50¢ | 3.5% | 4% | 2.5% |
+| 95¢ | 0.36% | 1.1% | 0.25% |
+
+Rounding adds less than 1¢ to an order. That hardly matters on 100 contracts, but it triples the fee on a single contract at 5¢.
+
+The posts differ by a cent on 100 contracts at 5¢. @PinacleTerminal gives $0.33, or 6.7%, and does not mention rounding. @dylancookquant gives 34¢, or 6.8%. [Source: PinacleTerminal-2131868035690475523.md; dylancookquant-2131874254220136900.md] The formula gives 33.25¢ before rounding.
+
 ## One Maker's Month, Decomposed
 
 RN1 bought only, and held every fill to settlement, from 2026-11-03 to 12-04. Its profit on fills is therefore payout minus price. [Source: outputs/explore-2026-12-04.md § 2.3]
@@ -60,6 +77,8 @@ Rebates were larger than the trading profit. By sport, soccer returned +1.18% an
 ## One Taker's Fees
 
 thestingsnake is a taker on 99.2% of its fills and has earned $1.00 of maker rebates in its lifetime (O, profile). The source post reports $312,513 of fees paid. Its profile's headline profit of $632,405 minus those fees is $319,892 (D), close to the leaderboard's $314,917 (O). A taker's result is its gross edge minus the fee, with nothing coming back. [Source: outputs/explore-2026-12-04.md § 2.2]
+
+Price matters as much as volume. Another sports wallet, which opened 87% of its positions at 95¢ or higher, reportedly paid $23,559 in fees, net of refunds, on $42.1M of volume. That is 0.056%. How much of that volume was taker trading is not stated. [Source: herman_m8-2131858427744027080.md; image 2131858427744027080_1.png] See [Buying Nearly Decided Outcomes](buying-nearly-decided-outcomes.md).
 
 ## What a Small Maker Receives
 
@@ -150,6 +169,9 @@ In a reply to another post, a reader describes a similar case on the taker side:
 - [raw/herman_m8-2130380787350466893.md](../raw/herman_m8-2130380787350466893.md) -- Accounts of almach and bosona
 - [raw/RohOnChain-2115480282577117588.md](../raw/RohOnChain-2115480282577117588.md) -- Reply on a bot paid by taker rebates
 - [raw/0xvacola-2130795768868925524.md](../raw/0xvacola-2130795768868925524.md) -- Taker rate on Polymarket US
+- [raw/PinacleTerminal-2131868035690475523.md](../raw/PinacleTerminal-2131868035690475523.md) -- Kalshi's taker fee by price. The post promotes the author's own betting tool
+- [raw/dylancookquant-2131874254220136900.md](../raw/dylancookquant-2131874254220136900.md) -- The same formula with rounding per order, and a chart for 1 and 100 contracts
+- [raw/herman_m8-2131858427744027080.md](../raw/herman_m8-2131858427744027080.md) -- Fees of a wallet that buys mostly above 95¢. The post's wallet link carries a referral code
 
 ## Related
 
@@ -164,6 +186,8 @@ In a reply to another post, a reader describes a similar case on the taker side:
 - [Quoting Mechanics for a Polymarket Maker](quoting-mechanics-for-makers.md) -- How a maker earns the spread part
 - [Cross-Venue Gaps and Settlement Rules](cross-venue-gaps-and-settlement-rules.md) -- Both venues' fees come out of a cross-venue gap
 - [Arbitrage Detection & Mathematical Foundations](arbitrage-detection-mathematical-foundations.md) -- Where the fee sets the smallest gap worth taking
+- [Buying Nearly Decided Outcomes](buying-nearly-decided-outcomes.md) -- Trades at 95¢ and above, where the fee is smallest
+- [Testing a Strategy Without Fooling Yourself](testing-a-strategy-without-fooling-yourself.md) -- A price test in which the fee may explain the result
 
 ## Open Questions
 
@@ -172,3 +196,4 @@ In a reply to another post, a reader describes a similar case on the taker side:
 - Which markets are reward-funded on a typical day, and do any of them accept a 20-share quote from a small account at a sensible price?
 - Does the fee wedge open a band where a maker's quote is better for a taker than crossing the spread, and can a small maker sit there?
 - What do the rebate-driven wallets earn under the new tiers? Their samples mostly end before 20 November.
+- What does Kalshi charge a resting order, and which of its markets depart from the standard taker fee?

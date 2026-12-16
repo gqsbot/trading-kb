@@ -4,10 +4,10 @@ type: wiki
 origin: generated
 date: 2026-12-04
 tags: [polymarket, trading-strategies, market-selection, sports, tennis, weather-trading, competition, quantitative-trading]
-sources: [outputs/explore-2026-12-04.md, raw/runes_leo-2040805394021589090.md, raw/gemchange_ltd-2025313265551651240.md, raw/WildTraderB-2128757612770710011.md, raw/WildTraderB-2130564493252215112.md, raw/pingyujc-2131176003246731623.md, raw/Mikocrypto11-2130965445398446268.md]
-source_count: 7
+sources: [outputs/explore-2026-12-04.md, raw/runes_leo-2040805394021589090.md, raw/gemchange_ltd-2025313265551651240.md, raw/WildTraderB-2128757612770710011.md, raw/WildTraderB-2130564493252215112.md, raw/pingyujc-2131176003246731623.md, raw/Mikocrypto11-2130965445398446268.md, raw/herman_m8-2131858427744027080.md]
+source_count: 8
 status: draft
-last_compiled: 2026-12-12
+last_compiled: 2026-12-13
 ---
 
 # Choosing a Niche by Learning Rate and Reachable Size
@@ -90,6 +90,8 @@ A summary of the census against the two criteria. It ranks nothing; the edge col
 
 **Thin side markets: the profit came from broken bots.** The wallet goofyseal8299 left bids at 1¢ to 3¢ on side markets that hardly anyone trades, such as single-map winners and total kills. Bots that thought the result was decided bought the other side at 97–99¢ and filled those bids. Seven such trades on 4 and 5 December, five in esports and two in tennis, turned $303 into $18,131. Five paid out. [Source: Mikocrypto11-2130965445398446268.md; image 2130965445398446268_1.jpg] **Compiler analysis:** that is about 27% of the $66.9K total profit the post reports. Seven trades are far too few to call a rate, and the income ends when the bots are fixed.
 
+A larger record shows how rare such mistakes can be. One sports bot lost on 167 of the 59,184 positions it bought at 99¢ or higher, or 0.28%. [Source: herman_m8-2131858427744027080.md; image 2131858427744027080_1.png] It is one wallet, and other bots may be less careful. See [Buying Nearly Decided Outcomes](buying-nearly-decided-outcomes.md).
+
 **Reading the concentration figure.** The "0.04% of addresses" above is 668 addresses in a December 2025 study. See the correction in [Competitive Landscape & Market Evolution](competitive-landscape-market-evolution.md). [Source: WildTraderB-2130564493252215112.md; image 2128757612770710011_0.jpg]
 
 ## Sources
@@ -102,6 +104,7 @@ A summary of the census against the two criteria. It ranks nothing; the edge col
 - [raw/WildTraderB-2130564493252215112.md](../raw/WildTraderB-2130564493252215112.md) -- Rebate shares; the 668-address correction
 - [raw/pingyujc-2131176003246731623.md](../raw/pingyujc-2131176003246731623.md) -- Resting orders in thin player-prop markets
 - [raw/Mikocrypto11-2130965445398446268.md](../raw/Mikocrypto11-2130965445398446268.md) -- Bids at 1¢ to 3¢ in thin esports and tennis side markets
+- [raw/herman_m8-2131858427744027080.md](../raw/herman_m8-2131858427744027080.md) -- How often one sports bot lost at 99¢ and up. The post's wallet link carries a referral code
 
 ## Related
 
@@ -117,6 +120,7 @@ A summary of the census against the two criteria. It ranks nothing; the edge col
 - [Short-Cycle Crypto Markets](short-cycle-crypto-markets.md) -- The family with the highest learning rate, and who trades it
 - [Testing a Strategy Without Fooling Yourself](testing-a-strategy-without-fooling-yourself.md) -- Turning a high event count into a fair test
 - [Quoting Mechanics for a Polymarket Maker](quoting-mechanics-for-makers.md) -- How a small maker would quote the chosen niche
+- [Buying Nearly Decided Outcomes](buying-nearly-decided-outcomes.md) -- The bots on the other side of the 1¢ to 3¢ bids
 
 ## Open Questions
 

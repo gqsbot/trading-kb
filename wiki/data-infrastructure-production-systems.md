@@ -2,9 +2,9 @@
 title: "Data Infrastructure & Production Trading Systems"
 type: wiki
 tags: [data-pipeline, websocket, production-architecture, optimization-engine, infrastructure]
-sources: [raw/RohOnChain-2017314080395296995.md, raw/gemchange_ltd-2027744530124951831.md, raw/Mikocrypto11-2127276086677700915.md, raw/runes_leo-2026824251165258235.md, raw/imanelose-2129578932076712101.md, raw/herman_m8-2130380787350466893.md, raw/0xvacola-2131284225462566914.md, raw/0xSurferX-2129593585817243716.md, raw/Mikocrypto11-2129091265736458549.md]
-source_count: 9
-last_compiled: 2026-12-12
+sources: [raw/RohOnChain-2017314080395296995.md, raw/gemchange_ltd-2027744530124951831.md, raw/Mikocrypto11-2127276086677700915.md, raw/runes_leo-2026824251165258235.md, raw/imanelose-2129578932076712101.md, raw/herman_m8-2130380787350466893.md, raw/0xvacola-2131284225462566914.md, raw/0xSurferX-2129593585817243716.md, raw/Mikocrypto11-2129091265736458549.md, raw/0xyanni-2132011540010463696.md]
+source_count: 10
+last_compiled: 2026-12-13
 ---
 
 # Data Infrastructure & Production Trading Systems
@@ -106,6 +106,8 @@ Two case studies in this knowledge base rebuild a wallet's strategy from public 
 
 Practical checks before trusting such an analysis: reconcile table totals with the profile total, and check whether the profile figure is before or after fees. Read the profile's own labels (markets traded is not trades), establish the maker/taker split per leg, and confirm whether win rates mean held-to-settlement or closed-in-profit. See [Tennis In-Play Two-Sided Trading](tennis-in-play-two-sided-trading.md).
 
+**Three questions that a win rate hides.** @0xyanni asks of any wallet where the profit came from by entry price, how large one loss can be against one normal win, and how long positions are held. On one bot with a 100% win rate, the split showed that 82% of the profit came from 17 trades at about 2¢. [Source: 0xyanni-2132011540010463696.md] That wallet is described in [Buying Nearly Decided Outcomes](buying-nearly-decided-outcomes.md). The author says the public data API needs no key, but refuses requests that do not name a client program. The author also says the audit cannot show why a trade won, or what open positions will do. [Source: 0xyanni-2132011540010463696.md]
+
 ## Position Sizing
 
 The arbitrage system uses a modified Kelly criterion accounting for execution risk:
@@ -167,6 +169,7 @@ A reader adds a test for 5-minute Bitcoin markets: plot buys by seconds since th
 - [raw/0xvacola-2131284225462566914.md](../raw/0xvacola-2131284225462566914.md) -- Matching and settlement times
 - [raw/0xSurferX-2129593585817243716.md](../raw/0xSurferX-2129593585817243716.md) -- Replies on websocket failures
 - [raw/Mikocrypto11-2129091265736458549.md](../raw/Mikocrypto11-2129091265736458549.md) -- Open data set
+- [raw/0xyanni-2132011540010463696.md](../raw/0xyanni-2132011540010463696.md) -- Three questions for auditing a wallet, and access to the public data API. The article carries a Polymarket referral link
 
 ## Related
 - [competitive-landscape-market-evolution.md](competitive-landscape-market-evolution.md) -- How institutional competition shapes what infrastructure is required to remain profitable
@@ -176,6 +179,7 @@ A reader adds a test for 5-minute Bitcoin markets: plot buys by seconds since th
 - [Quoting Mechanics for a Polymarket Maker](quoting-mechanics-for-makers.md) -- The quoting loop this infrastructure serves
 - [Short-Cycle Crypto Markets](short-cycle-crypto-markets.md) -- Feed timing measured for the new matching engine
 - [Latency Arbitrage Bots on Polymarket](latency-arbitrage-bots.md) -- The speed strategies this infrastructure serves
+- [Buying Nearly Decided Outcomes](buying-nearly-decided-outcomes.md) -- What the endgame sweeper earns and risks
 
 ## Open Questions
 - What is the optimal infrastructure cost budget for a production system targeting combinatorial arbitrage, given the 45% execution success rate?

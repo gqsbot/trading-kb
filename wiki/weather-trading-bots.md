@@ -2,9 +2,9 @@
 title: "Weather Trading & Data-Driven Bots"
 type: wiki
 tags: [weather-trading, polymarket, noaa, lstm, neural-networks, openclaw, simmer-markets, automation, monte-carlo-dropout]
-sources: [raw/Mikocrypto11-2030499843819368666.md, raw/noisyb0y1-2031661714987454664.md, raw/Mikocrypto11-2127276086677700915.md, raw/WildTraderB-2130217005102006629.md, raw/Mikocrypto11-2130535044922081485.md, raw/dylancookquant-2131116426891321363.md, raw/0xSurferX-2129593585817243716.md, raw/WildTraderB-2130564493252215112.md]
-source_count: 8
-last_compiled: 2026-12-12
+sources: [raw/Mikocrypto11-2030499843819368666.md, raw/noisyb0y1-2031661714987454664.md, raw/Mikocrypto11-2127276086677700915.md, raw/WildTraderB-2130217005102006629.md, raw/Mikocrypto11-2130535044922081485.md, raw/dylancookquant-2131116426891321363.md, raw/0xSurferX-2129593585817243716.md, raw/WildTraderB-2130564493252215112.md, raw/0xvacola-2131990268597489679.md]
+source_count: 9
+last_compiled: 2026-12-13
 ---
 
 # Weather Trading & Data-Driven Bots
@@ -94,7 +94,9 @@ The model supports multiple prediction horizons (1-day, 7-day, 30-day) but the d
 
 ## NOAA as the Core Data Edge
 
-The fundamental edge in weather trading is the asymmetry between NOAA's forecast quality and the market's pricing sophistication. NOAA's models are based on satellite data and supercomputer simulations, providing high-precision 24-48 hour forecasts that are freely available. Most Polymarket participants price weather contracts using intuition, consumer weather apps, or casual guesses, creating persistent mispricings that automated bots can systematically capture. Later tests dispute this; see the next section.
+According to one bot tutorial from March 2026, the edge in weather trading is a gap between forecast and price. NOAA's 24-48 hour forecasts are free and built on satellite data and supercomputer simulations. Prices, the author says, are often set by ordinary users from intuition, phone weather apps or guesses. The author gives no data on how participants set prices, and says the window will not stay open long. [Source: Mikocrypto11-2030499843819368666.md]
+
+One trader's later work, covering October and November 2026, disputes the edge. Its trading result is a backtest. See "Evidence Against the Forecast Edge" below. [Source: WildTraderB-2130217005102006629.md; WildTraderB-2130564493252215112.md; image 2130564493252215112_3.jpg]
 
 ## Contrast: A Single-Niche Bot Without a Data Edge
 
@@ -116,9 +118,13 @@ The post does not say how the 28% was measured or which cities were included. Th
 - It is the opposite of the usual advice that the expensive, "safe" side is the steady earner.
 - The post's link to the account carries a referral code.
 
-**The forecast must match the reading that settles the market.** Kalshi settles daily temperatures on The Weather Company's reading, and Polymarket US on the National Weather Service daily climate report. With ranges 2° wide, a 1° difference can change the winner. [Source: dylancookquant-2131116426891321363.md] See [Cross-Venue Gaps and Settlement Rules](cross-venue-gaps-and-settlement-rules.md).
-
 **Costs fell.** The taker rate on weather markets went from 0.05 to 0.01 on 20 November 2026. [Source: 0xSurferX-2129593585817243716.md] @WildTraderB's data covers October and November 2026, so most of it falls under the higher rate.
+
+## Which Reading Settles the Market
+
+A forecast must aim at the reading that settles the market. Kalshi settles daily temperatures on The Weather Company's reading, and Polymarket US on the National Weather Service daily climate report. With ranges 2° wide, a 1° difference can change the winner. [Source: dylancookquant-2131116426891321363.md] Polymarket's international site is reported to use routine airport reports, where the station, the type of report and the rounding can each move the result. [Source: 0xvacola-2131990268597489679.md]
+
+The source can also change. @0xvacola says Polymarket switched it twice within days for Shenzhen in late March, and that a trader lost $7,883 on a position that had looked safe. The author says most weather bots use a general forecast and assume the rules stay fixed. [Source: 0xvacola-2131990268597489679.md] The full account, with its limits, is in [Cross-Venue Gaps and Settlement Rules](cross-venue-gaps-and-settlement-rules.md).
 
 ## Sources
 
@@ -130,6 +136,7 @@ The post does not say how the 28% was measured or which cities were included. Th
 - [raw/dylancookquant-2131116426891321363.md](../raw/dylancookquant-2131116426891321363.md) -- Temperature settlement sources on two venues
 - [raw/0xSurferX-2129593585817243716.md](../raw/0xSurferX-2129593585817243716.md) -- Weather fee cut
 - [raw/WildTraderB-2130564493252215112.md](../raw/WildTraderB-2130564493252215112.md) -- The weather result listed as a backtest
+- [raw/0xvacola-2131990268597489679.md](../raw/0xvacola-2131990268597489679.md) -- Airport reports as the settlement source, and the Shenzhen source change. The post promotes the author's own rule-checking tool
 
 ## Related
 
@@ -137,7 +144,7 @@ The post does not say how the 28% was measured or which cities were included. Th
 - [Tennis In-Play Two-Sided Trading](tennis-in-play-two-sided-trading.md) -- Same author, different edge: in-play price path instead of forecast data
 - [Order Caps Choose the Price Band](order-caps-choose-the-price-band.md) -- A $2 position maximum is also a price ceiling of $0.40 [Source: generated exploration 2026-12-04]
 - [Choosing a Niche by Learning Rate and Reachable Size](niche-selection-by-learning-rate.md) -- Weather compared with sports families by events per day and cheap-token share [Source: generated exploration 2026-12-04]
-- [Cross-Venue Gaps and Settlement Rules](cross-venue-gaps-and-settlement-rules.md) -- Which temperature reading each venue uses
+- [Cross-Venue Gaps and Settlement Rules](cross-venue-gaps-and-settlement-rules.md) -- Which temperature reading each venue uses, and what happened when one changed
 - [Testing a Strategy Without Fooling Yourself](testing-a-strategy-without-fooling-yourself.md) -- How the weather strategy was rejected
 - [Polymarket Making & Trading Strategies](polymarket-trading-strategies.md) -- Weather set beside the other categories
 - [Competitive Landscape & Market Evolution](competitive-landscape-market-evolution.md) -- The decay that may have closed the forecast gap

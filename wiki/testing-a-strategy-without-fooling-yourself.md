@@ -13,9 +13,10 @@ sources:
   - raw/warrengg_-2131439629257642025.md
   - raw/0xSurferX-2129593585817243716.md
   - raw/pingyujc-2131176003246731623.md
-source_count: 10
+  - raw/PinacleTerminal-2131868035690475523.md
+source_count: 11
 status: draft
-last_compiled: 2026-12-12
+last_compiled: 2026-12-13
 ---
 
 # Testing a Strategy Without Fooling Yourself
@@ -110,6 +111,10 @@ Closing line value (CLV) compares the price taken with the fair closing price: o
 - **Part of the stability is structural.** Margins differ by league and odds, and those differences persist, as the author says. A correlation of 0.85 therefore does not mean that 85% of it is skill. [Source: PinacleTerminal-2130254912248263129.md]
 - **Incentive.** The author sells a tool that scores bets on CLV. The split-season test uses a public data set, so it can be repeated. [Source: PinacleTerminal-2130254912248263129.md]
 
+**Prediction markets scored below bookmakers in one test.** @PinacleTerminal reports a backtest in which 613 bets on Kalshi and Polymarket averaged −0.7% CLV, while every other type of book averaged above zero. The post names the taker fee as one thing to check, and promotes a tool that deducts it. It gives no dates, no error margin and no figures for the other books. It also does not say whether the −0.7% is before or after fees. [Source: PinacleTerminal-2131868035690475523.md]
+
+**Compiler analysis.** The missing detail matters, because the fee can be larger than the result. By the post's own formula a Kalshi taker pays 3.5% of the stake at 50¢. If the −0.7% is before fees, the bets were worse than it suggests. Fees by price are in [Fees, Rebates and Who Keeps the Spread](fees-rebates-and-who-keeps-the-spread.md).
+
 **Where the closing price comes from matters.** A bettor's audit of a thin exchange found that its closing price barely moved, so it was not a usable benchmark there, and advised checking against sharp sportsbook closes. [Source: pingyujc-2131176003246731623.md] @gaserdgg names the same missing check in both tests. [Source: gaserdgg-2130949959415480371.md; gaserdgg-2131346400856178778.md]
 
 ## Dependence Shrinks the Sample
@@ -141,6 +146,7 @@ Count independent events, not rows.
 - [raw/warrengg_-2131439629257642025.md](../raw/warrengg_-2131439629257642025.md) -- A small filtered backtest used to pick a live bet
 - [raw/0xSurferX-2129593585817243716.md](../raw/0xSurferX-2129593585817243716.md) -- A reply on fee schedules in replays
 - [raw/pingyujc-2131176003246731623.md](../raw/pingyujc-2131176003246731623.md) -- Why a thin exchange's own closing price is a weak benchmark
+- [raw/PinacleTerminal-2131868035690475523.md](../raw/PinacleTerminal-2131868035690475523.md) -- CLV of 613 bets on Kalshi and Polymarket. The post promotes the author's own betting tool
 
 ## Related
 
@@ -156,6 +162,8 @@ Count independent events, not rows.
 - [In-Play Is Where Sports Flow and Maker Fills Are](in-play-sports-flow-and-maker-fills.md) -- The NFL test beside measurements on football and tennis
 - [Order Caps Choose the Price Band](order-caps-choose-the-price-band.md) -- A claim by price band that needs these checks
 - [Weather Trading & Data-Driven Bots](weather-trading-bots.md) -- A forecast that was good and a strategy that still lost
+- [Fees, Rebates and Who Keeps the Spread](fees-rebates-and-who-keeps-the-spread.md) -- Taker fees by price on Polymarket and Kalshi
+- [Buying Nearly Decided Outcomes](buying-nearly-decided-outcomes.md) -- A 100% win rate over eight days, and why it proves little
 
 ## Open Questions
 

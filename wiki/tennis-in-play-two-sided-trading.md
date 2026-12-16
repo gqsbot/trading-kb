@@ -6,7 +6,7 @@ sources: [raw/Mikocrypto11-2127276086677700915.md, raw/runes_leo-202682425116525
 evidence_images: [raw/images/2127276086677700915_1.png, raw/images/2127276086677700915_0.jpg]
 source_count: 7
 status: draft
-last_compiled: 2026-12-12
+last_compiled: 2026-12-13
 ---
 
 # Tennis In-Play Two-Sided Trading (thestingsnake Case Study)
@@ -204,6 +204,7 @@ Recomputed from the image. None changes the overall picture, but they limit how 
 - [Short-Cycle Crypto Markets](short-cycle-crypto-markets.md) -- Two-sided buying in 5-minute crypto markets
 - [Testing a Strategy Without Fooling Yourself](testing-a-strategy-without-fooling-yourself.md) -- Why results must not be filtered by final pair cost
 - [Cross-Venue Gaps and Settlement Rules](cross-venue-gaps-and-settlement-rules.md) -- Reading the settlement rule before holding a position
+- [Buying Nearly Decided Outcomes](buying-nearly-decided-outcomes.md) -- A wallet that buys tennis matches when they look finished, and what a 50-50 settlement costs such a buyer
 
 ## Open Questions
 

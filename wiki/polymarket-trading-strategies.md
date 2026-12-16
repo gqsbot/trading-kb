@@ -2,9 +2,9 @@
 title: "Polymarket Making & Trading Strategies"
 type: wiki
 tags: [polymarket, market-making, prediction-markets, trading-strategies, pnl-analysis, quantitative-trading]
-sources: [raw/runes_leo-2043319977244008509.md, raw/runes_leo-2040805394021589090.md, raw/gemchange_ltd-1981372754315161615.md, raw/qwerty_ytrevvq-2002825218453356843.md, raw/runes_leo-2026824251165258235.md, raw/Mikocrypto11-2127276086677700915.md, raw/WildTraderB-2128757612770710011.md, raw/WildTraderB-2130564493252215112.md, raw/gaserdgg-2130949959415480371.md, raw/gaserdgg-2131346400856178778.md, raw/youngidiotfomo-2130033899128475686.md, raw/pingyujc-2131176003246731623.md, raw/0xSurferX-2129593585817243716.md, raw/Mikocrypto11-2129091265736458549.md, raw/jasperbellx-2125289953483698663.md]
-source_count: 15
-last_compiled: 2026-12-12
+sources: [raw/runes_leo-2043319977244008509.md, raw/runes_leo-2040805394021589090.md, raw/gemchange_ltd-1981372754315161615.md, raw/qwerty_ytrevvq-2002825218453356843.md, raw/runes_leo-2026824251165258235.md, raw/Mikocrypto11-2127276086677700915.md, raw/WildTraderB-2128757612770710011.md, raw/WildTraderB-2130564493252215112.md, raw/gaserdgg-2130949959415480371.md, raw/gaserdgg-2131346400856178778.md, raw/youngidiotfomo-2130033899128475686.md, raw/pingyujc-2131176003246731623.md, raw/0xSurferX-2129593585817243716.md, raw/Mikocrypto11-2129091265736458549.md, raw/jasperbellx-2125289953483698663.md, raw/herman_m8-2131858427744027080.md]
+source_count: 16
+last_compiled: 2026-12-13
 ---
 
 # Polymarket Making & Trading Strategies
@@ -214,13 +214,16 @@ This represents a third viable path alongside Leo's HF bilateral and directional
 | Strategy | Result | Source |
 |---|---|---|
 | Copy a top wallet's trades | −$4,936 in a 62-day simulation, even with zero delay | WildTraderB-2128757612770710011.md |
-| Buy at 99¢ when the result looks certain | 1.67% flipped against a 1% limit; −$123.47 over 62,970 trades | WildTraderB-2128757612770710011.md |
-| Follow Binance momentum in 5-minute markets | +1.80%, with an interval that includes zero; a stricter retest lost 3.86% | WildTraderB-2130564493252215112.md |
-| Rebalance NFL positions during the game | none of 21 rules beat holding | gaserdgg-2130949959415480371.md |
+| Buy at 99¢ when the result looks certain | 1.67% flipped against a 1% limit; −$123.47 in a replay of 62,970 trades | WildTraderB-2128757612770710011.md |
+| The same idea in sports, one wallet's own record | 0.28% of positions at 99¢ and up lost; +$437,557 after fees over ten months, all prices together | herman_m8-2131858427744027080.md; image 2131858427744027080_1.png |
+| Follow Binance momentum in 5-minute markets | +1.80% in eight days of paper trading, with an interval that includes zero; within one second of the signal the price moved 1.48¢, more than the 1.02¢ paper edge; a stricter retest lost 3.86% | WildTraderB-2130564493252215112.md; image 2130564493252215112_2.jpg; image 2130564493252215112_3.jpg |
+| Rebalance NFL positions during the game | none of 21 rules beat holding after costs, in a backtest of 476 games | gaserdgg-2130949959415480371.md |
 | Sell 3–10¢ long shots | won more than 9 in 10, still lost | youngidiotfomo-2130033899128475686.md |
-| Rest orders before the game, with a model | +28.4% on 178 positions, on another exchange | pingyujc-2131176003246731623.md |
+| Rest orders before the game, with a model | +28.4% (95% interval about ±15 points) on 178 of the author's own real-money positions over about two months, on another exchange (Novig) | pingyujc-2131176003246731623.md |
 
 The copy-trading result bears on the third path above. @WildTraderB copied trades mechanically, while @qwerty_ytrevvq argues for copying human traders with one's own entry and exit rules. The test does not settle that version.
+
+**Compiler analysis.** The two 99¢ rows do not measure the same thing. One is a replay on public data. The other is the reported real-money record of somebody else's wallet, and a wallet that makes a good story has usually won. They are compared in [Buying Nearly Decided Outcomes](buying-nearly-decided-outcomes.md).
 
 **Combos (parlays).** Polymarket quotes tickets of two or more outcomes on request. In 3,511 quotes the median price was 5.0% above fair value after the fee, and 1.1% before it. Two-leg tickets cost 4.2% over fair and three-leg tickets 6.5%. Buying every ticket returned −0.5%, with an interval from −11.3% to +10.5%. Tickets built from one game were not tested. [Source: gaserdgg-2131346400856178778.md]
 
@@ -257,6 +260,7 @@ The maker bot `warproxxx/poly-maker` is covered in [Quoting Mechanics for a Poly
 - [raw/0xSurferX-2129593585817243716.md](../raw/0xSurferX-2129593585817243716.md) -- Rebate tiers of 20 November 2026
 - [raw/Mikocrypto11-2129091265736458549.md](../raw/Mikocrypto11-2129091265736458549.md) -- Five open-source projects
 - [raw/jasperbellx-2125289953483698663.md](../raw/jasperbellx-2125289953483698663.md) -- The poly-maker repository
+- [raw/herman_m8-2131858427744027080.md](../raw/herman_m8-2131858427744027080.md) -- Record of a sports wallet that buys mostly at 95¢ and above. The post's wallet link carries a referral code
 
 ## Related
 
@@ -276,6 +280,7 @@ The maker bot `warproxxx/poly-maker` is covered in [Quoting Mechanics for a Poly
 - [Weather Trading & Data-Driven Bots](weather-trading-bots.md) -- The category where a forecast was expected to give an edge
 - [Simulation & Probability Modeling for Prediction Markets](simulation-and-probability-modeling.md) -- Pricing tickets whose outcomes are related
 - [Financial Mathematics Applied to Prediction Markets](financial-mathematics-for-trading.md) -- The theory behind sizing and inventory
+- [Buying Nearly Decided Outcomes](buying-nearly-decided-outcomes.md) -- The 99¢ strategy in detail, with the evidence on both sides
 
 ## Open Questions
 

@@ -103,3 +103,4 @@ Append-only log of all ingest, compile, and query operations.
 - **2026-12-15T15:25:34.944Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/0xyanni/status/2132789140152541618 → raw/0xyanni-2132789140152541618.md (4 replies)
 - **2026-12-15T15:25:35.890Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/0xhorizen/status/2132801001207783885 → raw/0xhorizen-2132801001207783885.md (2 replies)
 - **2026-12-15T15:25:35.892Z** — Batch ingest complete: 4 fetched, 0 skipped, 0 failed from 4 URLs
+- **2026-12-16T04:54:39.097Z** — Weekly compile: 5 sources. 1 new articles, 14 updated. 87 health issues (0 errors).
