@@ -579,5 +579,58 @@
     "links_found": [],
     "fetched_at": "2026-12-15T15:25:35.890Z",
     "replies_fetched": 2
+  },
+  "https://x.com/0xvacola/status/2132905119939264668": {
+    "status": "fetched",
+    "file": "raw/0xvacola-2132905119939264668.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://twitter.com/0xvacola/status/2132791282778898661"
+    ],
+    "fetched_at": "2026-12-16T15:25:43.538Z",
+    "replies_fetched": 37
+  },
+  "https://x.com/0xvacola/status/2133102595803611481": {
+    "status": "fetched",
+    "file": "raw/0xvacola-2133102595803611481.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://twitter.com/polytutor/status/2133020666450296896"
+    ],
+    "fetched_at": "2026-12-16T15:25:44.311Z",
+    "replies_fetched": 5
+  },
+  "https://x.com/danielsapkota/status/2132886581056835614": {
+    "status": "fetched",
+    "file": "raw/danielsapkota-2132886581056835614.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://twitter.com/poteto/status/2126754224843473374"
+    ],
+    "fetched_at": "2026-12-16T15:25:45.263Z",
+    "replies_fetched": 10
+  },
+  "https://x.com/herman_m8/status/2132942830003712487": {
+    "status": "fetched",
+    "file": "raw/herman_m8-2132942830003712487.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://polymarket.com/@bipbipbop?via=henrikh"
+    ],
+    "fetched_at": "2026-12-16T15:25:46.472Z",
+    "replies_fetched": 5
+  },
+  "https://x.com/JRabik/status/2133202902126641541": {
+    "status": "fetched",
+    "file": "raw/JRabik-2133202902126641541.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [],
+    "fetched_at": "2026-12-16T15:25:47.316Z",
+    "replies_fetched": 0
   }
 }

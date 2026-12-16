@@ -104,3 +104,10 @@ Append-only log of all ingest, compile, and query operations.
 - **2026-12-15T15:25:35.890Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/0xhorizen/status/2132801001207783885 → raw/0xhorizen-2132801001207783885.md (2 replies)
 - **2026-12-15T15:25:35.892Z** — Batch ingest complete: 4 fetched, 0 skipped, 0 failed from 4 URLs
 - **2026-12-16T04:54:39.097Z** — Weekly compile: 5 sources. 1 new articles, 14 updated. 87 health issues (0 errors).
+
+- **2026-12-16T15:25:43.539Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/0xvacola/status/2132905119939264668 → raw/0xvacola-2132905119939264668.md (37 replies)
+- **2026-12-16T15:25:44.311Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/0xvacola/status/2133102595803611481 → raw/0xvacola-2133102595803611481.md (5 replies)
+- **2026-12-16T15:25:45.263Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/danielsapkota/status/2132886581056835614 → raw/danielsapkota-2132886581056835614.md (10 replies)
+- **2026-12-16T15:25:46.472Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/herman_m8/status/2132942830003712487 → raw/herman_m8-2132942830003712487.md (5 replies)
+- **2026-12-16T15:25:47.317Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/JRabik/status/2133202902126641541 → raw/JRabik-2133202902126641541.md (0 replies)
+- **2026-12-16T15:25:47.323Z** — Batch ingest complete: 5 fetched, 0 skipped, 0 failed from 5 URLs
