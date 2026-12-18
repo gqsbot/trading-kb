@@ -632,5 +632,111 @@
     "links_found": [],
     "fetched_at": "2026-12-16T15:25:47.316Z",
     "replies_fetched": 0
+  },
+  "https://x.com/ailabsitx/status/2133421282549236192": {
+    "status": "fetched",
+    "file": "raw/ailabsitx-2133421282549236192.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_text",
+    "links_found": [],
+    "fetched_at": "2026-12-18T15:25:40.063Z",
+    "replies_fetched": 4
+  },
+  "https://x.com/lo_tech/status/2133215088815353990": {
+    "status": "fetched",
+    "file": "raw/lo_tech-2133215088815353990.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://lo.tech/news/polymarket-nex-engine-bitcoin-spreads"
+    ],
+    "fetched_at": "2026-12-18T15:25:41.089Z",
+    "replies_fetched": 14
+  },
+  "https://x.com/DGLL7777/status/2133466336089235866": {
+    "status": "fetched",
+    "file": "raw/DGLL7777-2133466336089235866.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "http://Predict.fun",
+      "https://Predict.fun"
+    ],
+    "fetched_at": "2026-12-18T15:25:41.832Z",
+    "replies_fetched": 18
+  },
+  "https://x.com/herman_m8/status/2133302499855479061": {
+    "status": "fetched",
+    "file": "raw/herman_m8-2133302499855479061.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://polymarket.com/@Quarrelsome-Branch?via=henrikh"
+    ],
+    "fetched_at": "2026-12-18T15:25:43.000Z",
+    "replies_fetched": 0
+  },
+  "https://x.com/SDLeoG/status/2132881054264402046": {
+    "status": "fetched",
+    "file": "raw/SDLeoG-2132881054264402046.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [],
+    "fetched_at": "2026-12-18T15:25:44.550Z",
+    "replies_fetched": 3
+  },
+  "https://x.com/0xvacola/status/2133940757941665846": {
+    "status": "fetched",
+    "file": "raw/0xvacola-2133940757941665846.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "http://arbterminal.net"
+    ],
+    "fetched_at": "2026-12-18T15:25:45.948Z",
+    "replies_fetched": 3
+  },
+  "https://x.com/DGLL7777/status/2133702099217391904": {
+    "status": "fetched",
+    "file": "raw/DGLL7777-2133702099217391904.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "http://Predict.fun",
+      "https://Predict.fun"
+    ],
+    "fetched_at": "2026-12-18T15:25:46.669Z",
+    "replies_fetched": 3
+  },
+  "https://x.com/Oliver_Asyou/status/2133781282945732940": {
+    "status": "fetched",
+    "file": "raw/Oliver_Asyou-2133781282945732940.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://twitter.com/i/status/2133773507653980341"
+    ],
+    "fetched_at": "2026-12-18T15:25:47.625Z",
+    "replies_fetched": 14
+  },
+  "https://x.com/fahadacheemaa/status/2133481131869646989": {
+    "status": "fetched",
+    "file": "raw/fahadacheemaa-2133481131869646989.md",
+    "type": "x_article",
+    "source_method": "x_api_v2_article_plain_text",
+    "links_found": [
+      "https://x.com/i/article/2133480715043971072"
+    ],
+    "fetched_at": "2026-12-18T15:25:48.356Z",
+    "replies_fetched": 1
+  },
+  "https://x.com/SDLeoG/status/2133607448036438396": {
+    "status": "fetched",
+    "file": "raw/SDLeoG-2133607448036438396.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [],
+    "fetched_at": "2026-12-18T15:25:49.205Z",
+    "replies_fetched": 1
   }
 }
