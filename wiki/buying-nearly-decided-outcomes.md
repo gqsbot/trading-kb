@@ -3,9 +3,9 @@ title: "Buying Nearly Decided Outcomes"
 type: wiki
 tags: [polymarket, sports, in-play, bots, wallet-analysis, risk-management, settlement]
 status: draft
-sources: [raw/herman_m8-2131858427744027080.md, raw/WildTraderB-2128757612770710011.md, raw/0xyanni-2132011540010463696.md, raw/Mikocrypto11-2130965445398446268.md, raw/0xvacola-2131990268597489679.md]
-source_count: 5
-last_compiled: 2026-12-13
+sources: [raw/herman_m8-2131858427744027080.md, raw/WildTraderB-2128757612770710011.md, raw/0xyanni-2132011540010463696.md, raw/Mikocrypto11-2130965445398446268.md, raw/0xvacola-2131990268597489679.md, raw/JRabik-2133202902126641541.md, raw/fahadacheemaa-2133481131869646989.md, raw/herman_m8-2132942830003712487.md, raw/herman_m8-2132225127739765163.md, raw/herman_m8-2133302499855479061.md]
+source_count: 10
+last_compiled: 2026-12-19
 ---
 
 # Buying Nearly Decided Outcomes
@@ -97,6 +97,23 @@ On the expensive side one loss would cost about 31 wins. The author's point is t
 
 **Compiler analysis.** With $44 gained against $1,400 at risk, the break-even loss rate is about 3%. After 104 wins and no losses, the true loss rate could still be as high as about 2.9% (the "rule of three", 3 ÷ 104), and that assumes the trades were independent. Several may come from the same match. Eight days therefore do not show that the expensive side pays. The rounded figures also do not quite fit: $1,400 moving from 95¢ to 99¢ would gain about $59 before fees, not $44.
 
+A perfect record can also be staged. @JRabik traced another "100% win rate" sports bot to four wallets whose winnings appear to come from two wallets that lost every bet. The author suspects one owner but cannot prove it. That case is in [Data Infrastructure & Production Trading Systems](data-infrastructure-production-systems.md). [Source: JRabik-2133202902126641541.md]
+
+## High Prices Before the Result Is Known
+
+A contract can also cost 90¢ or more while the result is still open. The arithmetic is the same, and the records are mixed. The first three rows are real trades by other people's wallets. The bipbipbop and Quarrelsome-Branch results are before fees. The note on completion does not say, but that wallet's fees came to only $0.17 after refunds. The last row is paper trading. [Source: herman_m8-2132942830003712487.md; image 2132942830003712487_0.png; herman_m8-2132225127739765163.md; image 2132225127739765163_2.png; herman_m8-2133302499855479061.md; image 2133302499855479061_2.png; fahadacheemaa-2133481131869646989.md]
+
+| Who and where | Bought at | Positions | Result |
+|---|---|---|---|
+| Wallet bipbipbop, mostly Musk post counts | 95¢ and up | 3,431 | −$139.5K on $7.66M |
+| Wallet completion, crypto price levels | 90¢ and up | 385 | +$60,005 on $1.24M |
+| Wallet Quarrelsome-Branch, spoken words | 90¢ and up | 120 | +$0.7K on $49.7K |
+| @fahadacheemaa's Kalshi bot, crypto price levels | about 88¢ on average | 703 | −$33.24 on paper, with 87.9% won |
+
+[Source: herman_m8-2132942830003712487.md; image 2132942830003712487_0.png; herman_m8-2132225127739765163.md; image 2132225127739765163_2.png; herman_m8-2133302499855479061.md; image 2133302499855479061_2.png; fahadacheemaa-2133481131869646989.md]
+
+**Compiler analysis.** The 88¢ is the bot's stated break-even win rate, which includes the fee if the author counted it. bipbipbop holds its expensive positions as part of quoting many brackets at once, so its loss is not a test of buying favorites. The details are in [Crypto Strike Markets](crypto-strike-markets.md) and [Counting Markets: Posts and Spoken Words](counting-markets-posts-and-words.md). [Source: fahadacheemaa-2133481131869646989.md; herman_m8-2132942830003712487.md; image 2132942830003712487_0.png]
+
 ## What Makes a Decided Outcome Lose
 
 - **The game turns.** @herman_m8's note names the rare comeback and the late goal. [Source: image 2131858427744027080_1.png]
@@ -113,6 +130,11 @@ On the expensive side one loss would cost about 31 wins. The author's point is t
 - [raw/WildTraderB-2128757612770710011.md](../raw/WildTraderB-2128757612770710011.md) -- BoneOhio's loss rate and the losing replay
 - [raw/Mikocrypto11-2130965445398446268.md](../raw/Mikocrypto11-2130965445398446268.md) -- Seven fills against bots buying at 97–99¢: three where the bot was wrong, two where it was right, and two that settled 50-50. The author's reply links to the wallet with a referral code
 - [raw/0xvacola-2131990268597489679.md](../raw/0xvacola-2131990268597489679.md) -- A 99.8¢ position lost to a change of settlement source. The post promotes the author's own rule-checking tool
+- [raw/JRabik-2133202902126641541.md](../raw/JRabik-2133202902126641541.md) -- A perfect record that may have been staged between linked wallets
+- [raw/herman_m8-2132942830003712487.md](../raw/herman_m8-2132942830003712487.md) -- Loss at 95¢ and up in post-count markets. The post's wallet link carries a referral code
+- [raw/herman_m8-2132225127739765163.md](../raw/herman_m8-2132225127739765163.md) -- Profit at 90¢ and up in crypto strike markets. The post's wallet link carries a referral code
+- [raw/herman_m8-2133302499855479061.md](../raw/herman_m8-2133302499855479061.md) -- Result at 90¢ and up in word markets. The post's wallet link carries a referral code
+- [raw/fahadacheemaa-2133481131869646989.md](../raw/fahadacheemaa-2133481131869646989.md) -- A bot that won 87.9% of its paper trades and lost money
 
 ## Related
 
@@ -125,6 +147,8 @@ On the expensive side one loss would cost about 31 wins. The author's point is t
 - [Fees, Rebates and Who Keeps the Spread](fees-rebates-and-who-keeps-the-spread.md) -- The fee formula behind the arithmetic table
 - [Order Caps Choose the Price Band](order-caps-choose-the-price-band.md) -- Returns by entry price in other data sets
 - [Testing a Strategy Without Fooling Yourself](testing-a-strategy-without-fooling-yourself.md) -- Why a short winning record proves little
+- [Crypto Strike Markets: Above, Touch and Range Contracts](crypto-strike-markets.md) -- Buying the likely side while the result is still open
+- [Counting Markets: Posts and Spoken Words](counting-markets-posts-and-words.md) -- A wallet that lost on its 95¢ positions and won on its cheap ones
 
 ## Open Questions
 

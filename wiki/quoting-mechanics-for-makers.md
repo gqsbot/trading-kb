@@ -9,9 +9,13 @@ sources:
   - raw/pingyujc-2131176003246731623.md
   - raw/WildTraderB-2128757612770710011.md
   - raw/herman_m8-2130380787350466893.md
-source_count: 6
+  - raw/0xvacola-2132402249582219712.md
+  - raw/0xvacola-2132905119939264668.md
+  - raw/DGLL7777-2133702099217391904.md
+  - raw/danielsapkota-2132886581056835614.md
+source_count: 10
 status: draft
-last_compiled: 2026-12-12
+last_compiled: 2026-12-19
 ---
 
 # Quoting Mechanics for a Polymarket Maker
@@ -81,6 +85,12 @@ Each market is in one of five states, checked in this order [Source: image 21252
 
 **Cancel speed.** In a replay of 376 short crypto markets, clean fills made 13.47¢ a share, and fills that arrived while a 400 ms cancel was travelling lost 7.16¢. Watching the top three levels of the Polymarket book gave warning earlier than watching the spot price alone. Cautions on this result are in [Short-Cycle Crypto Markets](short-cycle-crypto-markets.md). [Source: 0xvacola-2130795768868925524.md]
 
+The 400 ms was the old engine's speed. On the engine Polymarket has used since 14 December 2026, two traders report cancels of about 5 and 33 ms, depending on the connection. [Source: 0xvacola-2132402249582219712.md, replies by the author and @JakoftheShadows] Other makers are fast too: on its first day, about half the depth near the best price in BTC 5-minute markets was gone 100 ms after a jump in Bitcoin, nearly all of it cancelled rather than filled. [Source: 0xvacola-2132905119939264668.md] The measurements are in the section on the new engine in [Short-Cycle Crypto Markets](short-cycle-crypto-markets.md).
+
+**The cancel rule must fit the entry rule.** @DGLL7777's bot placed an order when its edge was at least 1.8% and cancelled it when the edge was below 2.0%, so many good orders were cancelled at once. The case is in [Short-Cycle Crypto Markets](short-cycle-crypto-markets.md). [Source: DGLL7777-2133702099217391904.md]
+
+**Measure what each fill costs.** A maker can compare the price of a fill with the market price a minute later. @danielsapkota used that measure to improve a bot in post-count markets, and reports that the loss per $100 filled fell from $2.75 to $0.70 in two weeks of August 2026. The chart in the post shows a smaller drop. Both are in [Counting Markets: Posts and Spoken Words](counting-markets-posts-and-words.md). [Source: danielsapkota-2132886581056835614.md; image 2132886581056835614_1.jpg]
+
 **Before the event or during it.** @pingyujc scored two months of public trade files from Novig, a US sports exchange, covering over $500M of maker volume. [Source: pingyujc-2131176003246731623.md]
 
 | Maker return after settlement | Return | Volume |
@@ -123,9 +133,13 @@ One wallet, read from public data on 9 December 2026, had made $531,437 on $107.
 - [raw/0xyanni-2130629574853829062.md](../raw/0xyanni-2130629574853829062.md) -- Formula, worked example, binary adjustments and one wallet's scale. Five cards with code. The post's Polymarket links carry a referral code
 - [raw/jasperbellx-2125289953483698663.md](../raw/jasperbellx-2125289953483698663.md) -- poly-maker: income sources, design and limits. Two screenshots of the repository
 - [raw/0xvacola-2130795768868925524.md](../raw/0xvacola-2130795768868925524.md) -- Fills by cancel speed
+- [raw/0xvacola-2132402249582219712.md](../raw/0xvacola-2132402249582219712.md) -- Cancel times on the new engine, in the replies
+- [raw/0xvacola-2132905119939264668.md](../raw/0xvacola-2132905119939264668.md) -- How fast quotes are pulled after a Bitcoin jump
 - [raw/pingyujc-2131176003246731623.md](../raw/pingyujc-2131176003246731623.md) -- Making against taking on Novig, own account and exchange-wide
 - [raw/WildTraderB-2128757612770710011.md](../raw/WildTraderB-2128757612770710011.md) -- Win rate of filled against unfilled orders
 - [raw/herman_m8-2130380787350466893.md](../raw/herman_m8-2130380787350466893.md) -- Profile volume against dollars traded for one wallet
+- [raw/DGLL7777-2133702099217391904.md](../raw/DGLL7777-2133702099217391904.md) -- A cancel rule that conflicted with the entry rule
+- [raw/danielsapkota-2132886581056835614.md](../raw/danielsapkota-2132886581056835614.md) -- Cost per fill after 60 seconds. The post promotes the author's trading platform
 
 ## Related
 
@@ -140,6 +154,7 @@ One wallet, read from public data on 9 December 2026, had made $531,437 on $107.
 - [Testing a Strategy Without Fooling Yourself](testing-a-strategy-without-fooling-yourself.md) -- How to check a quoting rule before using it
 - [Data Infrastructure & Production Trading Systems](data-infrastructure-production-systems.md) -- Running a quoting loop safely
 - [Choosing a Niche by Learning Rate and Reachable Size](niche-selection-by-learning-rate.md) -- Where a small maker should quote
+- [Counting Markets: Posts and Spoken Words](counting-markets-posts-and-words.md) -- A maker who built a fair price from past counts
 
 ## Open Questions
 

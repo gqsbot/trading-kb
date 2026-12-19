@@ -9,14 +9,19 @@ sources:
   - raw/WildTraderB-2128757612770710011.md
   - raw/WildTraderB-2130564493252215112.md
   - raw/0xvacola-2131990268597489679.md
-source_count: 6
+  - raw/0xvacola-2133102595803611481.md
+  - raw/0xvacola-2132905119939264668.md
+  - raw/ailabsitx-2132160038865182880.md
+  - raw/ailabsitx-2133421282549236192.md
+  - raw/DGLL7777-2133702099217391904.md
+source_count: 11
 status: draft
-last_compiled: 2026-12-13
+last_compiled: 2026-12-19
 ---
 
 # Cross-Venue Gaps and Settlement Rules
 
-The same question on two venues is often not the same bet, because each venue reads its answer from a different source. That difference creates price gaps that can persist, and it is also the risk of trading them: both legs can lose. The gaps reported here are small in size, tens of dollars at a price, and no source has yet shown a live profit from them. [Source: youngidiotfomo-2130033899128475686.md; dylancookquant-2131116426891321363.md] A venue can also change its source while people hold positions, according to one post. [Source: 0xvacola-2131990268597489679.md]
+The same question on two venues is often not the same bet, because each venue reads its answer from a different source. That difference creates price gaps that can persist, and it is also the risk of trading them: both legs can lose. Other gaps come from speed. During live games one venue reprices a few seconds after the other, and those gaps close within seconds or minutes. Most of the gaps reported here are small, often tens of dollars at a price, and no source has yet shown a live profit from them. [Source: youngidiotfomo-2130033899128475686.md; dylancookquant-2131116426891321363.md; ailabsitx-2132160038865182880.md; ailabsitx-2133421282549236192.md] A venue can also change its source while people hold positions, according to one post. [Source: 0xvacola-2131990268597489679.md]
 
 ## Who Reads What
 
@@ -27,6 +32,8 @@ As stated by the sources. This project checked only the first and last rows agai
 | Bitcoin 5- and 15-minute up/down | Polymarket (international) | Chainlink, 60-second average | 0xvacola-2130795768868925524.md |
 | Same | Polymarket US | CF Benchmarks index, 60-second average | 0xvacola-2130795768868925524.md |
 | Bitcoin 5-minute up/down | Predict.fun | spot price at close against open | 0xvacola-2130795768868925524.md |
+| Bitcoin 15-minute up/down | Predict.fun | the middle of Binance's order book at one moment | DGLL7777-2133702099217391904.md |
+| Bitcoin 15-minute up/down | Kalshi | CF Benchmarks index (BRTI), 60-second average | 0xvacola-2133102595803611481.md, with a reply by @flow15m |
 | Bitcoin price targets | Kalshi | an averaged price index | youngidiotfomo-2130033899128475686.md |
 | Same | Polymarket | one Binance candle | youngidiotfomo-2130033899128475686.md |
 | Daily temperature | Kalshi | The Weather Company's reading | dylancookquant-2131116426891321363.md |
@@ -53,7 +60,13 @@ The METAR rule may not cover every city. @0xvacola, the source for that row, als
 
 **Compiler analysis.** The conversions are correct. A tenth of a degree changes the winner only when the edge of a range lies between the two rounded values, here between 72°F and 73°F.
 
-**Crypto.** A model built for an averaged settlement lost 7.89¢ a share on a venue that settles on spot. Changing only the settlement rule turned the same replay into +18.12¢. This is a replay over 287 markets, not live trading. [Source: 0xvacola-2130795768868925524.md; image 2130795768868925524_2.jpg]
+**Crypto.** A model built for an averaged settlement lost 7.89¢ a share on a venue that settles on spot. Changing only the settlement rule turned the same replay into +18.12¢, assuming orders can be cancelled in 8 ms. The same chart puts the venue's real delay at 1,100 ms, with 83.3% of fills caught before the cancel arrived. This is a replay over 287 Predict.fun markets, not live trading. [Source: 0xvacola-2130795768868925524.md; image 2130795768868925524_2.jpg]
+
+The same post has a separate replay on cancel delay, apparently on 376 Polymarket markets. At a 6¢ edge setting, the author says, going from 8 ms to 1,100 ms turns a gain of 8.70¢ a share into a loss of 2.20¢. The chart for that test does not state its edge setting, and it shows no loss at 1,100 ms. The author's own version falls from +11.6¢ to +6.3¢, and the rebuilt version of another trader's strategy rises from +6.6¢ to +8.0¢. The author also says "this replay" covers 6 hours, without saying which one. [Source: 0xvacola-2130795768868925524.md; image 2130795768868925524_1.jpg]
+
+**Compiler analysis.** The 6 hours probably refers to the Polymarket test. The 287 Predict.fun markets are all Bitcoin 5-minute markets, and 287 of those back to back last almost 24 hours.
+
+The exchange a price comes from matters too. Binance sat about $38 above Chainlink on 14 and 15 December, and comparing its uncorrected closing price with Chainlink's opening price named the wrong winner in 17.63% of 278 5-minute windows. [Source: 0xvacola-2132905119939264668.md] The details are in [Short-Cycle Crypto Markets](short-cycle-crypto-markets.md).
 
 **Compiler analysis.** Suppose you buy YES on venue A and NO on venue B for 97¢ in total. If both venues always agree, you collect $1. If they disagree, you collect either $2 or nothing, depending on which way. A 3¢ gain is wiped out if the bad disagreement happens more than about 3 times in 100. The rule difference is therefore harmless only when it can break in one direction, and that has to be read from the contracts, not from past agreement.
 
@@ -73,7 +86,40 @@ This is one account's report. It links to no market, wallet or rule page. It doe
 
 **Compiler analysis.** With 29 settled pairs and no disagreement, the true rate of disagreement could still be as high as about 10% (the usual "rule of three" gives 3 ÷ 29). A harmful disagreement in 1% to 3% of pairs would already erase a gap of one to three points. The result therefore rests on the author's reading that the rule difference can only help on the chosen side, not on the 29 outcomes.
 
+**In the last minute of 15-minute markets.** @flow15m says that over 905 settled windows around 14 and 15 December, Polymarket's price moved before Kalshi's on 15.9% of the changes of leader in the final minute. Another reader objects that the minute should be split by seconds left, because with 30 seconds to go half of Kalshi's average is already fixed. No profit is claimed, and neither statement was checked. [Source: 0xvacola-2132905119939264668.md, replies by @flow15m and @polytutor]
+
 **A copy is not a second opinion.** In 84,000 snapshots of a venue that mirrors Polymarket, a real gap appeared 8 times, with nothing to buy at that price. [Source: youngidiotfomo-2130033899128475686.md]
+
+## How Long Do Sports Gaps Last?
+
+@ailabsitx, who runs a scanner for gaps between Kalshi and Polymarket, published two recordings. The posts point to the author's own site for the full data, which was not checked here. [Source: ailabsitx-2132160038865182880.md; ailabsitx-2133421282549236192.md]
+
+| | 13 days, Kalshi and Polymarket | One NBA game, Spurs–Cavaliers, Kalshi and Polymarket US |
+|---|---|---|
+| Data | 102,164 order-book readings, not only sports | 71,483 updates, recorded at intervals under a second |
+| Gaps during games | 28 of 3% or more before fees, in NFL and NBA games | 37; the smallest gap counted is not stated |
+| How long they lasted | 25 for 1 minute, two for 2, one for 3 | 0.3 to 16.5 seconds, median about 4.5 |
+| Before games | gaps of 3% or more lasted 1 to 2 minutes | none in 4 hours |
+
+[Source: ailabsitx-2132160038865182880.md, with the author's replies; ailabsitx-2133421282549236192.md, with the author's replies]
+
+The author says the gaps open after a play, when one venue's makers reprice seconds before the other's. [Source: ailabsitx-2133421282549236192.md, reply by the author]
+
+**Compiler analysis.** The first recording appears to take one reading a minute, so "1 minute" may mean a gap seen once. The second recording suggests many of those lasted only seconds. The first post also calls prices before games "efficient to the cent", yet it counts gaps of 3% or more before games. It also says no gap during a game lasted over three minutes, but that one of the 28 was at 3% or more five minutes on. That gap may have closed and reopened.
+
+**Large percentages come with little size.** A 37% gap in a Thursday night NFL game had 24 contracts available, for at most $8.88. A 5.06% gap one minute earlier had 2,440 contracts, for at most $123.40. Gaps that stayed open from 10 minutes to 17 hours were all in contracts on unlikely Fed outcomes, priced at 1¢ to 2¢. The author calls these tiny in size and the most likely to settle differently on the two venues, and once logged 24 false signals there. [Source: ailabsitx-2132160038865182880.md, replies by the author]
+
+**What a simulation made of the 37 gaps.** This is paper trading on one game, with $100 a leg, a 500 ms delay and taker fees included. A leg is one of the two trades in the pair. [Source: ailabsitx-2133421282549236192.md, reply by the author]
+
+| Method | Result |
+|---|---|
+| Buy both legs at once | +$15.34, after $17.46 lost on undoing pairs where one leg failed |
+| Buy on the slower venue first, then the other | +$26.01 |
+| The same strategy on readings 10 seconds apart | −$10.39 |
+
+**Compiler analysis.** Spread over 37 gaps, $15.34 is about 41¢ each and $26.01 about 70¢, on up to $200 committed. The post does not say how many gaps the simulation traded. The result changes sign with the speed of the data, and a delay longer than 500 ms was not shown. It also covers a period when Polymarket US had a fee promotion for automated traders, which the author says ends on 31 December 2026. The post does not say whether the simulation counts it.
+
+The author reports more gaps the next night, up to 15.4% after fees in one NBA game and 14.5% and 13.3% in two NHL games. The percentage size of the 37 earlier gaps is not given, so the two nights cannot be compared. All 26 gaps in that NBA game are said to have settled at $1. The post does not say how many contracts were available in any of them. [Source: ailabsitx-2133421282549236192.md, reply by the author] A reader asked how the clocks of the two venues were matched, and the saved replies hold no answer. [Source: ailabsitx-2132160038865182880.md, reply by @mcelia]
 
 ## Before Trading a Pair
 
@@ -93,6 +139,11 @@ Drawn from the sources above:
 - [raw/WildTraderB-2128757612770710011.md](../raw/WildTraderB-2128757612770710011.md) -- Cross-market combinations: 4.7% a year
 - [raw/WildTraderB-2130564493252215112.md](../raw/WildTraderB-2130564493252215112.md) -- The same estimate in dollars a day, and the blocked Kalshi test
 - [raw/0xvacola-2131990268597489679.md](../raw/0xvacola-2131990268597489679.md) -- Polymarket's temperature source, three reading details, and the Shenzhen source change. The post promotes the author's own rule-checking tool
+- [raw/0xvacola-2133102595803611481.md](../raw/0xvacola-2133102595803611481.md) -- Kalshi's and Polymarket's settlement averages for short crypto markets
+- [raw/0xvacola-2132905119939264668.md](../raw/0xvacola-2132905119939264668.md) -- The gap between Binance and Chainlink; replies on last-minute timing against Kalshi
+- [raw/ailabsitx-2132160038865182880.md](../raw/ailabsitx-2132160038865182880.md) -- Length and size of gaps over 13 days. The author promotes their own gap scanner
+- [raw/ailabsitx-2133421282549236192.md](../raw/ailabsitx-2133421282549236192.md) -- 37 gaps in one NBA game, with a paper simulation. The author promotes their own gap scanner
+- [raw/DGLL7777-2133702099217391904.md](../raw/DGLL7777-2133702099217391904.md) -- What 15-minute markets on Predict.fun settle on
 - [outputs/explore-2026-12-04-data/flow-taskB_rules.json](../outputs/explore-2026-12-04-data/flow-taskB_rules.json) -- The settlement source listed on one Munich lowest-temperature market and on two Bitcoin up/down markets
 
 ## Related
@@ -112,4 +163,5 @@ Drawn from the sources above:
 - What do the contracts themselves say? The table above rests almost entirely on the authors' statements.
 - How often does Polymarket change a settlement source while a market is open, and how are holders told?
 - How large is the Kalshi and Polymarket gap once both legs are filled with real money?
-- How long do the gaps last, and do they close before settlement?
+- How long do the gaps on Bitcoin targets last, and do they close before settlement? @youngidiotfomo counted 278 of them but gives no durations, and the durations above are reported only for sports and Fed markets.
+- Does the simulated profit on live games survive real orders, and the end of Polymarket US's fee promotion?

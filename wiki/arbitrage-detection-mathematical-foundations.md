@@ -2,9 +2,9 @@
 title: "Arbitrage Detection & Mathematical Foundations"
 type: wiki
 tags: [arbitrage, integer-programming, frank-wolfe, bregman-projection, polymarket, marginal-polytope, optimization]
-sources: [raw/RohOnChain-2017314080395296995.md, raw/RohOnChain-2019131428378931408.md, raw/Mikocrypto11-2127276086677700915.md, raw/youngidiotfomo-2130033899128475686.md, raw/WildTraderB-2128757612770710011.md, raw/WildTraderB-2130217005102006629.md, raw/0xSurferX-2129593585817243716.md, raw/imanelose-2129578932076712101.md, raw/herman_m8-2130380787350466893.md]
-source_count: 9
-last_compiled: 2026-12-13
+sources: [raw/RohOnChain-2017314080395296995.md, raw/RohOnChain-2019131428378931408.md, raw/Mikocrypto11-2127276086677700915.md, raw/youngidiotfomo-2130033899128475686.md, raw/WildTraderB-2128757612770710011.md, raw/WildTraderB-2130217005102006629.md, raw/0xSurferX-2129593585817243716.md, raw/imanelose-2129578932076712101.md, raw/herman_m8-2130380787350466893.md, raw/ailabsitx-2133421282549236192.md]
+source_count: 10
+last_compiled: 2026-12-19
 ---
 
 # Arbitrage Detection & Mathematical Foundations
@@ -111,6 +111,8 @@ Mathematical correctness is necessary but not sufficient. Polymarket uses a Cent
 
 **Sequential legging is not the same trade.** The single-condition category above buys both sides at once for less than $1. A tennis wallet that buys the two sides minutes or hours apart, waiting for the score to move, shows how much of that guarantee disappears: only 38.7% of its two-sided matches (3,256 of 8,420) finished with a pair cost below $1, and the other 5,164 lost $495,225 before fees. Of the pairs below $1, 500 still lost money, and 2,508 of those at or above $1 made money, which is impossible for equal-sized pairs held to settlement. The legs were therefore mismatched or sold early. [Source: Mikocrypto11-2127276086677700915.md; image 2127276086677700915_1.png] See [Tennis In-Play Two-Sided Trading](tennis-in-play-two-sided-trading.md).
 
+**Failed legs cost money across venues too.** In a paper simulation of one NBA game on Kalshi and Polymarket US, undoing pairs with a failed leg cost $17.46, more than the $15.34 that was left as profit. [Source: ailabsitx-2133421282549236192.md, reply by the author] See [Cross-Venue Gaps and Settlement Rules](cross-venue-gaps-and-settlement-rules.md).
+
 **Latency hierarchy:** Sophisticated systems achieve ~2,040ms total (dominated by the unavoidable ~2,000ms Polygon block time), versus ~2,650ms for retail. The critical advantage is 20-30ms decision-to-mempool time with parallel execution of all legs in the same block. [Source: RohOnChain-2017314080395296995.md]
 
 **Execution success rates:**
@@ -161,6 +163,7 @@ Incomplete pairs also show up in almach, one of the twin wallets in [Short-Cycle
 - [raw/0xSurferX-2129593585817243716.md](../raw/0xSurferX-2129593585817243716.md) -- Pair arithmetic before and after the fee change
 - [raw/imanelose-2129578932076712101.md](../raw/imanelose-2129578932076712101.md) -- Reply on legs that do not settle together
 - [raw/herman_m8-2130380787350466893.md](../raw/herman_m8-2130380787350466893.md) -- Share of two-sided windows that ended under $1, and the wallet's profit after fees. The post carries a referral link
+- [raw/ailabsitx-2133421282549236192.md](../raw/ailabsitx-2133421282549236192.md) -- Cost of failed legs in a paper simulation. The author promotes their own gap scanner
 
 ## Related
 - [Financial Mathematics for Trading](financial-mathematics-for-trading.md) -- The mathematical foundations (linear algebra, stochastic processes, GARCH, portfolio theory) that underpin the models used in arbitrage systems

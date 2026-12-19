@@ -2,9 +2,9 @@
 title: "Competitive Landscape & Market Evolution"
 type: wiki
 tags: [market-making, competition, institutional-trading, polymarket, profitability-decay]
-sources: [raw/gemchange_ltd-2025313265551651240.md, raw/Mikocrypto11-2127276086677700915.md, raw/WildTraderB-2128757612770710011.md, raw/WildTraderB-2130564493252215112.md, raw/herman_m8-2130380787350466893.md, raw/jasperbellx-2125289953483698663.md, raw/gaserdgg-2130949959415480371.md]
-source_count: 7
-last_compiled: 2026-12-12
+sources: [raw/gemchange_ltd-2025313265551651240.md, raw/Mikocrypto11-2127276086677700915.md, raw/WildTraderB-2128757612770710011.md, raw/WildTraderB-2130564493252215112.md, raw/herman_m8-2130380787350466893.md, raw/jasperbellx-2125289953483698663.md, raw/gaserdgg-2130949959415480371.md, raw/herman_m8-2132225127739765163.md]
+source_count: 8
+last_compiled: 2026-12-19
 ---
 
 # Competitive Landscape & Market Evolution
@@ -69,7 +69,7 @@ Polymarket distributes roughly $12 million annually in liquidity rewards. The re
 
 A tennis-only wallet's realized PnL before fees ran Jun +$34,695, Jul +$139,634, Aug +$82,177, Sep +$111,645, Oct +$148,274 and Nov (to the 28th) +$111,735, with no visible decline over six months. Rebates of $134,084 made up about 30% of its +$444,580 net, against $312,513 in fees. [Source: Mikocrypto11-2127276086677700915.md; image 2127276086677700915_1.png] This sits beside the decay narrative above rather than refuting it: it is one wallet, selected for its success, in one niche, over six months, and unverified. It is consistent with the point that rebates act as a moat, since the analysis says only "a fast, rebate-earning operation" keeps the edge. That reading needs the rebates to be maker rebates, and replies under the post disagree: one claims they were taker rebates, with about $1 of maker rebates, while another calls them maker rebates. The wallet's profile, shown in a video attached to the post, puts lifetime PnL at +$627,503 on $40.3M of volume, which matches the before-fees figure, not the net. [Source: Mikocrypto11-2127276086677700915.md; image 2127276086677700915_0.jpg] See [Tennis In-Play Two-Sided Trading](tennis-in-play-two-sided-trading.md).
 
-## Update: December 2026
+## The Picture in December 2026
 
 **Copying the leaders does not work at small size.** @WildTraderB rebuilt 34 strategies from leading wallets. Of the 28 tested to a verdict, none reliably made $5 a day on $2,000. Copying one wallet with zero delay still lost $4,936 in a 62-day simulation. [Source: WildTraderB-2130564493252215112.md; WildTraderB-2128757612770710011.md]
 
@@ -80,6 +80,7 @@ A tennis-only wallet's realized PnL before fees ran Jun +$34,695, Jul +$139,634,
 - The wallet ohanism, up $528,000 in total, went from $107,000 a week to $2,300 and stopped.
 - A momentum strategy's return fell from +3.17% in the first half of an 8-day test to +0.40% in the second, and to −1.00% in the last three days.
 - The wallet Bonereaper's rebate rate fell from a 60-day average of 50.2% to 32.6% in November.
+- The wallet completion, which trades crypto price levels, peaked at $574,193 of total profit on 15 January 2026 and had lost $25,839 in 2026 by 12 December. See [Crypto Strike Markets](crypto-strike-markets.md). [Source: herman_m8-2132225127739765163.md; image 2132225127739765163_2.png]
 
 **Counter-example.** The twin wallets almach and bosona made money in every month from May to early December 2026, about $582,000 each, with 812,000 and 828,000 fills. [Source: herman_m8-2130380787350466893.md; image 2130380787350466893_1.png] That fits the scale argument in this article rather than the decay one.
 
@@ -95,6 +96,7 @@ A tennis-only wallet's realized PnL before fees ran Jun +$34,695, Jul +$139,634,
 - [raw/herman_m8-2130380787350466893.md](../raw/herman_m8-2130380787350466893.md) -- Monthly results of two high-volume crypto wallets
 - [raw/jasperbellx-2125289953483698663.md](../raw/jasperbellx-2125289953483698663.md) -- The open-sourced maker bot
 - [raw/gaserdgg-2130949959415480371.md](../raw/gaserdgg-2130949959415480371.md) -- Launch of the S&P Kalshi basketball indices
+- [raw/herman_m8-2132225127739765163.md](../raw/herman_m8-2132225127739765163.md) -- A crypto strike wallet that has lost money in 2026. The post's wallet link carries a referral code
 
 ## Related
 - [data-infrastructure-production-systems.md](data-infrastructure-production-systems.md) -- The production systems and infrastructure that institutional competitors deploy
@@ -106,6 +108,7 @@ A tennis-only wallet's realized PnL before fees ran Jun +$34,695, Jul +$139,634,
 - [Short-Cycle Crypto Markets](short-cycle-crypto-markets.md) -- Where the lasting winners are concentrated
 - [Quoting Mechanics for a Polymarket Maker](quoting-mechanics-for-makers.md) -- How the open-sourced bot works
 - [Weather Trading & Data-Driven Bots](weather-trading-bots.md) -- A niche where the reported edge may have decayed
+- [Crypto Strike Markets: Above, Touch and Range Contracts](crypto-strike-markets.md) -- A 40-month record that turned negative in 2026
 
 ## Open Questions
 - What is the precise market share breakdown between Jump, DRW, SIG, and unattributed algorithmic accounts on Polymarket as of 2026?

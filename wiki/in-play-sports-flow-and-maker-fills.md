@@ -4,10 +4,10 @@ type: wiki
 origin: generated
 date: 2026-12-04
 tags: [polymarket, sports, in-play, football, tennis, market-making, flow-timing, wallet-analysis, favorite-longshot-bias]
-sources: [outputs/explore-2026-12-04.md, raw/runes_leo-2026824251165258235.md, raw/Mikocrypto11-2127276086677700915.md, raw/pingyujc-2131176003246731623.md, raw/gaserdgg-2130949959415480371.md]
-source_count: 5
+sources: [outputs/explore-2026-12-04.md, raw/runes_leo-2026824251165258235.md, raw/Mikocrypto11-2127276086677700915.md, raw/pingyujc-2131176003246731623.md, raw/gaserdgg-2130949959415480371.md, raw/SDLeoG-2133607448036438396.md, raw/herman_m8-2132541132852576530.md]
+source_count: 7
 status: draft
-last_compiled: 2026-12-12
+last_compiled: 2026-12-19
 ---
 
 # In-Play Is Where Sports Flow and Maker Fills Are
@@ -16,7 +16,7 @@ About 61% of top-league football volume on Polymarket trades after kickoff, and 
 
 ## How to Read This Article
 
-This page is **generated**. It was written from the exploration of 2026-12-04, not compiled from a raw source. Its figures come from public Polymarket data read on 2026-12-04 with unauthenticated requests, and each is marked **O** (observed at a named source) or **D** (derived by a stated rule). Scripts and result files are in `outputs/explore-2026-12-04-data/`. Where a measurement disagrees with an existing article, both readings are given with their source; neither article has been edited.
+This page is **generated**. It was written from the exploration of 2026-12-04, not compiled from a raw source. The exceptions are the section on the wallet LonnieHawkinss and the section "Outside Data Points", which report other people's posts. The page's own figures come from public Polymarket data read on 2026-12-04 with unauthenticated requests. Most are marked **O** (observed at a named source) or **D** (derived by a stated rule). Unmarked ones cite the section of the exploration they come from, or repeat a figure given elsewhere on the page. Scripts and result files are in `outputs/explore-2026-12-04-data/`. Where a measurement disagrees with an existing article, both readings are given with their source. The disputed claims still stand in those articles, which now link to this page.
 
 ## When Football Flow Arrives
 
@@ -56,6 +56,47 @@ Both case studies in this knowledge base report returns by entry price and read 
 
 A token bought at $0.70 forty minutes into a match is the side currently ahead. Its price already contains the score. For the measured window, the band tables are therefore evidence about holding the leader or the trailer of a live match, and they say little about pre-match mispricing. Leo's sample is earlier and was not re-measured; the trading hours his article reports (UTC 17:00–23:00, European match windows) suggest the same timing.
 
+## A Football Wallet That Sells Before the End
+
+A third wallet, "LonnieHawkinss", also trades mostly after kickoff, but it usually sells before the market settles. @herman_m8 reports its record from 22 July to 13 December 2026: 2,125 football matches and 31,703 fills. These are real trades by somebody else's wallet, read from public data and not checked here. [Source: herman_m8-2132541132852576530.md; image 2132541132852576530_2.jpg]
+
+| Item | Amount |
+|---|---|
+| Trading profit | +$505,787 |
+| Taker fees | −$88,701 |
+| Rebates and rewards | +$14,447 |
+| Profit after fees | +$431,533 |
+
+All six calendar months were positive after fees, with October the best at +$154.9K and November the weakest full month at +$37.6K. The largest fall from a peak was $31,156. [Source: image 2132541132852576530_2.jpg]
+
+**Timing.** Of its 3,000 largest closed results, 74% were first entered after kickoff, at a median of minute 36. The median position was held about two hours. [Source: image 2132541132852576530_2.jpg]
+
+**How positions ended.** The split is the author's reconstruction from fill prices. [Source: image 2132541132852576530_2.jpg]
+
+| | Positions | Result | Profit before fees |
+|---|---|---|---|
+| Sold before settlement | 5,816 | 2,568 closed in profit (44%) | +$226,052 |
+| Held to the end | 1,395 | 1,293 paid out (93%) | total not stated; the 102 losers lost $14,413 |
+
+Fewer than half of the early sales made money. The average gain was $174 and the average loss $68. [Source: image 2132541132852576530_2.jpg]
+
+**By entry price, before fees.** The return is computed here. [Source: image 2132541132852576530_2.jpg]
+
+| Entry price | Positions | Money used | Profit | Return |
+|---|---|---|---|---|
+| 70¢ and up | 3,251 | $4.43M | +$127.7K | +3% |
+| 40–70¢ | 1,840 | $0.80M | +$95.7K | +12% |
+| 10–40¢ | 1,640 | $0.43M | +$177.8K | +41% |
+| Under 10¢ | 480 | $0.05M | +$16.2K | about +32% |
+
+**Compiler analysis.**
+
+- **"The desk trades the clock" describes about half the profit.** The tables add up to $417,425. Taking away the $226,052 from early sales leaves about $191,000, or 46%, from the positions held to the end.
+- **The best trade was a bet on a goal.** The wallet bought "over 1.5 goals in the first half" at 22.5¢, 44 minutes after kickoff, in Manchester United against Sabah. It put in $13,702 and made $47,221, which is what a full $1 payout gives. That one trade is 72% of everything the wallet made on first-half goal markets.
+- **"Paid out" is not the same count as "in profit".** The note's tables show 3,804 positions in profit. Taking away the 2,568 early sales leaves 1,236 held positions in profit, 57 fewer than the 1,293 that paid out. The note does not explain the gap.
+- **The tables may not be before fees.** The note labels them "before fees", but they add up to $88,362 less than the trading profit, close to the fee bill of $88,701. The note also says that split and merged pairs of Yes and No are left out, which could explain the gap instead. It does not break the difference down. See [Data Infrastructure & Production Trading Systems](data-infrastructure-production-systems.md).
+- **It differs from RN1.** RN1 rests orders, never sells and earned close to nothing per dollar in the month measured above. This wallet pays taker fees and sells most of what it buys. It was picked for a post because it won, over less than five months.
+
 ## Contradictions with Existing Articles
 
 Neither is resolved here.
@@ -94,7 +135,7 @@ A maker who wants in-play fills must therefore re-quote after the start; nothing
 - Kickoff is the scheduled time, and the in-play window is a fixed length.
 - Rule values were read on one day; the venue changes them without notice.
 
-## Added 2026-12-12: Two Outside Data Points
+## Outside Data Points
 
 **Makers on another venue earned before the game, not during it.** @pingyujc scored two months of public trade files from Novig, a US sports exchange. Pregame makers were positive in every major league shown: +7.9% on NFL main lines, +5.2% on NFL player props and +2.6% on MLB main lines. Live MLB makers lost 1.1%. [Source: pingyujc-2131176003246731623.md]
 
@@ -108,6 +149,17 @@ Set beside this page:
 
 The author warns that the history may hold last trades rather than mid prices, which would create part of the give-back. [Source: gaserdgg-2130949959415480371.md]
 
+**Following sportsbook prices during games lost money on Kalshi.** @SDLeoG backtested buying on Kalshi during games when sportsbooks put the chance well above Kalshi's price. Larger gaps did worse. [Source: SDLeoG-2133607448036438396.md]
+
+| Sportsbook price above Kalshi by | Bets | Return per dollar |
+|---|---|---|
+| 6¢ or more | 73 | −13.7% |
+| 8¢ or more | 34 | −22.6% |
+
+The author's explanation is that the sportsbook prices were out of date, so the gap was not a bargain. The author calls the sample small. The post does not name the sports or the period, and does not mention fees. A reader asked whether the test used Kalshi's asking price or the last trade, and the saved replies hold no answer. [Source: SDLeoG-2133607448036438396.md, with a reply by @TickFoundry]
+
+**Compiler analysis.** The 34 bets are presumably part of the 73. With equal stakes, the 39 bets with gaps of 6¢ to 8¢ lost about 6%.
+
 ## Sources
 
 - [outputs/explore-2026-12-04.md](../outputs/explore-2026-12-04.md) -- Exploration of 2026-12-04: flow timing (§ 2.1), wallet tear-downs (§ 2.2), RN1's realized margin (§ 2.3), venue rules (§ 2.5). Data and scripts in `outputs/explore-2026-12-04-data/`
@@ -115,6 +167,8 @@ The author warns that the history may hold last trades rather than mid prices, w
 - [raw/Mikocrypto11-2127276086677700915.md](../raw/Mikocrypto11-2127276086677700915.md) -- thestingsnake post, as compiled in the tennis article
 - [raw/pingyujc-2131176003246731623.md](../raw/pingyujc-2131176003246731623.md) -- Maker returns before and during games on Novig
 - [raw/gaserdgg-2130949959415480371.md](../raw/gaserdgg-2130949959415480371.md) -- 21 in-game rules and the jump give-back on 476 NFL games
+- [raw/SDLeoG-2133607448036438396.md](../raw/SDLeoG-2133607448036438396.md) -- In-game buying on Kalshi when sportsbook prices were higher
+- [raw/herman_m8-2132541132852576530.md](../raw/herman_m8-2132541132852576530.md) -- Record of the football wallet LonnieHawkinss, in the attached note. The post's wallet link carries a referral code
 
 ## Related
 
@@ -135,3 +189,4 @@ The author warns that the history may hold last trades rather than mid prices, w
 - What do in-play books look like after the kickoff clear: how wide is the spread, and how long is the queue at the best price?
 - Is there any pre-match edge left once the in-play share of each wallet's fills is removed?
 - Does Polymarket show the Novig pattern, with makers paid before the game and not during it?
+- What makes LonnieHawkinss buy when it does: a faster feed, a model of the score, or something else?

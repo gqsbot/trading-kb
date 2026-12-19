@@ -4,10 +4,10 @@ type: wiki
 origin: generated
 date: 2026-12-04
 tags: [polymarket, position-sizing, risk-management, favorite-longshot-bias, market-making, sports, weather-trading]
-sources: [outputs/explore-2026-12-04.md, raw/runes_leo-2026824251165258235.md, raw/Mikocrypto11-2127276086677700915.md, raw/WildTraderB-2130217005102006629.md, raw/youngidiotfomo-2130033899128475686.md, raw/Mikocrypto11-2130535044922081485.md, raw/gaserdgg-2131346400856178778.md, raw/dylancookquant-2131874254220136900.md, raw/0xyanni-2132011540010463696.md, raw/herman_m8-2131858427744027080.md]
-source_count: 10
+sources: [outputs/explore-2026-12-04.md, raw/runes_leo-2026824251165258235.md, raw/Mikocrypto11-2127276086677700915.md, raw/WildTraderB-2130217005102006629.md, raw/youngidiotfomo-2130033899128475686.md, raw/Mikocrypto11-2130535044922081485.md, raw/gaserdgg-2131346400856178778.md, raw/dylancookquant-2131874254220136900.md, raw/0xyanni-2132011540010463696.md, raw/herman_m8-2131858427744027080.md, raw/0xyanni-2132789140152541618.md, raw/herman_m8-2132225127739765163.md, raw/fahadacheemaa-2133481131869646989.md, raw/herman_m8-2132541132852576530.md, raw/herman_m8-2132942830003712487.md, raw/herman_m8-2133302499855479061.md]
+source_count: 16
 status: draft
-last_compiled: 2026-12-13
+last_compiled: 2026-12-19
 ---
 
 # Order Caps Choose the Price Band
@@ -81,7 +81,7 @@ The trading project's always-on lane uses a cap of 0.25% of a $418 account, a 5-
 
 ## Cheap Tokens: Evidence on Both Sides
 
-Six newer sources bear on the claim that cheap tokens lose and expensive ones pay. They do not agree, and the disagreement is not resolved here.
+Twelve newer sources bear on the claim that cheap tokens lose and expensive ones pay. They do not agree, and the disagreement is not resolved here.
 
 | Source | What was bought or tested | Result | Direction |
 |---|---|---|---|
@@ -91,6 +91,12 @@ Six newer sources bear on the claim that cheap tokens lose and expensive ones pa
 | gaserdgg-2131346400856178778.md | paper quotes, no real bets, about three days: two- and three-leg combos by price | +58.8% at 5–10¢, −13% to −17% above 20¢ | not reliable: the author shows that a few shared winning legs drive much of the 5–10¢ gain, and claims no edge |
 | 0xyanni-2132011540010463696.md | one sports wallet over eight days: 17 trades at about 2¢, 104 at about 95¢ | 82% of the profit came from the 2¢ trades | cheap **wins** |
 | herman_m8-2131858427744027080.md, image 2131858427744027080_1.png | one sports wallet over ten months, 85,783 positions | before fees, +0.6% at 99¢ and up, +11.2% on everything under 90¢ | expensive wins a little; cheap tokens not shown separately |
+| 0xyanni-2132789140152541618.md | one 5-minute crypto wallet over 76 days, 42,693 positions | −$178.1K on entries under 40¢, +$322.6K at 40–80¢ | cheap loses |
+| herman_m8-2132225127739765163.md, image 2132225127739765163_2.png | one wallet in longer crypto price markets over 40 months, 4,371 positions | −12.8% under 40¢, +10.4% at 60–90¢ | cheap loses |
+| fahadacheemaa-2133481131869646989.md | one unnamed Polymarket wallet with $1.26M of profit; its price table was not saved | "lost money on every longshot", all profit on favorites | cheap loses |
+| herman_m8-2132541132852576530.md, image 2132541132852576530_2.jpg | one in-play football wallet over 143 days, 7,211 positions | +41% at 10–40¢, about +32% under 10¢, +3% at 70¢ and up | cheap **wins** |
+| herman_m8-2132942830003712487.md, image 2132942830003712487_0.png | one wallet over 13 months, 7,672 positions in all markets; 4,684 of them, with 95% of the money, in Musk post-count markets | before fees, all positions: +$195.6K on $68.2K under 5¢, −$139.5K at 95¢ and up | cheap **wins** |
+| herman_m8-2133302499855479061.md, image 2133302499855479061_2.png | one wallet's word markets over 28 months, 2,939 positions | +84% at 10–40¢, +138% under 10¢, +1% at 90¢ and up | cheap **wins** |
 
 **How much weight each one carries.**
 
@@ -98,8 +104,16 @@ Six newer sources bear on the claim that cheap tokens lose and expensive ones pa
 - The weather wallet was picked because it won. Two trades made $13,001, about two thirds of its $19,511 total profit. [Source: Mikocrypto11-2130535044922081485.md; image 2130535044922081485_0.jpg] Without them the cheap entries would still be up about $18,300, so they are not the whole story. The wallet also shows that the expensive band can lose.
 - In the combos test one upset appears in 7 of the 42 winning tickets. [Source: gaserdgg-2131346400856178778.md]
 - The eight-day sports wallet sold its 2¢ tokens within minutes and did not hold them to settlement. The author guesses that it was buying out-of-date prices. [Source: 0xyanni-2132011540010463696.md] That would be an edge in speed, not in the price band. Both sports wallets are described in [Buying Nearly Decided Outcomes](buying-nearly-decided-outcomes.md).
+- The 5-minute crypto wallet's figures are real trades. The post's text gives one total for everything under 40¢ and none above 80¢. Its video has a table in 10¢ steps, but the saved copy shows only the first of 76 days. The full-period results at $0.20 or less and above 80¢ are therefore not known here. [Source: 0xyanni-2132789140152541618.md; image 2132789140152541618_0.jpg] The wallet is described in [Short-Cycle Crypto Markets](short-cycle-crypto-markets.md).
+- The four wallets from @herman_m8's latest notes are real trades too, with returns computed here from each note's table before fees. All four were picked because they won. The football wallet sold four of every five positions before the end. [Source: image 2132541132852576530_2.jpg] Its two best trades, at 22.5¢ and 27¢, made $76,700 of the $177.8K in its 10–40¢ group. The wallets are described in [Crypto Strike Markets](crypto-strike-markets.md), [In-Play Is Where Sports Flow and Maker Fills Are](in-play-sports-flow-and-maker-fills.md) and [Counting Markets: Posts and Spoken Words](counting-markets-posts-and-words.md).
 
-**Compiler analysis.** The geometry on this page stands: a small cap limits which prices can be bought. The second half of the argument, that the reachable band loses, has its best support in in-play sports, for tokens held to settlement. Even there, the clear losses come from one week of thin markets. RN1's 31 days point the same way, but with wide intervals. For short crypto there is only one seven-day paper test with 207 simulated fills and 13 wins. It points the same way but is too small to settle the question. The argument is disputed for weather and for long shots in general. It should be checked per market family. [Source: outputs/explore-2026-12-04.md § 2.3, § 2.4; WildTraderB-2130217005102006629.md; image 2130217005102006629_4.jpg]
+**Compiler analysis.** The geometry on this page stands: a small cap limits which prices can be bought. The second half of the argument, that the reachable band loses, now has evidence on both sides. The answer seems to differ by market family, though most families rest on one or two wallets:
+
+- **In-play sports.** The best support is for tokens held to settlement, and even there the clear losses come from one week of thin markets. RN1's 31 days point the same way, but with wide intervals. One football wallet that sells most positions early made money on cheap entries: +$16.2K on about $50K under 10¢, and +$177.8K at 10–40¢, labeled before fees. The second group is wider than $0.20, and its two best trades were above $0.20. The note does not show how much came from selling early. [Source: herman_m8-2132541132852576530.md; image 2132541132852576530_2.jpg]
+- **Crypto.** Three pieces of evidence agree that cheap loses: a seven-day paper test with 207 simulated fills, one wallet's 76 days in 5-minute markets, and one wallet's 40 months in longer markets. The test is small, and both wallets' bands are wider than $0.20.
+- **Weather, post counts and spoken words.** For each there is one wallet on record with results split by entry price, and each of those made most of its profit on tokens under 40¢. Other weather and post-count accounts are on record without such a split. They are in [Weather Trading & Data-Driven Bots](weather-trading-bots.md) and [Counting Markets: Posts and Spoken Words](counting-markets-posts-and-words.md).
+
+**Compiler analysis.** For most of the wallets that win on cheap tokens, the authors suggest a price of their own or better timing. No post proves it. Some data sets where cheap tokens lose score many traders together (the soccer and tennis tapes, Kalshi) or one large maker (RN1). Others follow a single trader or a fixed rule: the paper test, the two crypto wallets, the leaderboard wallet and thestingsnake. So choosing one's trades does not by itself make cheap tokens pay. A cap that forces an account into this band gives it no advantage in price or timing. [Source: outputs/explore-2026-12-04.md § 2.2, § 2.3, § 2.4, § 2.7; WildTraderB-2130217005102006629.md; image 2130217005102006629_4.jpg; 0xyanni-2132789140152541618.md; herman_m8-2132225127739765163.md; image 2132225127739765163_2.png; fahadacheemaa-2133481131869646989.md; Mikocrypto11-2127276086677700915.md]
 
 **A second minimum.** @WildTraderB reports that the exchange rejected a $0.40 order because of a $1 minimum amount, besides the 5-share minimum. [Source: WildTraderB-2130217005102006629.md] The worked case above placed 5-share orders at or below $0.19, which is under $1, so the rule cannot cover every order. One explanation is that it applies only to orders that trade at once. That is not confirmed.
 
@@ -115,6 +129,12 @@ Six newer sources bear on the claim that cheap tokens lose and expensive ones pa
 - [raw/0xyanni-2132011540010463696.md](../raw/0xyanni-2132011540010463696.md) -- A sports wallet whose profit came mostly from 2¢ tokens. The article carries a Polymarket referral link
 - [raw/herman_m8-2131858427744027080.md](../raw/herman_m8-2131858427744027080.md) -- A sports wallet's return by entry price. The post's wallet link carries a referral code
 - [raw/dylancookquant-2131874254220136900.md](../raw/dylancookquant-2131874254220136900.md) -- Kalshi's rounding and what it does to small orders
+- [raw/0xyanni-2132789140152541618.md](../raw/0xyanni-2132789140152541618.md) -- A 5-minute crypto wallet's result by entry price. The post's wallet link carries a referral code
+- [raw/herman_m8-2132225127739765163.md](../raw/herman_m8-2132225127739765163.md) -- A crypto strike wallet by entry price. The post's wallet link carries a referral code
+- [raw/herman_m8-2132541132852576530.md](../raw/herman_m8-2132541132852576530.md) -- An in-play football wallet by entry price. The post's wallet link carries a referral code
+- [raw/herman_m8-2132942830003712487.md](../raw/herman_m8-2132942830003712487.md) -- A post-count wallet by entry price. The post's wallet link carries a referral code
+- [raw/herman_m8-2133302499855479061.md](../raw/herman_m8-2133302499855479061.md) -- A word-market wallet by entry price. The post's wallet link carries a referral code
+- [raw/fahadacheemaa-2133481131869646989.md](../raw/fahadacheemaa-2133481131869646989.md) -- A leaderboard wallet that lost on long shots
 
 ## Related
 
@@ -132,6 +152,8 @@ Six newer sources bear on the claim that cheap tokens lose and expensive ones pa
 - [Testing a Strategy Without Fooling Yourself](testing-a-strategy-without-fooling-yourself.md) -- Why one price bucket in a small sample proves little
 - [Quoting Mechanics for a Polymarket Maker](quoting-mechanics-for-makers.md) -- What a maker quotes inside the reachable band
 - [Buying Nearly Decided Outcomes](buying-nearly-decided-outcomes.md) -- The expensive end of the price range in detail
+- [Crypto Strike Markets: Above, Touch and Range Contracts](crypto-strike-markets.md) -- A 40-month record in which cheap entries lost
+- [Counting Markets: Posts and Spoken Words](counting-markets-posts-and-words.md) -- Two wallets whose best returns came from cheap entries
 
 ## Open Questions
 

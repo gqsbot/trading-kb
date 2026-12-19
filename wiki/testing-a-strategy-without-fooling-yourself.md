@@ -14,14 +14,18 @@ sources:
   - raw/0xSurferX-2129593585817243716.md
   - raw/pingyujc-2131176003246731623.md
   - raw/PinacleTerminal-2131868035690475523.md
-source_count: 11
+  - raw/SDLeoG-2132881054264402046.md
+  - raw/SDLeoG-2133607448036438396.md
+  - raw/DGLL7777-2133702099217391904.md
+  - raw/fahadacheemaa-2133481131869646989.md
+source_count: 15
 status: draft
-last_compiled: 2026-12-13
+last_compiled: 2026-12-19
 ---
 
 # Testing a Strategy Without Fooling Yourself
 
-Four authors tested prediction-market and betting strategies in late 2026 and published the failures. Almost nothing passed, and most of what first looked profitable came from a small set of testing errors: data from the future, prices nobody could trade, results counted before all bets had settled, and picking the best of many rules. This page collects the errors with their measured size, and the checks that caught them. [Source: WildTraderB-2130217005102006629.md; PinacleTerminal-2130254912248263129.md; youngidiotfomo-2130033899128475686.md; gaserdgg-2131346400856178778.md]
+Six authors tested prediction-market and betting strategies in late 2026 and published the failures. Almost nothing passed, and most of what first looked profitable came from a small set of testing errors: data from the future, prices nobody could trade, results counted before all bets had settled, and picking the best of many rules. This page collects the errors with their measured size, and the checks that caught them. [Source: WildTraderB-2130217005102006629.md; PinacleTerminal-2130254912248263129.md; youngidiotfomo-2130033899128475686.md; gaserdgg-2131346400856178778.md; SDLeoG-2132881054264402046.md; fahadacheemaa-2133481131869646989.md]
 
 ## What Was Tested and What Passed
 
@@ -30,10 +34,15 @@ Four authors tested prediction-market and betting strategies in late 2026 and pu
 | @WildTraderB | 41 ideas screened, 34 approved, 28 tested to a verdict, against "more than $5 a day on $2,000, reliably" | 0 |
 | @youngidiotfomo | 7 ideas that need no speed, recorded quotes on several venues | 1, not yet traded |
 | @gaserdgg | 21 in-game rebalancing rules on 476 NFL games | 0 beat buy-and-hold |
-| @gaserdgg | 3,519 paper quotes on Polymarket Combos | no edge; −0.5% (95% interval −11.3% to +10.5%) |
+| @gaserdgg | 3,519 paper quotes on Polymarket Combos | no edge; −0.5% after fees on the 2,166 tickets whose last leg had time to finish (95% interval −11.3% to +10.5%, which the author calls too narrow) |
 | @PinacleTerminal | 128 simple football rules at Pinnacle's earlier price | 0 beat the fair close on average |
+| @SDLeoG | 6 versions of buying a 60–70¢ favorite on Kalshi silver, oil and gas markets, backtest | 0 |
+| @SDLeoG | Buying on Kalshi during games when sportsbooks rated the outcome higher, backtest | no; larger gaps lost more, in what the author calls a small sample (73 bets at gaps of 6¢ or more, 34 at 8¢ or more) |
+| @fahadacheemaa | 12 ideas around a Kalshi crypto bot, backtests judged on unseen months | 1, which has lost 2.2% on paper since |
 
-[Source: WildTraderB-2130564493252215112.md; youngidiotfomo-2130033899128475686.md; gaserdgg-2130949959415480371.md; gaserdgg-2131346400856178778.md; PinacleTerminal-2130254912248263129.md]
+[Source: WildTraderB-2130564493252215112.md; youngidiotfomo-2130033899128475686.md; gaserdgg-2130949959415480371.md; gaserdgg-2131346400856178778.md; PinacleTerminal-2130254912248263129.md; SDLeoG-2132881054264402046.md; SDLeoG-2133607448036438396.md; fahadacheemaa-2133481131869646989.md]
+
+The second @SDLeoG test is described in [In-Play Is Where Sports Flow and Maker Fills Are](in-play-sports-flow-and-maker-fills.md), and the 12 ideas in [Crypto Strike Markets](crypto-strike-markets.md). [Source: SDLeoG-2133607448036438396.md; fahadacheemaa-2133481131869646989.md]
 
 "34 strategies, all failed" is how the first @WildTraderB post puts it. The last post corrects the reading: 28 were tested and failed, one was frozen but never run, two stopped at research, and three never started. [Source: WildTraderB-2130564493252215112.md]
 
@@ -55,6 +64,8 @@ Thirty seconds sounds small, but it is 10% of a 5-minute market. [Source: WildTr
 
 @youngidiotfomo's options-model strategy first showed +30% a trade. The backtest had bought the midpoint of an empty order book. [Source: youngidiotfomo-2130033899128475686.md] A related trap in @gaserdgg's NFL data: the price history seems to store the last trade, which bounces between bid and ask, so part of a "reversal" may be that bounce. [Source: gaserdgg-2130949959415480371.md]
 
+Resting orders have their own version of this error, because a backtest can count fills that never come. A reader of @DGLL7777's post warns that assuming every resting order fills makes a strategy look better than it is. On that author's first night with a new filter, 1 of 19 live resting orders filled. This is not a normal fill rate, because the bot had cancelled the other 18 itself. The author blames a cancel threshold that conflicted with the entry threshold, and a 12-second timeout, and has since changed both. [Source: DGLL7777-2133702099217391904.md, with a reply by @fengyun2021] That bot and its 30-day backtest are in [Short-Cycle Crypto Markets](short-cycle-crypto-markets.md).
+
 ### 3. Counting bets before they can all settle
 
 A parlay is marked lost as soon as one leg loses, but is marked won only after its last leg. A sample of "settled so far" is therefore full of losers. @gaserdgg's reading of the same test changed like this [Source: gaserdgg-2131346400856178778.md]:
@@ -73,11 +84,19 @@ The fix is to choose the group by when its bets should have ended, not by whethe
 
 @gaserdgg cut one sample nearly thirty ways. The best price bucket returned +58.8%, but one upset appeared in 7 of its 42 winning tickets, and removing the three most common winning legs left +13.6%. [Source: gaserdgg-2131346400856178778.md]
 
+@SDLeoG wrote down six versions of one rule before testing: buy the favorite at 60–70¢ shortly before a Kalshi silver, oil or natural gas market closes. Bought one hour before the close, it returned +18.6% per dollar over 64 trades in a backtest, on the same data used to study the rule. Bought three hours before, it lost 10%. The author then applied a deflated Sharpe ratio, a score that is marked down for the number of versions tried, and it rejected the rule. The author now only logs new results. The post does not mention fees. A reader asked whether the test used prices that could be bought, and the saved replies hold no answer. [Source: SDLeoG-2132881054264402046.md, with a reply by @TickFoundry]
+
+**Compiler analysis.** At an average price of 65¢, 64 independent trades have a standard error of about 9 points on the return. The +18.6% is then about two standard errors from zero. That would look promising for a single test, but not for the best of six. Silver, oil and gas prices can also move together, which makes the real uncertainty larger.
+
+Careful rules do not remove this error. @fahadacheemaa wrote each of 12 rules down before testing it and judged it only on months it had not seen. One passed, trading hourly markets only, and it has returned −2.2% on paper since. [Source: fahadacheemaa-2133481131869646989.md] **Compiler analysis:** with 12 attempts, one lucky pass is not surprising. A test that a worthless rule passes 5% of the time would pass at least one of 12 such rules 46% of the time, if the tests were independent. The post does not state its pass mark.
+
 A live example of the risk is @warrengg_'s bet on first-half goals in the Dutch second division. Over 171 matches, betting every match lost 6%, prices of 0.54 or more lost 56%, and one filtered group made 49%. The post then bets on that group. The author says the sample is small and uses a minimum stake, but gives no group size and does not say whether the cut-offs were chosen before or after seeing the results. [Source: warrengg_-2131439629257642025.md]
 
 ### 5. One good week
 
 @youngidiotfomo's count of early trades in new Bitcoin markets first showed +8.75%. Split by month over 271 days, early traders lost in eight months of ten. The gain came from one week, the December crash. [Source: youngidiotfomo-2130033899128475686.md]
+
+A good start can mislead in the same way. @fahadacheemaa's paper account was up $178.45 after nine days, lost $137.26 on the tenth, and stood at −$33.24 after 43 days. [Source: fahadacheemaa-2133481131869646989.md]
 
 ### 6. Applying today's rules to old data
 
@@ -147,6 +166,10 @@ Count independent events, not rows.
 - [raw/0xSurferX-2129593585817243716.md](../raw/0xSurferX-2129593585817243716.md) -- A reply on fee schedules in replays
 - [raw/pingyujc-2131176003246731623.md](../raw/pingyujc-2131176003246731623.md) -- Why a thin exchange's own closing price is a weak benchmark
 - [raw/PinacleTerminal-2131868035690475523.md](../raw/PinacleTerminal-2131868035690475523.md) -- CLV of 613 bets on Kalshi and Polymarket. The post promotes the author's own betting tool
+- [raw/SDLeoG-2132881054264402046.md](../raw/SDLeoG-2132881054264402046.md) -- Six versions of a favorite-buying rule on Kalshi commodity markets, rejected
+- [raw/SDLeoG-2133607448036438396.md](../raw/SDLeoG-2133607448036438396.md) -- In-game buying on Kalshi against sportsbook prices
+- [raw/DGLL7777-2133702099217391904.md](../raw/DGLL7777-2133702099217391904.md) -- A night when 1 of 19 live resting orders filled because the bot cancelled the rest, and a reply on assumed fills
+- [raw/fahadacheemaa-2133481131869646989.md](../raw/fahadacheemaa-2133481131869646989.md) -- Twelve ideas written down before testing, and the one that passed and then lost
 
 ## Related
 
@@ -164,6 +187,7 @@ Count independent events, not rows.
 - [Weather Trading & Data-Driven Bots](weather-trading-bots.md) -- A forecast that was good and a strategy that still lost
 - [Fees, Rebates and Who Keeps the Spread](fees-rebates-and-who-keeps-the-spread.md) -- Taker fees by price on Polymarket and Kalshi
 - [Buying Nearly Decided Outcomes](buying-nearly-decided-outcomes.md) -- A 100% win rate over eight days, and why it proves little
+- [Crypto Strike Markets: Above, Touch and Range Contracts](crypto-strike-markets.md) -- The Kalshi bot and its 12 tested ideas
 
 ## Open Questions
 

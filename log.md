@@ -122,3 +122,4 @@ Append-only log of all ingest, compile, and query operations.
 - **2026-12-18T15:25:48.356Z** — Ingested X Article via x_api_v2_article_plain_text: https://x.com/fahadacheemaa/status/2133481131869646989 → raw/fahadacheemaa-2133481131869646989.md (1 replies)
 - **2026-12-18T15:25:49.205Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/SDLeoG/status/2133607448036438396 → raw/SDLeoG-2133607448036438396.md (1 replies)
 - **2026-12-18T15:25:49.206Z** — Batch ingest complete: 10 fetched, 0 skipped, 0 failed from 10 URLs
+- **2026-12-19T06:20:17.817Z** — Weekly compile: 24 sources. 2 new articles, 18 updated. 120 health issues (0 errors).

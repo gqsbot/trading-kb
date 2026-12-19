@@ -2,9 +2,9 @@
 title: "Autoresearch & AI Agent Optimization for Trading"
 type: wiki
 tags: [autoresearch, ai-agents, market-making, parallel-search, karpathy, paradigm, mimir, orchestration]
-sources: [raw/karpathy-2030371219518931079.md, raw/real_dr_pump-2042880400737931401.md, raw/ryanli-2042694073639932219.md, raw/zhimao_liu-2042704972022976527.md, raw/Chris_Worsey-2031821234795659717.md, raw/chrisworsey55-atlas-gic.md, raw/PinacleTerminal-2130254912248263129.md, raw/WildTraderB-2130217005102006629.md, raw/WildTraderB-2130564493252215112.md, raw/Mikocrypto11-2129091265736458549.md]
-source_count: 10
-last_compiled: 2026-12-13
+sources: [raw/karpathy-2030371219518931079.md, raw/real_dr_pump-2042880400737931401.md, raw/ryanli-2042694073639932219.md, raw/zhimao_liu-2042704972022976527.md, raw/Chris_Worsey-2031821234795659717.md, raw/chrisworsey55-atlas-gic.md, raw/PinacleTerminal-2130254912248263129.md, raw/WildTraderB-2130217005102006629.md, raw/WildTraderB-2130564493252215112.md, raw/Mikocrypto11-2129091265736458549.md, raw/danielsapkota-2132886581056835614.md, raw/fahadacheemaa-2133481131869646989.md]
+source_count: 12
+last_compiled: 2026-12-19
 ---
 
 # Autoresearch & AI Agent Optimization for Trading
@@ -207,6 +207,8 @@ The practices that worked in the hackathon have direct equivalents on real data:
 
 **Compiler analysis.** Fresh seeds are free in a simulator. Fresh market data arrives one day at a time, so on real markets the number of ideas should be limited by how much new data is available to test them, not by compute.
 
+**Two live attempts with coding agents.** @danielsapkota gave Codex a database and one target: match the accuracy of the order book without looking at the book. It found most categories well priced and post-count markets less so. The maker bot built from that earned a few thousand dollars, by the author's account. See [Counting Markets: Posts and Spoken Words](counting-markets-posts-and-words.md). [Source: danielsapkota-2132886581056835614.md] @fahadacheemaa built a Kalshi bot with Claude Code in about a week, and it lost a little on paper and in real money. The author's conclusion is that a bot runs an edge faster but does not create one. See [Crypto Strike Markets](crypto-strike-markets.md). [Source: fahadacheemaa-2133481131869646989.md]
+
 A public project collects failed short-cycle bots in this spirit (`polymarket-bot-research`), and another gives agents 45 tools for reading Polymarket and placing orders (`polymarket-mcp-server`). Neither was reviewed here. [Source: Mikocrypto11-2129091265736458549.md]
 
 ## Sources
@@ -221,12 +223,15 @@ A public project collects failed short-cycle bots in this spirit (`polymarket-bo
 - [raw/WildTraderB-2130217005102006629.md](../raw/WildTraderB-2130217005102006629.md) -- Frozen rules and forward testing
 - [raw/WildTraderB-2130564493252215112.md](../raw/WildTraderB-2130564493252215112.md) -- The full list of 34 strategy projects, none of which passed: 28 tested and failed, 6 never tested
 - [raw/Mikocrypto11-2129091265736458549.md](../raw/Mikocrypto11-2129091265736458549.md) -- Two open-source projects for agents and bot research
+- [raw/danielsapkota-2132886581056835614.md](../raw/danielsapkota-2132886581056835614.md) -- A maker strategy built by Codex against an accuracy target. The post promotes the author's trading platform
+- [raw/fahadacheemaa-2133481131869646989.md](../raw/fahadacheemaa-2133481131869646989.md) -- A Kalshi bot built with Claude Code that lost money
 
 ## Related
 
 - [Polymarket Trading Strategies](polymarket-trading-strategies.md) -- Market making on live prediction markets vs. the simulated environment used in the Paradigm hackathon
 - [Maker Edge Map from the Public Tape](maker-edge-map-from-the-public-tape.md) -- A deterministic evaluator built from public trades, scored at settlement [Source: generated exploration 2026-12-04]
 - [Testing a Strategy Without Fooling Yourself](testing-a-strategy-without-fooling-yourself.md) -- The testing errors an automated search multiplies, with their measured size
+- [Counting Markets: Posts and Spoken Words](counting-markets-posts-and-words.md) -- A live maker bot built by a coding agent
 
 ## Open Questions
 

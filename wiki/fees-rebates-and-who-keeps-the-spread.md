@@ -4,10 +4,10 @@ type: wiki
 origin: generated
 date: 2026-12-04
 tags: [polymarket, fees-and-rebates, market-making, liquidity-rewards, competition, sports, wallet-analysis]
-sources: [outputs/explore-2026-12-04.md, raw/runes_leo-2026824251165258235.md, raw/Mikocrypto11-2127276086677700915.md, raw/gemchange_ltd-2025313265551651240.md, raw/0xSurferX-2129593585817243716.md, raw/WildTraderB-2128757612770710011.md, raw/WildTraderB-2130564493252215112.md, raw/herman_m8-2130380787350466893.md, raw/RohOnChain-2115480282577117588.md, raw/0xvacola-2130795768868925524.md, raw/PinacleTerminal-2131868035690475523.md, raw/dylancookquant-2131874254220136900.md, raw/herman_m8-2131858427744027080.md]
-source_count: 13
+sources: [outputs/explore-2026-12-04.md, raw/runes_leo-2026824251165258235.md, raw/Mikocrypto11-2127276086677700915.md, raw/gemchange_ltd-2025313265551651240.md, raw/0xSurferX-2129593585817243716.md, raw/WildTraderB-2128757612770710011.md, raw/WildTraderB-2130564493252215112.md, raw/herman_m8-2130380787350466893.md, raw/RohOnChain-2115480282577117588.md, raw/0xvacola-2130795768868925524.md, raw/PinacleTerminal-2131868035690475523.md, raw/dylancookquant-2131874254220136900.md, raw/herman_m8-2131858427744027080.md, raw/0xyanni-2132789140152541618.md, raw/notoddsguy-2132332253531279830.md, raw/herman_m8-2132942830003712487.md, raw/herman_m8-2133302499855479061.md, raw/herman_m8-2132541132852576530.md, raw/herman_m8-2132225127739765163.md]
+source_count: 19
 status: draft
-last_compiled: 2026-12-13
+last_compiled: 2026-12-19
 ---
 
 # Fees, Rebates and Who Keeps the Spread
@@ -78,6 +78,26 @@ Rebates were larger than the trading profit. By sport, soccer returned +1.18% an
 
 thestingsnake is a taker on 99.2% of its fills and has earned $1.00 of maker rebates in its lifetime (O, profile). The source post reports $312,513 of fees paid. Its profile's headline profit of $632,405 minus those fees is $319,892 (D), close to the leaderboard's $314,917 (O). A taker's result is its gross edge minus the fee, with nothing coming back. [Source: outputs/explore-2026-12-04.md § 2.2]
 
+**A wallet that paid more in fees than it kept.** @notoddsguy examined a Polymarket wallet that trades only the video game Dota 2. These are real trades by somebody else's wallet, all-time to 7 December 2026. The author does not name the wallet in the saved post. [Source: notoddsguy-2132332253531279830.md]
+
+| Item | Amount |
+|---|---|
+| Profit shown on the profile, before fees | $1.29M |
+| Fees paid | −$899.2K |
+| Taker rebates | +$299.3K |
+| Maker rebates | +$5.2K |
+| Left after fees and rebates | $690.8K |
+
+Only about 10% of its fills look like resting orders, so it pays the taker fee on nearly everything. The path was rough: the largest fall from a peak was $1.75M, more than the $1.29M total profit before fees. A month earlier it was about $533K down, and the last 30 days made $1.22M. The author calls the trading style "a likely read", not a confirmed one. [Source: notoddsguy-2132332253531279830.md]
+
+**Compiler analysis.**
+
+- The post says taker rebates are 44.1% of the final result. That is the share of all rebates. Taker rebates alone are 43.3%.
+- The post also quotes a leaderboard profit of $404.9K, counting settled markets only. It does not explain the gap to $690.8K.
+- The profile picture in the post shows $1,337,913, not $1.29M. It may have been taken after 7 December. [Source: image 2132332253531279830_1.png]
+- The post says the wallet keeps $0.67 of every $100 traded. That may understate it. Fees are 0.87% of the $103.7M volume. At the wallet's average price of 41¢, the sports formula takes about 3% of the dollars spent at today's rate, and about 1.8% at the rate before 10 July 2026. The volume figure may therefore count shares and not dollars, as described in [Data Infrastructure & Production Trading Systems](data-infrastructure-production-systems.md).
+- The rebates returned about a third of the fees. Someone copying the trades at small size would pay the same fee rate without that refund.
+
 Price matters as much as volume. Another sports wallet, which opened 87% of its positions at 95¢ or higher, reportedly paid $23,559 in fees, net of refunds, on $42.1M of volume. That is 0.056%. How much of that volume was taker trading is not stated. [Source: herman_m8-2131858427744027080.md; image 2131858427744027080_1.png] See [Buying Nearly Decided Outcomes](buying-nearly-decided-outcomes.md).
 
 ## What a Small Maker Receives
@@ -135,7 +155,7 @@ Unchanged: sports at 0.05, geopolitics at zero, no maker fee, and liquidity rewa
 
 **What "$200,000 of volume" means.** A reader says the tiers count shares × p × (1 − p), so $200K of weighted volume is at least $400K of real trading. [Source: 0xSurferX-2129593585817243716.md, reply by @0xstackdev] **Compiler analysis:** under that formula the dollars needed are $200,000 ÷ (1 − p): about $222,000 at 10¢, $400,000 at 50¢ and $2,000,000 at 90¢. The reader's "at least $400K" holds at 50¢ and above. Trading favorites makes the first tier much harder to reach.
 
-## Added 2026-12-12: How Much of a Winner's Profit Is Rebate
+## How Much of a Winner's Profit Is Rebate
 
 | Wallet | Profit in the sample | Share from rebates | Source |
 |---|---|---|---|
@@ -145,14 +165,22 @@ Unchanged: sports at 0.05, geopolitics at zero, no maker fee, and liquidity rewa
 | GoodFallen | $116,570 | 62% | same |
 | RN1, 31 days, all sports | $214,864 | 61% | computed from the RN1 table above |
 | stepahead | $81,168 | about 50% | WildTraderB-2130564493252215112.md |
+| ply-pm0, October to 15 December, 5-minute crypto | $83,737 | 47% | computed from 0xyanni-2132789140152541618.md |
+| The Dota 2 wallet above, all-time to 7 December | $690.8K | 44% | computed from notoddsguy-2132332253531279830.md |
+| bipbipbop, Musk post counts, 13 months | $145,969 | 23%, with rewards | computed from herman_m8-2132942830003712487.md, image 2132942830003712487_0.png |
 | almach, lifetime | $582,569 | 12% | computed from herman_m8-2130380787350466893.md, image 2130380787350466893_1.png |
 | bosona, lifetime | $581,034 | 12% | same |
+| Quarrelsome-Branch, word markets and others, 28 months | $127,103 | 4%, with rewards and yield | computed from herman_m8-2133302499855479061.md, image 2133302499855479061_2.png |
+| LonnieHawkinss, football, under 5 months | $431,533 | 3%, with rewards | computed from herman_m8-2132541132852576530.md, image 2132541132852576530_2.jpg |
+| completion, crypto strikes, 40 months | $537,968 | 3%, with rewards and yield | computed from herman_m8-2132225127739765163.md, image 2132225127739765163_2.png |
 
 Across all its markets, Bonereaper's trading lost $20,346 while rebates paid $91,196. [Source: WildTraderB-2130564493252215112.md] The first post in that series set the $91,196 beside the $72,992 total. They cover different sets of markets, and the last post separates them. [Source: WildTraderB-2128757612770710011.md]
 
 In a reply to another post, a reader describes a similar case on the taker side: a bot whose $700K chart was drawn before $704K of fees, with its profit coming from taker rebates. Not checked. [Source: RohOnChain-2115480282577117588.md, reply by @null_bias]
 
-**Compiler analysis.** Six of the eight wallets get half or more of their profit from rebates. Most of these samples fall before the 20 November change, so the shares describe the old rules. Copying such a wallet's trades at small size copies the part that earns little or loses.
+For ply-pm0 the $39.4K counts maker and taker rebates together. [Source: 0xyanni-2132789140152541618.md; image 2132789140152541618_0.jpg] The wallet is described in [Short-Cycle Crypto Markets](short-cycle-crypto-markets.md). The records of bipbipbop and Quarrelsome-Branch are in [Counting Markets: Posts and Spoken Words](counting-markets-posts-and-words.md), that of LonnieHawkinss in [In-Play Is Where Sports Flow and Maker Fills Are](in-play-sports-flow-and-maker-fills.md), and that of completion in [Crypto Strike Markets](crypto-strike-markets.md).
+
+**Compiler analysis.** Six of the 14 wallets get half or more of their profit from rebates, and two more come close. High volume alone does not decide it: almach and bosona each made more than 800,000 fills, and rebates are 12% of their profit. Most of these samples fall before the 20 November change, so the shares describe the old rules. ply-pm0 was down $3.5K for 1 to 15 December, after the change, but half a month of one wallet does not show the cause. Copying such a wallet's trades at small size copies the part that earns little or loses.
 
 **Rewards for small makers, disputed.** An account that tracks liquidity rewards says the change did not touch them: the ten best reward markets pay a median of $44–47 a day per $100 quoted, up from $39–41. [Source: 0xSurferX-2129593585817243716.md, reply by @LPRadarTeam] @WildTraderB estimated about $2 a day for liquidity provision under the old rules and no rebate under the new ones. [Source: WildTraderB-2130564493252215112.md] The first is a best case from an interested party and the second is one small account's estimate.
 
@@ -172,6 +200,12 @@ In a reply to another post, a reader describes a similar case on the taker side:
 - [raw/PinacleTerminal-2131868035690475523.md](../raw/PinacleTerminal-2131868035690475523.md) -- Kalshi's taker fee by price. The post promotes the author's own betting tool
 - [raw/dylancookquant-2131874254220136900.md](../raw/dylancookquant-2131874254220136900.md) -- The same formula with rounding per order, and a chart for 1 and 100 contracts
 - [raw/herman_m8-2131858427744027080.md](../raw/herman_m8-2131858427744027080.md) -- Fees of a wallet that buys mostly above 95¢. The post's wallet link carries a referral code
+- [raw/0xyanni-2132789140152541618.md](../raw/0xyanni-2132789140152541618.md) -- Profit and rebates of ply-pm0. The post's wallet link carries a referral code
+- [raw/notoddsguy-2132332253531279830.md](../raw/notoddsguy-2132332253531279830.md) -- Fees and rebates of a Dota 2 wallet
+- [raw/herman_m8-2132942830003712487.md](../raw/herman_m8-2132942830003712487.md) -- Rebates and rewards of bipbipbop. The post's wallet link carries a referral code
+- [raw/herman_m8-2133302499855479061.md](../raw/herman_m8-2133302499855479061.md) -- Rebates and rewards of Quarrelsome-Branch. The post's wallet link carries a referral code
+- [raw/herman_m8-2132541132852576530.md](../raw/herman_m8-2132541132852576530.md) -- Rebates and rewards of LonnieHawkinss. The post's wallet link carries a referral code
+- [raw/herman_m8-2132225127739765163.md](../raw/herman_m8-2132225127739765163.md) -- Rewards and yield of completion. The post's wallet link carries a referral code
 
 ## Related
 
@@ -188,6 +222,8 @@ In a reply to another post, a reader describes a similar case on the taker side:
 - [Arbitrage Detection & Mathematical Foundations](arbitrage-detection-mathematical-foundations.md) -- Where the fee sets the smallest gap worth taking
 - [Buying Nearly Decided Outcomes](buying-nearly-decided-outcomes.md) -- Trades at 95¢ and above, where the fee is smallest
 - [Testing a Strategy Without Fooling Yourself](testing-a-strategy-without-fooling-yourself.md) -- A price test in which the fee may explain the result
+- [Crypto Strike Markets: Above, Touch and Range Contracts](crypto-strike-markets.md) -- A Kalshi bot whose small loss may be no more than its fees
+- [Counting Markets: Posts and Spoken Words](counting-markets-posts-and-words.md) -- Two of the wallets in the rebate table
 
 ## Open Questions
 

@@ -4,10 +4,10 @@ type: wiki
 origin: generated
 date: 2026-12-04
 tags: [polymarket, market-making, backtesting, autoresearch, data-infrastructure, evaluation, sports, quantitative-trading]
-sources: [outputs/explore-2026-12-04.md, raw/pingyujc-2131176003246731623.md, raw/WildTraderB-2128757612770710011.md, raw/0xvacola-2130795768868925524.md]
-source_count: 4
+sources: [outputs/explore-2026-12-04.md, raw/pingyujc-2131176003246731623.md, raw/WildTraderB-2128757612770710011.md, raw/0xvacola-2130795768868925524.md, raw/lo_tech-2133215088815353990.md]
+source_count: 5
 status: draft
-last_compiled: 2026-12-13
+last_compiled: 2026-12-19
 ---
 
 # Maker Edge Map from the Public Tape
@@ -107,6 +107,7 @@ These are the questions on which real orders, or a virtual book filled conservat
 
 - The data API's default trade view is taker-only. The data-infrastructure article describes the related trap in the activity feed, where maker and taker rows are easy to confuse. [Source: data-infrastructure-production-systems.md]
 - Reading the tennis long tail (1,376 markets) was stopped by the host's memory guard after 58 markets. The fetch script is resumable by market.
+- The tape changed on 14 December 2026. On Polymarket's new engine the trade feed appears to print one line per resting order filled, where it used to print one per incoming order. [Source: lo_tech-2133215088815353990.md] The results on this page were read before that date. A later run should check what one row stands for before it counts trades.
 
 ## Added 2026-12-12: The Same Question Elsewhere
 
@@ -123,6 +124,7 @@ These are the questions on which real orders, or a virtual book filled conservat
 - [raw/pingyujc-2131176003246731623.md](../raw/pingyujc-2131176003246731623.md) -- Maker returns on Novig, before and during games
 - [raw/WildTraderB-2128757612770710011.md](../raw/WildTraderB-2128757612770710011.md) -- Win rate of filled against unfilled windows
 - [raw/0xvacola-2130795768868925524.md](../raw/0xvacola-2130795768868925524.md) -- Fills during a slow cancel
+- [raw/lo_tech-2133215088815353990.md](../raw/lo_tech-2133215088815353990.md) -- How the trade feed counts trades since 14 December 2026
 
 ## Related
 

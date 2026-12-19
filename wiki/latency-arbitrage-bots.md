@@ -2,9 +2,9 @@
 title: "Latency Arbitrage Bots on Polymarket"
 type: wiki
 tags: [arbitrage, bots, polymarket, latency, claude, risk-management, kelly-criterion]
-sources: [raw/0x_Discover-2039266206377488463.md, raw/Mikocrypto11-2127276086677700915.md, raw/0xvacola-2131284225462566914.md, raw/0xSurferX-2129593585817243716.md, raw/WildTraderB-2128757612770710011.md, raw/WildTraderB-2130564493252215112.md, raw/RohOnChain-2115480282577117588.md, raw/imanelose-2129578932076712101.md]
-source_count: 8
-last_compiled: 2026-12-13
+sources: [raw/0x_Discover-2039266206377488463.md, raw/Mikocrypto11-2127276086677700915.md, raw/0xvacola-2131284225462566914.md, raw/0xSurferX-2129593585817243716.md, raw/WildTraderB-2128757612770710011.md, raw/WildTraderB-2130564493252215112.md, raw/RohOnChain-2115480282577117588.md, raw/imanelose-2129578932076712101.md, raw/0xvacola-2133102595803611481.md, raw/0xhorizen-2132801001207783885.md, raw/0xvacola-2132402249582219712.md, raw/0xvacola-2132905119939264668.md, raw/fahadacheemaa-2133481131869646989.md]
+source_count: 13
+last_compiled: 2026-12-19
 ---
 
 # Latency Arbitrage Bots on Polymarket
@@ -114,12 +114,16 @@ The 0x8dxd record above ends in April 2026. Sources from October to December 202
 
 | Then | Now | Source |
 |---|---|---|
-| One closing price decides the market | 5- and 15-minute crypto markets settle on a 60-second average | 0xvacola-2131284225462566914.md |
+| One closing price decides the market | 5- and 15-minute crypto markets settle on a 60-second average, since 14 August 2026 according to one author | 0xvacola-2131284225462566914.md; 0xvacola-2133102595803611481.md |
 | Taker fees not discussed | Taker rate 0.05 on BTC 5- and 15-minute markets, after 0.07 until 20 November | 0xSurferX-2129593585817243716.md |
-| 2 to 3 seconds before the odds correct | Price moves 1.48¢ in the first second after a signal, more than the 1.02¢ edge | WildTraderB-2130564493252215112.md |
-| Takers race each other | Takers are held 150 ms on the new engine, with a plan to shorten it; makers can cancel in about 15 ms | 0xvacola-2131284225462566914.md |
+| 2 to 3 seconds before the odds correct | In one author's 8-day simulated test of a momentum strategy, the price moved 1.48¢ on average in the first second after a signal, more than the strategy's 1.02¢ edge on paper | WildTraderB-2130564493252215112.md; image 2130564493252215112_2.jpg |
+| Takers race each other | Crypto takers are held 150 ms. The new engine of 14 December kept the same delay, according to one author, and a cut to 100 ms was scheduled for 18 December. Two traders report cancelling in about 5 ms (private line) and 33 ms (public internet) | 0xhorizen-2132801001207783885.md; 0xvacola-2132402249582219712.md, replies |
+
+**One taker's account of the new engine.** A reader says a bot that had turned $10 into over $20,000 then lost all its accounts after the change. Eight of nine orders were rejected, and the one that filled was slow. None of this was verified. @0xvacola answered that such a bot races makers who can cancel in under 5 ms, and that the order that does fill is usually a bad one. [Source: 0xvacola-2132905119939264668.md, replies by @xxxxxfwdf2f22f2 and the author] How fast quotes disappear after a price jump is measured in [Short-Cycle Crypto Markets](short-cycle-crypto-markets.md).
 
 **Independent attempts failed at small size.** @WildTraderB rented servers in Amsterdam, Singapore and Tokyo and rebuilt the momentum-after-Binance strategy. It made +$228 in 8 days of simulated forward trading, with an interval that includes zero. A stricter retest lost $282.96 over 1,262 trades. [Source: WildTraderB-2128757612770710011.md; WildTraderB-2130564493252215112.md]
+
+**No lag on Kalshi's longer markets, in one test.** @fahadacheemaa looked for a delay between Binance and Kalshi's hourly and daily crypto markets and found that prices match within the same second. The post gives no data for this. [Source: fahadacheemaa-2133481131869646989.md] The bot behind the test is described in [Crypto Strike Markets](crypto-strike-markets.md).
 
 **A high win rate is not an edge.** Buying at 99¢ pays only if fewer than 1% of outcomes flip. One wallet stayed under that line on its own trades, and a replay of them from public data did not. [Source: WildTraderB-2128757612770710011.md; image 2128757612770710011_3.jpg] The figures, with two more wallets, are in [Buying Nearly Decided Outcomes](buying-nearly-decided-outcomes.md). The 85–98% win rates quoted above need the same test: win rate against price paid.
 
@@ -131,12 +135,17 @@ A longer list of bot types, with the marks each leaves in its trade history, is 
 
 - [raw/0x_Discover-2039266206377488463.md](../raw/0x_Discover-2039266206377488463.md) — Complete guide to the 0x8dxd arbitrage bot: mechanism, 4 strategy types, timeline, Claude vs OpenClaw comparison, human vs bot data, build guide, and risk assessment
 - [raw/Mikocrypto11-2127276086677700915.md](../raw/Mikocrypto11-2127276086677700915.md) -- In-play tennis bot, compared by its author with BTC short-cycle two-sided arbitrage
-- [raw/0xvacola-2131284225462566914.md](../raw/0xvacola-2131284225462566914.md) -- New engine, taker hold, settlement average
+- [raw/0xvacola-2131284225462566914.md](../raw/0xvacola-2131284225462566914.md) -- Settlement on a 60-second average
+- [raw/0xvacola-2133102595803611481.md](../raw/0xvacola-2133102595803611481.md) -- Date of the settlement change
+- [raw/0xhorizen-2132801001207783885.md](../raw/0xhorizen-2132801001207783885.md) -- The taker hold at launch and its planned cut
+- [raw/0xvacola-2132402249582219712.md](../raw/0xvacola-2132402249582219712.md) -- Cancel times after launch, in the replies
+- [raw/0xvacola-2132905119939264668.md](../raw/0xvacola-2132905119939264668.md) -- A taker's account of the change, in the replies
 - [raw/0xSurferX-2129593585817243716.md](../raw/0xSurferX-2129593585817243716.md) -- Fee change
 - [raw/WildTraderB-2128757612770710011.md](../raw/WildTraderB-2128757612770710011.md) -- Failed replications and the 99¢ replay
 - [raw/WildTraderB-2130564493252215112.md](../raw/WildTraderB-2130564493252215112.md) -- Momentum strategy: final figures
 - [raw/RohOnChain-2115480282577117588.md](../raw/RohOnChain-2115480282577117588.md) -- Promotional playbook for 5-minute markets, with skeptical replies
 - [raw/imanelose-2129578932076712101.md](../raw/imanelose-2129578932076712101.md) -- Six bot types
+- [raw/fahadacheemaa-2133481131869646989.md](../raw/fahadacheemaa-2133481131869646989.md) -- No lag found between Binance and Kalshi
 
 ## Related
 
@@ -148,9 +157,10 @@ A longer list of bot types, with the marks each leaves in its trade history, is 
 - [Order Caps Choose the Price Band](order-caps-choose-the-price-band.md) -- Side effect of small position caps: they select the price band [Source: generated exploration 2026-12-04]
 - [Choosing a Niche by Learning Rate and Reachable Size](niche-selection-by-learning-rate.md) -- Short-cycle crypto against other fast-resolving families [Source: generated exploration 2026-12-04]
 - [Short-Cycle Crypto Markets](short-cycle-crypto-markets.md) -- These markets as of December 2026: settlement, fees, cancel speed
-- [Cross-Venue Gaps and Settlement Rules](cross-venue-gaps-and-settlement-rules.md) -- Gaps caused by rules rather than speed
+- [Cross-Venue Gaps and Settlement Rules](cross-venue-gaps-and-settlement-rules.md) -- Gaps between venues, from different rules and from slow repricing during games
 - [Data Infrastructure & Production Trading Systems](data-infrastructure-production-systems.md) -- How to recognize each bot type from its trades
 - [Buying Nearly Decided Outcomes](buying-nearly-decided-outcomes.md) -- Win rate against price paid, worked through for the 99¢ strategy
+- [Crypto Strike Markets: Above, Touch and Range Contracts](crypto-strike-markets.md) -- Slower crypto markets, where one test found no lag to trade
 
 ## Open Questions
 
