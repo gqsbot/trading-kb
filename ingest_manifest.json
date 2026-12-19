@@ -738,5 +738,58 @@
     "links_found": [],
     "fetched_at": "2026-12-18T15:25:49.205Z",
     "replies_fetched": 1
+  },
+  "https://x.com/0xvacola/status/2134033694696345604": {
+    "status": "fetched",
+    "file": "raw/0xvacola-2134033694696345604.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://twitter.com/0xvacola/status/2133940757941665846"
+    ],
+    "fetched_at": "2026-12-19T17:45:59.255Z",
+    "replies_fetched": 8
+  },
+  "https://x.com/SuhailKakar/status/2133597072880255341": {
+    "status": "fetched",
+    "file": "raw/SuhailKakar-2133597072880255341.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [],
+    "fetched_at": "2026-12-19T17:46:00.048Z",
+    "replies_fetched": 91
+  },
+  "https://x.com/notoddsguy/status/2133781804037648556": {
+    "status": "fetched",
+    "file": "raw/notoddsguy-2133781804037648556.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://twitter.com/notoddsguy/status/2099552377733107902"
+    ],
+    "fetched_at": "2026-12-19T17:46:01.013Z",
+    "replies_fetched": 3
+  },
+  "https://x.com/herman_m8/status/2134229506554470750": {
+    "status": "fetched",
+    "file": "raw/herman_m8-2134229506554470750.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://polymarket.com/@ZaiZoiBele?via=henrikh"
+    ],
+    "fetched_at": "2026-12-19T17:46:02.605Z",
+    "replies_fetched": 3
+  },
+  "https://x.com/herman_m8/status/2133701657103856086": {
+    "status": "fetched",
+    "file": "raw/herman_m8-2133701657103856086.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://polymarket.com/@cat-dog?via=henrikh"
+    ],
+    "fetched_at": "2026-12-19T17:46:04.266Z",
+    "replies_fetched": 1
   }
 }
