@@ -840,5 +840,57 @@
     ],
     "fetched_at": "2026-12-20T15:25:28.338Z",
     "replies_fetched": 1
+  },
+  "https://x.com/herman_m8/status/2135007868784935013": {
+    "status": "fetched",
+    "file": "raw/herman_m8-2135007868784935013.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://polymarket.com/@C03B?via=henrikh"
+    ],
+    "fetched_at": "2026-12-21T15:25:42.220Z",
+    "replies_fetched": 0
+  },
+  "https://x.com/eulerexp/status/2134865191976255618": {
+    "status": "fetched",
+    "file": "raw/eulerexp-2134865191976255618.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [],
+    "fetched_at": "2026-12-21T15:25:43.245Z",
+    "replies_fetched": 0
+  },
+  "https://x.com/Oliver_Asyou/status/2134869278314909781": {
+    "status": "fetched",
+    "file": "raw/Oliver_Asyou-2134869278314909781.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [],
+    "fetched_at": "2026-12-21T15:25:44.096Z",
+    "replies_fetched": 22
+  },
+  "https://x.com/DGLL7777/status/2134877057406632034": {
+    "status": "fetched",
+    "file": "raw/DGLL7777-2134877057406632034.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "http://Predict.fun",
+      "https://Predict.fun"
+    ],
+    "fetched_at": "2026-12-21T15:25:44.843Z",
+    "replies_fetched": 0
+  },
+  "https://x.com/mmoyshaa/status/2134993428094017628": {
+    "status": "fetched",
+    "file": "raw/mmoyshaa-2134993428094017628.md",
+    "type": "x_article",
+    "source_method": "x_api_v2_article_plain_text",
+    "links_found": [
+      "https://x.com/i/article/2134766773413224448"
+    ],
+    "fetched_at": "2026-12-21T15:25:45.649Z",
+    "replies_fetched": 28
   }
 }
