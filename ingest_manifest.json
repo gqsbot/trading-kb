@@ -892,5 +892,58 @@
     ],
     "fetched_at": "2026-12-21T15:25:45.649Z",
     "replies_fetched": 28
+  },
+  "https://x.com/0xvacola/status/2135069860556153250": {
+    "status": "fetched",
+    "file": "raw/0xvacola-2135069860556153250.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://twitter.com/0xvacola/status/2135036893788012649"
+    ],
+    "fetched_at": "2026-12-22T15:25:28.428Z",
+    "replies_fetched": 13
+  },
+  "https://x.com/0xvacola/status/2135322090353918190": {
+    "status": "fetched",
+    "file": "raw/0xvacola-2135322090353918190.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://twitter.com/0xvacola/status/2135036893788012649"
+    ],
+    "fetched_at": "2026-12-22T15:25:29.312Z",
+    "replies_fetched": 15
+  },
+  "https://x.com/mmoyshaa/status/2135312394968559780": {
+    "status": "fetched",
+    "file": "raw/mmoyshaa-2135312394968559780.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://twitter.com/mmoyshaa/status/2135107491675471931"
+    ],
+    "fetched_at": "2026-12-22T15:25:30.194Z",
+    "replies_fetched": 26
+  },
+  "https://x.com/JRabik/status/2135375426348269983": {
+    "status": "fetched",
+    "file": "raw/JRabik-2135375426348269983.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [],
+    "fetched_at": "2026-12-22T15:25:31.025Z",
+    "replies_fetched": 0
+  },
+  "https://x.com/0xyanni/status/2135328623447978282": {
+    "status": "fetched",
+    "file": "raw/0xyanni-2135328623447978282.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://twitter.com/0xyanni/status/2132011540010463696"
+    ],
+    "fetched_at": "2026-12-22T15:25:32.175Z",
+    "replies_fetched": 5
   }
 }
