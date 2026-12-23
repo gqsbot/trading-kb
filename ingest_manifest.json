@@ -945,5 +945,59 @@
     ],
     "fetched_at": "2026-12-22T15:25:32.175Z",
     "replies_fetched": 5
+  },
+  "https://x.com/0xvacola/status/2135628168551670079": {
+    "status": "fetched",
+    "file": "raw/0xvacola-2135628168551670079.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [],
+    "fetched_at": "2026-12-23T15:25:28.089Z",
+    "replies_fetched": 13
+  },
+  "https://x.com/Oliver_Asyou/status/2135670245537009781": {
+    "status": "fetched",
+    "file": "raw/Oliver_Asyou-2135670245537009781.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://twitter.com/i/status/2135628168551670079"
+    ],
+    "fetched_at": "2026-12-23T15:25:29.408Z",
+    "replies_fetched": 12
+  },
+  "https://x.com/DGLL7777/status/2135732936121172121": {
+    "status": "fetched",
+    "file": "raw/DGLL7777-2135732936121172121.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "http://Predict.fun",
+      "https://Predict.fun"
+    ],
+    "fetched_at": "2026-12-23T15:25:30.128Z",
+    "replies_fetched": 3
+  },
+  "https://x.com/0xKorens/status/2135354475179086115": {
+    "status": "fetched",
+    "file": "raw/0xKorens-2135354475179086115.md",
+    "type": "x_article",
+    "source_method": "x_api_v2_article_plain_text",
+    "links_found": [
+      "https://x.com/i/article/2135008532080578560"
+    ],
+    "fetched_at": "2026-12-23T15:25:30.967Z",
+    "replies_fetched": 39
+  },
+  "https://x.com/herman_m8/status/2135390545123926099": {
+    "status": "fetched",
+    "file": "raw/herman_m8-2135390545123926099.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://polymarket.com/profile/0x7c63520c2ca9b336af0c205b9ccf68217bb393d4?via=henrikh"
+    ],
+    "fetched_at": "2026-12-23T15:25:32.548Z",
+    "replies_fetched": 3
   }
 }
