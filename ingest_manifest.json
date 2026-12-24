@@ -999,5 +999,58 @@
     ],
     "fetched_at": "2026-12-23T15:25:32.548Z",
     "replies_fetched": 3
+  },
+  "https://x.com/0xvacola/status/2136032414296117595": {
+    "status": "fetched",
+    "file": "raw/0xvacola-2136032414296117595.md",
+    "type": "x_article",
+    "source_method": "x_api_v2_article_plain_text",
+    "links_found": [
+      "https://x.com/i/article/2136027973316714496"
+    ],
+    "fetched_at": "2026-12-24T15:25:26.977Z",
+    "replies_fetched": 0
+  },
+  "https://x.com/0xyanni/status/2135781114530959613": {
+    "status": "fetched",
+    "file": "raw/0xyanni-2135781114530959613.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://polymarket.com/profile/0x0d2d845a6ff64e31e04a70afce8a573940767ff5?via=bnAzQhn"
+    ],
+    "fetched_at": "2026-12-24T15:25:27.980Z",
+    "replies_fetched": 4
+  },
+  "https://x.com/0xyanni/status/2136089706492502494": {
+    "status": "fetched",
+    "file": "raw/0xyanni-2136089706492502494.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://polymarket.com/@chairh4ter?via=bnAzQhn"
+    ],
+    "fetched_at": "2026-12-24T15:25:28.869Z",
+    "replies_fetched": 1
+  },
+  "https://x.com/herman_m8/status/2136030476871581718": {
+    "status": "fetched",
+    "file": "raw/herman_m8-2136030476871581718.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://polymarket.com/profile/0xdb5ad26b68d77ae966d29e7180147272ab7a3965?via=henrikh"
+    ],
+    "fetched_at": "2026-12-24T15:25:29.860Z",
+    "replies_fetched": 3
+  },
+  "https://x.com/anshu_code/status/2135951783398875254": {
+    "status": "fetched",
+    "file": "raw/anshu_code-2135951783398875254.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [],
+    "fetched_at": "2026-12-24T15:25:30.723Z",
+    "replies_fetched": 26
   }
 }
