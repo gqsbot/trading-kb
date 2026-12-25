@@ -1052,5 +1052,62 @@
     "links_found": [],
     "fetched_at": "2026-12-24T15:25:30.723Z",
     "replies_fetched": 26
+  },
+  "https://x.com/jigu_btc/status/2135641094180466931": {
+    "status": "fetched",
+    "file": "raw/jigu_btc-2135641094180466931.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://twitter.com/GabiDev98/status/2135465019047325883"
+    ],
+    "fetched_at": "2026-12-25T15:25:28.246Z",
+    "replies_fetched": 22
+  },
+  "https://x.com/GabiDev98/status/2135465019047325883": {
+    "status": "fetched",
+    "file": "raw/GabiDev98-2135465019047325883.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [],
+    "fetched_at": "2026-12-25T15:25:29.284Z",
+    "replies_fetched": 47
+  },
+  "https://x.com/0xyanni/status/2136051268435276074": {
+    "status": "fetched",
+    "file": "raw/0xyanni-2136051268435276074.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://polymarket.com/?via=bnAzQhn"
+    ],
+    "fetched_at": "2026-12-25T15:25:30.238Z",
+    "replies_fetched": 6
+  },
+  "https://x.com/herman_m8/status/2136406236761321712": {
+    "status": "fetched",
+    "file": "raw/herman_m8-2136406236761321712.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://polymarket.com/@forecastication4?via=henrikh"
+    ],
+    "fetched_at": "2026-12-25T15:25:31.239Z",
+    "replies_fetched": 3
+  },
+  "https://x.com/jasperbellx/status/2135719948550852772": {
+    "status": "fetched",
+    "file": "raw/jasperbellx-2135719948550852772.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://github.com/braedonsaunders/homerun",
+      "https://github.com/humanplane/terminal",
+      "https://github.com/ent0n29/polybot",
+      "https://github.com/OctagonAI/kalshi-trading-bot-cli",
+      "https://github.com/ryanfrigo/kalshi-ai-trading-bot"
+    ],
+    "fetched_at": "2026-12-25T15:25:32.450Z",
+    "replies_fetched": 34
   }
 }
