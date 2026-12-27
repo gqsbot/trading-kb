@@ -1164,5 +1164,56 @@
     ],
     "fetched_at": "2026-12-26T15:25:42.074Z",
     "replies_fetched": 12
+  },
+  "https://x.com/VelvetSoul/status/2137120050628706487": {
+    "status": "fetched",
+    "file": "raw/VelvetSoul-2137120050628706487.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://twitter.com/velvetsoul/status/2136744063059525705"
+    ],
+    "fetched_at": "2026-12-27T15:25:30.291Z",
+    "replies_fetched": 8
+  },
+  "https://x.com/NightTick7oi7/status/2137105537213018623": {
+    "status": "fetched",
+    "file": "raw/NightTick7oi7-2137105537213018623.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [],
+    "fetched_at": "2026-12-27T15:25:31.154Z",
+    "replies_fetched": 2
+  },
+  "https://x.com/0xvacola/status/2136864868397654355": {
+    "status": "fetched",
+    "file": "raw/0xvacola-2136864868397654355.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "http://arbterminal.net/pricing"
+    ],
+    "fetched_at": "2026-12-27T15:25:32.012Z",
+    "replies_fetched": 5
+  },
+  "https://x.com/herman_m8/status/2137168856019779940": {
+    "status": "fetched",
+    "file": "raw/herman_m8-2137168856019779940.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://polymarket.com/profile/0xf2f66c6ed29409218707967fbc50bca2c7437697?via=henrikh"
+    ],
+    "fetched_at": "2026-12-27T15:25:33.105Z",
+    "replies_fetched": 2
+  },
+  "https://x.com/jigu_btc/status/2137072484210077812": {
+    "status": "fetched",
+    "file": "raw/jigu_btc-2137072484210077812.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [],
+    "fetched_at": "2026-12-27T15:25:33.917Z",
+    "replies_fetched": 8
   }
 }
