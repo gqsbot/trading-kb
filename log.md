@@ -188,3 +188,9 @@ Append-only log of all ingest, compile, and query operations.
 - **2026-12-29T15:25:29.974Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/0xvacola/status/2137909516494688724 → raw/0xvacola-2137909516494688724.md (3 replies)
 - **2026-12-29T15:25:30.846Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/Tggcl9/status/2137705155227181513 → raw/Tggcl9-2137705155227181513.md (0 replies)
 - **2026-12-29T15:25:30.848Z** — Batch ingest complete: 5 fetched, 0 skipped, 0 failed from 5 URLs
+- **2026-12-30T15:25:26.561Z** — Ingested X Article via x_api_v2_article_plain_text: https://x.com/goldpill__/status/2138190405669896226 → raw/goldpill__-2138190405669896226.md (0 replies)
+- **2026-12-30T15:25:27.385Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/jigu_btc/status/2138137699257303229 → raw/jigu_btc-2138137699257303229.md (15 replies)
+- **2026-12-30T15:25:28.179Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/EkoCam/status/2138224833267646697 → raw/EkoCam-2138224833267646697.md (1 replies)
+- **2026-12-30T15:25:28.920Z** — Ingested X Article via x_api_v2_article_plain_text: https://x.com/xiaoshuiku/status/2138232946322813072 → raw/xiaoshuiku-2138232946322813072.md (2 replies)
+- **2026-12-30T15:25:30.036Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/VoidReader_/status/2138273157102375354 → raw/VoidReader_-2138273157102375354.md (9 replies)
+- **2026-12-30T15:25:30.038Z** — Batch ingest complete: 5 fetched, 0 skipped, 0 failed from 5 URLs
