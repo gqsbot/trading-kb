@@ -194,3 +194,9 @@ Append-only log of all ingest, compile, and query operations.
 - **2026-12-30T15:25:28.920Z** — Ingested X Article via x_api_v2_article_plain_text: https://x.com/xiaoshuiku/status/2138232946322813072 → raw/xiaoshuiku-2138232946322813072.md (2 replies)
 - **2026-12-30T15:25:30.036Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/VoidReader_/status/2138273157102375354 → raw/VoidReader_-2138273157102375354.md (9 replies)
 - **2026-12-30T15:25:30.038Z** — Batch ingest complete: 5 fetched, 0 skipped, 0 failed from 5 URLs
+- **2026-12-31T15:25:25.847Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/0xvacola/status/2138575918801031384 → raw/0xvacola-2138575918801031384.md (4 replies)
+- **2026-12-31T15:25:26.605Z** — Ingested X Article via x_api_v2_article_plain_text: https://x.com/MispriaHQ/status/2138344416935080180 → raw/MispriaHQ-2138344416935080180.md (0 replies)
+- **2026-12-31T15:25:27.369Z** — Ingested X Article via x_api_v2_article_plain_text: https://x.com/xiaoshuiku/status/2138648530495643993 → raw/xiaoshuiku-2138648530495643993.md (0 replies)
+- **2026-12-31T15:25:28.260Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/Oliver_Asyou/status/2138614346083430867 → raw/Oliver_Asyou-2138614346083430867.md (3 replies)
+- **2026-12-31T15:25:29.070Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/0xvacola/status/2138565748003926220 → raw/0xvacola-2138565748003926220.md (11 replies)
+- **2026-12-31T15:25:29.071Z** — Batch ingest complete: 5 fetched, 0 skipped, 0 failed from 5 URLs
