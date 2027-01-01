@@ -1400,5 +1400,54 @@
     "links_found": [],
     "fetched_at": "2026-12-31T15:25:29.070Z",
     "replies_fetched": 11
+  },
+  "https://x.com/jigu_btc/status/2138867254213353831": {
+    "status": "fetched",
+    "file": "raw/jigu_btc-2138867254213353831.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [],
+    "fetched_at": "2027-01-01T15:25:26.397Z",
+    "replies_fetched": 4
+  },
+  "https://x.com/0xvacola/status/2138681604277252327": {
+    "status": "fetched",
+    "file": "raw/0xvacola-2138681604277252327.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [],
+    "fetched_at": "2027-01-01T15:25:27.228Z",
+    "replies_fetched": 0
+  },
+  "https://x.com/VelvetSoul/status/2138926579115786610": {
+    "status": "fetched",
+    "file": "raw/VelvetSoul-2138926579115786610.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://twitter.com/velvetsoul/status/2137475644502028403"
+    ],
+    "fetched_at": "2027-01-01T15:25:28.807Z",
+    "replies_fetched": 3
+  },
+  "https://x.com/zuoti666/status/2138899085356601698": {
+    "status": "fetched",
+    "file": "raw/zuoti666-2138899085356601698.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [],
+    "fetched_at": "2027-01-01T15:25:29.767Z",
+    "replies_fetched": 2
+  },
+  "https://x.com/herman_m8/status/2138687531033985515": {
+    "status": "fetched",
+    "file": "raw/herman_m8-2138687531033985515.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://polymarket.com/@MrDouche?via=henrikh"
+    ],
+    "fetched_at": "2027-01-01T15:25:30.720Z",
+    "replies_fetched": 1
   }
 }
